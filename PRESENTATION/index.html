@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ṭālib al-ʿIlm — Trailer</title>
+<style>
+:root{
+  --bg:#0b0803; --ink:#120d06; --gold:#c9a84c; --gold2:#e8c97a; --gold3:#f6e4ab;
+  --amber:#b78a39; --muted:#7a6843; --text:#ecdab9; --deep:#070502;
+  --serif:'Iowan Old Style',ui-serif,Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,system-ui,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --ar:'SF Arabic','Geeza Pro','Al Bayan','Noto Naskh Arabic',serif;
+  /* golden-ratio easings */
+  --ease-out:cubic-bezier(.19,1,.22,1);
+  --ease-soft:cubic-bezier(.22,.61,.18,1);
+  --ease-draw:cubic-bezier(.62,.02,.18,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:radial-gradient(130% 90% at 50% -10%,#1a120a,#0a0703 55%,#050301 100%);
+  color:var(--text); font-family:var(--sans);
+  min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:16px; padding:16px; overflow:hidden;
+}
+
+/* ── 9:16 stage ── */
+.stage{
+  position:relative; width:min(100vw,56.25vh); aspect-ratio:9/16; container-type:size;
+  background:linear-gradient(180deg,#100b05,#0a0703 62%,var(--deep));
+  border-radius:clamp(8px,3.4cqw,30px); overflow:hidden; isolation:isolate;
+  box-shadow:0 0 0 1px rgba(201,168,76,.10),0 50px 140px -34px #000,inset 0 1px 0 rgba(246,228,171,.06);
+}
+#atmo{position:absolute; inset:0; z-index:1; display:block;}
+.leak{position:absolute; z-index:2; inset:-22%; pointer-events:none; mix-blend-mode:screen;
+  background:radial-gradient(36% 28% at 50% 44%,rgba(201,168,76,.16),transparent 70%);
+  animation:leak 23.6s ease-in-out infinite alternate;}
+@keyframes leak{0%{transform:translate(-5%,4%) scale(1)}100%{transform:translate(7%,-5%) scale(1.16)}}
+.grain{position:absolute; inset:0; z-index:30; pointer-events:none; opacity:.045; mix-blend-mode:overlay;}
+.stage::after{content:""; position:absolute; inset:0; z-index:31; pointer-events:none;
+  background:radial-gradient(125% 100% at 50% 46%,transparent 56%,rgba(0,0,0,.62) 100%);}
+
+/* camera push — slow, monotonic (Ken-Burns) */
+.reel{position:absolute; inset:0; z-index:10; transform-origin:50% 41.8%;}
+.reel.run{animation:push 43.6s linear forwards;}
+@keyframes push{from{transform:scale(1)}to{transform:scale(1.075)}}
+
+/* ── scenes : cross-dissolve + depth-of-field ── */
+.scene{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; text-align:center; padding:0 9cqw;
+  opacity:0; visibility:hidden; transform:scale(1.045); filter:blur(7px);
+  transition:opacity 1.05s var(--ease-soft), transform 1.382s var(--ease-out), filter 1.05s var(--ease-soft);}
+.scene.active{opacity:1; visibility:visible; transform:none; filter:none;}
+.scene.leaving{opacity:0; transform:scale(.962); filter:blur(9px); visibility:visible;}
+
+/* reveal helpers — golden cadence */
+.u{opacity:0; will-change:transform,filter,opacity;}
+.scene.active .u{animation:rise 1.18s var(--ease-out) both;}
+.scene.active .u.d1{animation-delay:.236s}
+.scene.active .u.d2{animation-delay:.382s}
+.scene.active .u.d3{animation-delay:.618s}
+.scene.active .u.d4{animation-delay:1s}
+.scene.active .u.d5{animation-delay:1.382s}
+.scene.active .u.d6{animation-delay:1.618s}
+@keyframes rise{0%{opacity:0;transform:translateY(18px);filter:blur(7px)}
+  62%{opacity:1}100%{opacity:1;transform:none;filter:blur(0)}}
+
+.eyebrow{font-family:var(--mono); font-size:2.7cqmin; letter-spacing:.5em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:4.5cqmin;}
+.ar{font-family:var(--ar); color:var(--gold2); direction:rtl;}
+
+/* gold-leaf shimmer (φ-paced) */
+.leaf{background:linear-gradient(108deg,#9c7a32 0%,var(--gold2) 28%,var(--gold3) 43%,#fff7e2 50%,
+  var(--gold3) 57%,var(--gold2) 72%,#9c7a32 100%);
+  background-size:280% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:sheen 6.18s linear infinite;}
+@keyframes sheen{0%{background-position:140% 0}100%{background-position:-140% 0}}
+
+/* ── arabesque flourish (illuminated headpiece, drawn) ── */
+.orn{position:relative; display:grid; place-items:center;}
+.orn .glow{position:absolute; width:118%; height:240%; border-radius:50%;
+  background:radial-gradient(circle,rgba(232,201,122,.20),transparent 64%);
+  animation:breathe 6.18s ease-in-out infinite;}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.97)}50%{opacity:1;transform:scale(1.05)}}
+svg.flourish{width:100%; height:auto; overflow:visible; display:block;
+  filter:drop-shadow(0 0 7px rgba(232,201,122,.42));}
+.flourish .draw *{stroke-dashoffset:var(--dl,400);}
+.scene.active .flourish .draw *{animation:draw 2.618s var(--ease-draw) forwards; animation-delay:var(--dd,0s);}
+@keyframes draw{to{stroke-dashoffset:0}}
+.flourish .buds *{opacity:0;}
+.scene.active .flourish .buds *{animation:fadein 1.2s 1.618s both;}
+@keyframes fadein{to{opacity:1}}
+
+/* 1 · open */
+.whisper{margin-top:6.8cqmin; line-height:1.7}
+.whisper .wa{font-family:var(--ar); font-size:5.6cqmin; color:var(--gold3)}
+.whisper .wt{font-family:var(--serif); font-style:italic; font-size:3.6cqmin; color:var(--gold2); margin-top:1.6cqmin}
+
+/* 2 · title */
+/* persistent floating background ornament + slide-1 hero */
+.bg-orn{position:absolute; inset:0; margin:auto; z-index:3; width:98cqmin; height:max-content;
+  opacity:.07; pointer-events:none; animation:floaty 13s ease-in-out infinite}
+.bg-orn .draw *{stroke-dashoffset:0 !important}
+@keyframes floaty{0%,100%{transform:translateY(2.5%) scale(1)}50%{transform:translateY(-3%) scale(1.035)}}
+.scene.active .orn-hero{animation:ornin 1.8s var(--ease-out) both, floatup 7s 1.8s ease-in-out infinite}
+@keyframes ornin{0%{opacity:0;transform:scale(.8) translateY(6%)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes floatup{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4%) scale(1.015)}}
+.kar{font-family:var(--ar); font-size:7cqmin; color:var(--gold2); margin-bottom:1cqmin}
+.title{font-family:var(--serif); font-weight:600; line-height:.94; letter-spacing:.4px;
+  font-size:17.8cqmin; text-shadow:0 0 40px rgba(201,168,76,.22)}
+.hr{width:17cqmin; height:1px; margin:5cqmin auto; transform:scaleX(0); transform-origin:50%;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.scene.active .hr{animation:rule 1.05s .618s var(--ease-out) forwards}
+@keyframes rule{to{transform:scaleX(1)}}
+.sub{font-family:var(--mono); letter-spacing:.42em; text-transform:uppercase; font-size:2.9cqmin; color:var(--text)}
+
+/* 3 · hook */
+.hook{font-family:var(--serif); font-size:11cqmin; line-height:1.12; color:var(--text)}
+.hook .g{color:var(--gold2); font-style:italic}
+.hook2{font-family:var(--serif); font-style:italic; font-size:6.8cqmin; color:var(--gold2); margin-top:6cqmin; line-height:1.3}
+
+/* 4 · roadmap (straight line, levels Entry → V on top) */
+.r-eyebrow{position:absolute; top:9cqh; left:0; right:0}
+.road-svg{width:72cqmin; height:62cqh}
+.r-path{fill:none; stroke:url(#grad); stroke-width:2.4; stroke-linecap:round;
+  stroke-dasharray:340; stroke-dashoffset:340; filter:drop-shadow(0 0 4px rgba(232,201,122,.45))}
+.scene.active .r-path{animation:draw2 3.2s .5s linear forwards}
+@keyframes draw2{to{stroke-dashoffset:0}}
+.nd{opacity:0; transform-box:fill-box; transform-origin:center;
+  filter:drop-shadow(0 0 5px rgba(232,201,122,.45))}
+.nd circle{fill:var(--bg); stroke:var(--gold); stroke-width:2}
+.nd .c{fill:var(--gold3); stroke:none}
+.scene.active .nd{animation:nodeflare .9s var(--ease-out) both}
+@keyframes nodeflare{0%{opacity:0;transform:scale(.55)}55%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+.ring{fill:none; stroke:var(--gold2); stroke-width:2; opacity:0; transform-box:fill-box; transform-origin:center;
+  filter:drop-shadow(0 0 3px rgba(232,201,122,.6))}
+.scene.active .ring{animation:ping 1.25s var(--ease-out) both}
+@keyframes ping{0%{opacity:0;transform:scale(.5)}22%{opacity:.6}100%{opacity:0;transform:scale(2.6)}}
+.tracer{fill:#fff7e2; opacity:0; transform-box:view-box;
+  filter:drop-shadow(0 0 7px rgba(246,228,171,.95)) drop-shadow(0 0 14px rgba(232,201,122,.55))}
+.scene.active .tracer{animation:trace 3.2s .5s linear forwards}
+@keyframes trace{0%{opacity:0;transform:translateY(0)}7%{opacity:1}90%{opacity:1;transform:translateY(-340px)}100%{opacity:0;transform:translateY(-340px)}}
+.rlbl{opacity:0; fill:var(--gold3); font-family:var(--mono); font-weight:600; font-size:11px;
+  letter-spacing:.1em; text-anchor:start; dominant-baseline:central}
+.scene.active .rlbl{animation:fadein .8s var(--ease-out) both}
+.r-cap{position:absolute; bottom:8cqh; left:0; right:0; font-family:var(--serif); font-style:italic;
+  font-size:4.6cqmin; color:var(--gold2); line-height:1.35}
+
+/* 5 · stats */
+.stat{display:flex; flex-direction:column; align-items:center; margin:3.4cqmin 0}
+.stat .num{font-family:var(--mono); font-weight:600; font-size:17cqmin; line-height:.9; letter-spacing:-1px;
+  color:var(--gold3); text-shadow:0 0 26px rgba(201,168,76,.22)}
+.stat .apx{font-size:.42em; color:var(--amber); vertical-align:.55em; margin-right:.12em; font-weight:500}
+.stat .lbl{font-family:var(--mono); font-size:2.7cqmin; letter-spacing:.34em; text-transform:uppercase;
+  color:var(--muted); margin-top:2cqmin}
+.stat .dotline{width:7cqmin;height:1px;background:linear-gradient(90deg,transparent,var(--amber),transparent);margin:4.4cqmin auto 0}
+
+/* 6 · sciences */
+.sci-list{display:flex; flex-direction:column; gap:3.4cqmin; width:100%}
+.sci{font-family:var(--serif); font-size:6.4cqmin; color:var(--text); line-height:1.1}
+.sci .s{color:var(--amber); margin:0 1.4cqmin}
+
+/* 7 · companions */
+.comp-grid{display:grid; grid-template-columns:1fr 1fr; gap:4.5cqmin; width:100%; margin-top:3cqmin}
+.comp{display:flex; flex-direction:column; align-items:center; gap:2.6cqmin; padding:5cqmin 2cqmin;
+  border:1px solid rgba(201,168,76,.14); border-radius:4cqmin;
+  background:linear-gradient(180deg,rgba(201,168,76,.05),transparent)}
+.comp svg{width:8cqmin; height:8cqmin; stroke:var(--gold2); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+.comp .cn{font-family:var(--serif); font-size:5.4cqmin; color:var(--gold3)}
+.comp .cs{font-family:var(--sans); font-size:2.7cqmin; color:var(--muted); letter-spacing:.02em}
+
+/* 8 · cta */
+.ayah{font-family:var(--ar); font-size:11cqmin; color:var(--gold3); direction:rtl; line-height:1.55;
+  text-shadow:0 0 34px rgba(201,168,76,.22)}
+.ayah-tr{font-family:var(--serif); font-style:italic; font-size:4.6cqmin; color:var(--gold2); margin-top:3.6cqmin}
+.ayah-ref{font-family:var(--mono); font-size:2.5cqmin; letter-spacing:.28em; color:var(--muted); margin-top:2cqmin}
+.go{font-family:var(--serif); font-size:7.4cqmin; color:var(--text); margin-top:7.4cqmin}
+.url{display:inline-block; margin-top:4.6cqmin; font-family:var(--mono); font-weight:600; font-size:3.5cqmin;
+  letter-spacing:.04em; color:#1c1306; padding:3.4cqmin 6cqmin; border-radius:999px;
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 58%,#a8842f);
+  box-shadow:0 8cqmin 7cqmin -4cqmin rgba(201,168,76,.5),inset 0 1px 0 rgba(255,255,255,.45);
+  animation:pulse 3.236s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 8cqmin 7cqmin -4cqmin rgba(201,168,76,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+  50%{box-shadow:0 9cqmin 9cqmin -4cqmin rgba(201,168,76,.62),inset 0 1px 0 rgba(255,255,255,.5)}}
+.meta{font-family:var(--mono); font-size:2.5cqmin; letter-spacing:.34em; text-transform:uppercase; color:var(--muted); margin-top:4.4cqmin}
+
+/* progress + replay */
+.bar{position:absolute; left:0; bottom:0; height:2px; width:0; z-index:33;
+  background:linear-gradient(90deg,var(--amber),var(--gold3)); box-shadow:0 0 8px rgba(232,201,122,.5)}
+#replay{position:absolute; inset:0; z-index:40; display:flex; align-items:center; justify-content:center;
+  background:rgba(6,4,1,.5); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  opacity:0; visibility:hidden; transition:opacity .5s; cursor:pointer}
+#replay.show{opacity:1; visibility:visible}
+#replay .rb{display:flex; flex-direction:column; align-items:center; gap:2.4cqmin; color:var(--gold2);
+  font-family:var(--mono); font-size:2.8cqmin; letter-spacing:.3em; text-transform:uppercase}
+#replay svg{width:11cqmin; height:11cqmin; stroke:var(--gold2); fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round}
+
+.hint{font-family:var(--mono); font-size:11px; letter-spacing:.12em; color:#5b4d35}
+.hint b{color:var(--gold)}
+
+@media (prefers-reduced-motion: reduce){
+  .reel.run,.leak,.glow,.leaf,.url,.bg-orn,.orn-hero,.tracer,.ring{animation:none!important}
+  .scene{transition:opacity .4s!important; transform:none!important; filter:none!important}
+  .u{animation:none!important; opacity:1!important}
+  .draw *,.r-path,.buds *{stroke-dashoffset:0!important; opacity:1!important; animation:none!important}
+  .nd,.rlbl{opacity:1!important}
+  .hr{transform:none!important}
+  .leaf{color:var(--gold2)}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="atmo"></canvas>
+  <div class="leak"></div>
+  <div class="bg-orn"><div data-orn></div></div>
+
+  <div class="reel" id="reel">
+    <!-- 1 · OPEN -->
+    <section class="scene" id="s1" data-dur="4800">
+      <div class="orn orn-hero" style="width:86cqmin"><div class="glow"></div><div data-orn></div></div>
+    </section>
+
+    <!-- 2 · TITLE -->
+    <section class="scene" id="s2" data-dur="5800">
+      <div class="kar u d1">طالب العلم</div>
+      <h1 class="title leaf u d2">Ṭālib<br>al-ʿIlm</h1>
+      <div class="hr"></div>
+      <div class="sub u d4">Islamic Studies Roadmap</div>
+    </section>
+
+    <!-- 3 · HOOK -->
+    <section class="scene" id="s3" data-dur="4400">
+      <div class="hook u">The classical <span class="g">mutūn</span>,</div>
+      <div class="hook2 u d3">arranged in order.</div>
+    </section>
+
+    <!-- 4 · ROADMAP -->
+    <section class="scene" id="s4" data-dur="7600">
+      <div class="eyebrow r-eyebrow u">The path · six levels</div>
+      <svg class="road-svg" viewBox="0 0 220 384" preserveAspectRatio="xMidYMid meet">
+        <defs><linearGradient id="grad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#9c7a32"/><stop offset=".5" stop-color="var(--gold2)"/><stop offset="1" stop-color="var(--gold3)"/>
+        </linearGradient></defs>
+        <path class="r-path" d="M70,362 L70,22"/>
+        <circle class="ring" cx="70" cy="362" r="13" style="animation-delay:.5s"/>
+        <circle class="ring" cx="70" cy="294" r="10.5" style="animation-delay:1.14s"/>
+        <circle class="ring" cx="70" cy="226" r="10.5" style="animation-delay:1.78s"/>
+        <circle class="ring" cx="70" cy="158" r="10.5" style="animation-delay:2.42s"/>
+        <circle class="ring" cx="70" cy="90" r="10.5" style="animation-delay:3.06s"/>
+        <circle class="ring" cx="70" cy="22" r="14" style="animation-delay:3.7s"/>
+        <g class="nd" style="animation-delay:.5s"><circle cx="70" cy="362" r="13"/><circle class="c" cx="70" cy="362" r="3.4"/></g>
+        <g class="nd" style="animation-delay:1.14s"><circle cx="70" cy="294" r="10.5"/></g>
+        <g class="nd" style="animation-delay:1.78s"><circle cx="70" cy="226" r="10.5"/></g>
+        <g class="nd" style="animation-delay:2.42s"><circle cx="70" cy="158" r="10.5"/></g>
+        <g class="nd" style="animation-delay:3.06s"><circle cx="70" cy="90" r="10.5"/></g>
+        <g class="nd" style="animation-delay:3.7s"><circle cx="70" cy="22" r="14"/><circle class="c" cx="70" cy="22" r="3.6"/></g>
+        <text class="rlbl" x="92" y="362" style="animation-delay:.64s">ENTRY</text>
+        <text class="rlbl" x="92" y="294" style="animation-delay:1.28s">LEVEL I</text>
+        <text class="rlbl" x="92" y="226" style="animation-delay:1.92s">LEVEL II</text>
+        <text class="rlbl" x="92" y="158" style="animation-delay:2.56s">LEVEL III</text>
+        <text class="rlbl" x="92" y="90" style="animation-delay:3.20s">LEVEL IV</text>
+        <text class="rlbl" x="92" y="22" style="animation-delay:3.84s">LEVEL V</text>
+        <circle class="tracer" cx="70" cy="362" r="4"/>
+      </svg>
+      <div class="r-cap u" style="animation-delay:3.95s">Each text in its place.</div>
+    </section>
+
+    <!-- 5 · STATS -->
+    <section class="scene" id="s5" data-dur="5000">
+      <div class="eyebrow u" style="margin-bottom:7cqmin">A curriculum, mapped</div>
+      <div class="stat u"><div class="num"><span class="n" data-to="186">0</span></div><div class="lbl">Texts</div><div class="dotline"></div></div>
+      <div class="stat u d2"><div class="num"><span class="n" data-to="102">0</span></div><div class="lbl">To memorise</div><div class="dotline"></div></div>
+      <div class="stat u d3"><div class="num"><span class="n" data-to="15">0</span></div><div class="lbl">Sciences</div></div>
+    </section>
+
+    <!-- 6 · SCIENCES -->
+    <section class="scene" id="s6" data-dur="5200">
+      <div class="eyebrow u" style="margin-bottom:7cqmin">Fifteen sciences, in order</div>
+      <div class="sci-list">
+        <div class="sci u">Qurʾān<span class="s">·</span>Tajwīd<span class="s">·</span>Tafsīr</div>
+        <div class="sci u d1">Ḥadīth<span class="s">·</span>Muṣṭalaḥ</div>
+        <div class="sci u d2">ʿAqīdah</div>
+        <div class="sci u d3">Fiqh<span class="s">·</span>Uṣūl<span class="s">·</span>Qawāʿid<span class="s">·</span>Farāʾiḍ</div>
+        <div class="sci u d4">Naḥw<span class="s">·</span>Balāghah<span class="s">·</span>Adab</div>
+        <div class="sci u d5">Sīrah</div>
+      </div>
+    </section>
+
+    <!-- 7 · COMPANIONS -->
+    <section class="scene" id="s7" data-dur="4600">
+      <div class="eyebrow u">Four companion apps</div>
+      <div class="comp-grid">
+        <div class="comp u"><svg viewBox="0 0 24 24"><path d="M16.4 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/><line x1="14.4" y1="5.5" x2="18.4" y2="9.5"/></svg><div class="cn">FAWĀID</div><div class="cs">Record the benefits</div></div>
+        <div class="comp u d1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div class="cn">MIQĀT</div><div class="cs">Order your day</div></div>
+        <div class="comp u d2"><svg viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 0 1 9.5 5a7 7 0 1 0 9.5 9.5Z"/></svg><div class="cn">LAYL</div><div class="cs">The night & its third</div></div>
+        <div class="comp u d3"><svg viewBox="0 0 24 24"><path d="M4 9v6M20 9v6M7 7v10M17 7v10"/><line x1="7" y1="12" x2="17" y2="12"/></svg><div class="cn">QUWWA</div><div class="cs">Strengthen the body</div></div>
+      </div>
+    </section>
+
+    <!-- 8 · CTA -->
+    <section class="scene" id="s8" data-dur="6400">
+      <div class="ayah u d1">رَّبِّ زِدْنِى عِلْمًا</div>
+      <div class="ayah-tr u d2">"My Lord, increase me in knowledge."</div>
+      <div class="ayah-ref u d2">Sūrah Ṭā Hā · 20 : 114</div>
+      <div class="go leaf u d4">Open the roadmap</div>
+      <div class="url u d5">talibalilm.github.io/APP</div>
+      <div class="meta u d6">Offline · English &amp; German · Free</div>
+    </section>
+  </div>
+
+  <div class="bar" id="bar"></div>
+  <svg class="grain"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+  <div id="replay"><div class="rb"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg>Replay</div></div>
+</div>
+
+<div class="hint">Tap to replay · <b>screen-record the frame</b> to export a video</div>
+
+<script>
+'use strict';
+(function(){
+  /* ── illuminated arabesque flourish (drawn; curves only, no star) ── */
+  function buildFlourish(){   // Miqāt khātam — two overlapping squares (8-point star)
+    return '<svg class="flourish" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet">'+
+      '<g class="draw" fill="none" stroke="var(--gold2)" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">'+
+        '<rect x="46" y="46" width="420" height="420" rx="92" opacity=".4" style="--dl:1740;--dd:0s;stroke-dasharray:1740"/>'+
+        '<rect x="150" y="150" width="212" height="212" style="--dl:860;--dd:.4s;stroke-dasharray:860"/>'+
+        '<rect x="150" y="150" width="212" height="212" transform="rotate(45 256 256)" style="--dl:860;--dd:.78s;stroke-dasharray:860"/>'+
+      '</g>'+
+    '</svg>';
+  }
+  const ORN=buildFlourish();
+  document.querySelectorAll('[data-orn]').forEach(el=>el.innerHTML=ORN);
+
+  const stage=document.getElementById('stage'),
+        reel=document.getElementById('reel'),
+        scenes=[...reel.querySelectorAll('.scene')],
+        bar=document.getElementById('bar'),
+        replay=document.getElementById('replay'),
+        reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        total=scenes.reduce((a,s)=>a+(+s.dataset.dur||4000),0);
+
+  /* ── canvas atmosphere : soft gold dust only (no stars / no lines) ── */
+  const cv=document.getElementById('atmo'), ctx=cv.getContext('2d');
+  let W=0,H=0,DPR=1,motes=[],glints=[],alive=true;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function size(){
+    DPR=Math.min(2,window.devicePixelRatio||1);
+    const r=stage.getBoundingClientRect();
+    W=cv.width=Math.max(1,r.width*DPR); H=cv.height=Math.max(1,r.height*DPR);
+    cv.style.width=r.width+'px'; cv.style.height=r.height+'px';
+    /* drifting gold dust */
+    const n=Math.min(170,Math.round(r.width*r.height/2200));
+    motes=Array.from({length:n},()=>({x:rnd(0,W),y:rnd(0,H),z:rnd(.2,1),
+      r:rnd(.5,2)*DPR,sp:rnd(.05,.5)*DPR,sw:rnd(.04,.18)*DPR,
+      a:rnd(.12,.66),tw:rnd(0,6.28),tws:rnd(.4,1.5)}));
+    /* brighter glints — soft round light, gently rising (no connecting lines) */
+    const gN=Math.min(28,Math.round(r.width*r.height/8200));
+    glints=Array.from({length:gN},()=>({x:rnd(.04,.96)*W,y:rnd(.04,.96)*H,z:rnd(.5,1),
+      r:rnd(1.4,3.4)*DPR,a:rnd(.5,1),tw:rnd(0,6.28),tws:rnd(.28,.85),
+      dx:rnd(-.05,.05)*DPR,dy:rnd(-.14,-.03)*DPR}));
+  }
+  function draw(t){
+    if(!alive) return;
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    for(const m of motes){
+      m.y-=m.sp*m.z;
+      m.x+=Math.sin(t*0.00018+m.tw)*m.sw*m.z;            /* parallax sway */
+      if(m.y<-8){m.y=H+8; m.x=rnd(0,W);}
+      const fl=0.55+0.45*Math.sin(t*0.001*m.tws+m.tw);
+      const al=m.a*fl*m.z, R=m.r*5;
+      const g=ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,R);
+      g.addColorStop(0,'rgba(246,228,171,'+al.toFixed(3)+')');
+      g.addColorStop(.4,'rgba(201,168,76,'+(al*0.45).toFixed(3)+')');
+      g.addColorStop(1,'rgba(201,168,76,0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(m.x,m.y,R,0,6.2832); ctx.fill();
+    }
+    for(const s of glints){
+      s.x+=s.dx*s.z; s.y+=s.dy*s.z;
+      if(s.y<-12){s.y=H+12; s.x=rnd(0,W);}
+      if(s.x<-12)s.x=W+12; else if(s.x>W+12)s.x=-12;
+      const tw=Math.abs(Math.sin(t*0.001*s.tws+s.tw));
+      const fl=0.3+0.7*tw*tw, al=s.a*fl*s.z, R=s.r*7;
+      const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,R);
+      g.addColorStop(0,'rgba(255,248,228,'+al.toFixed(3)+')');
+      g.addColorStop(.35,'rgba(232,201,122,'+(al*0.5).toFixed(3)+')');
+      g.addColorStop(1,'rgba(232,201,122,0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(s.x,s.y,R,0,6.2832); ctx.fill();
+      ctx.fillStyle='rgba(255,251,238,'+(al*0.9).toFixed(3)+')';
+      ctx.beginPath(); ctx.arc(s.x,s.y,Math.max(.6,s.r*0.5),0,6.2832); ctx.fill();
+    }
+    ctx.globalCompositeOperation='source-over';
+    requestAnimationFrame(draw);
+  }
+
+  /* ── director ── */
+  let idx=-1, timer=null, raf=null, cur=null;
+  function counters(s){ s.querySelectorAll('[data-to]').forEach(el=>{
+    const to=+el.dataset.to,t0=performance.now(),dur=1618;
+    (function step(n){const p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(to*e); if(p<1)requestAnimationFrame(step);})(t0);});}
+  function enter(i){
+    const s=scenes[i];
+    if(cur && cur!==s){ const old=cur; old.classList.add('leaving'); old.classList.remove('active');
+      setTimeout(()=>old.classList.remove('leaving'),1100); }
+    s.classList.add('active'); cur=s;
+    if(s.id==='s5') counters(s);
+  }
+  function next(){
+    idx++;
+    enter(idx);
+    const dur=+scenes[idx].dataset.dur||4000;
+    if(idx<scenes.length-1) timer=setTimeout(next,dur);
+    else timer=setTimeout(()=>replay.classList.add('show'),dur+400);
+  }
+  function bars(){const t0=performance.now();
+    (function step(n){const p=Math.min(1,(n-t0)/total); bar.style.width=(p*100)+'%';
+      if(p<1)raf=requestAnimationFrame(step);})(t0);}
+  function start(){
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    replay.classList.remove('show');
+    scenes.forEach(s=>s.classList.remove('active','leaving'));
+    cur=null; idx=-1; bar.style.width='0%';
+    reel.classList.remove('run'); void reel.offsetWidth; reel.classList.add('run');
+    bars();
+    setTimeout(next,300);
+  }
+
+  size();
+  if(!reduce) requestAnimationFrame(draw); else draw(0);
+  let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,200);});
+  replay.addEventListener('click',start);
+  stage.addEventListener('click',()=>{ if(replay.classList.contains('show')) start(); });
+  start();
+})();
+</script>
+</body>
+</html>
