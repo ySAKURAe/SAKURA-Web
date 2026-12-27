@@ -1038,6 +1038,16 @@ body::before,body::after{display:none}
   #search-wrap{top:64px}#madhab-badge{padding:9px 10px;font-size:13px}.hdd-menu{top:70px!important}
 }
 @media(max-width:380px){.hbtn .ic{width:30px}.logo{width:92px}}
+.rv-actions{grid-template-columns:repeat(3,1fr);gap:8px}.rv-btn{padding:14px 6px;min-height:92px;text-transform:none;letter-spacing:0;font-size:16.5px;line-height:1.25;border-radius:12px}.rv-btn-sub{font-size:14px;letter-spacing:0}
+.rv-hard:hover{border-color:#e8c97a;color:#e8c97a;background:rgba(232,201,122,.06);transform:translateY(-1px)}.rv-btn:active{transform:scale(.96)}
+.rv-close{width:44px;height:44px;top:6px;right:6px}.rv-card{border-radius:18px}.rv-prompt{font-style:normal;font-size:17px}
+.pr-go{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+@media(max-width:700px){#review-badge{position:fixed;top:61px;right:0;height:36px;padding:0 12px 0 14px;border-radius:18px 0 0 18px;border-right:0;font-size:16px;background:#10231a;border-color:#3f8f6a;box-shadow:-14px 0 14px 2px #0c0904;z-index:195}.has-due .legend{padding-right:76px}
+  #madhab-badge{letter-spacing:.02em;text-transform:none;font-size:14.5px;padding:9px 9px}}
+@media(max-width:380px){#header{gap:3px;padding:0 6px}.logo{width:88px}.hbtn .ic{width:29px}}
+@media(max-width:340px){.logo{width:74px}.hbtn .ic{width:26px}#madhab-badge{padding:9px 7px;font-size:14px}#madhab-badge .mh-dot{display:none}}
+@media(hover:none){#panel-note{display:none}}
+.rv-done-btn{border-radius:12px;min-height:46px}
 </style>
 <meta name="theme-color" content="#0c0904">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1281,17 +1291,12 @@ body::before,body::after{display:none}
     <div class="rv-body">
       <div class="rv-text-path" id="rv-text-path"></div>
       <div class="rv-text-name" id="rv-text-name"></div>
-      <div class="rv-prompt">Have you reviewed and recalled this text well?</div>
+      <div class="rv-prompt">How well could you recite this text from memory?</div>
     </div>
     <div class="rv-actions">
-      <button class="rv-btn rv-fail" onclick="answerReview(false)">
-        <span class="rv-btn-icon">&#8635;</span>Needs Work
-        <span class="rv-btn-sub">Review again soon</span>
-      </button>
-      <button class="rv-btn rv-pass" onclick="answerReview(true)">
-        <span class="rv-btn-icon">&#10003;</span>Solid
-        <span class="rv-btn-sub" id="rv-next-interval">Next: 3 days</span>
-      </button>
+      <button class="rv-btn rv-fail" onclick="answerReview(1)"><span class="rv-btn-icon">&#8635;</span>Forgotten<span class="rv-btn-sub" id="rv-n1"></span></button>
+      <button class="rv-btn rv-hard" onclick="answerReview(2)"><span class="rv-btn-icon">&#8776;</span>Mistakes<span class="rv-btn-sub" id="rv-n2"></span></button>
+      <button class="rv-btn rv-pass" onclick="answerReview(3)"><span class="rv-btn-icon">&#10003;</span>Solid<span class="rv-btn-sub" id="rv-n3"></span></button>
     </div>
     <div class="rv-done" id="rv-done">
       <div class="rv-done-icon">&#10003;</div>
@@ -1445,19 +1450,19 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
     b("Juz 30",true),
   ]),
   s("Short Poems",SC.poems,[
-    b("Mandhuma al-Ruh wal-Rayhan — al-Qadi",true,
+    b("Mandhumat al-Ruh wal-Rayhan — al-Qadi",true,
       "#",
       "https://drive.google.com/file/d/1NxAtJ60IU4WowRgzbWLDGPrx62IyiEs-/view",
       "https://www.youtube.com/watch?v=ljekC2q1R1w",
       "A brief poetic text (Mandhuma) consisting of 20 verses, in which Sheikh Tamim bin Abdul Aziz Al-Qadi versified the Beautiful Names of Allah (Asmā al-Ḥusnā).",
       20,{cat:SC.aqeedah}),
-    b("Mandhuma al-Tawhid wal-Iman",true,
+    b("Mandhumat al-Tawhid wal-Iman",true,
       "#",
       "https://drive.google.com/file/d/1ne0BJMW13uj9U7aLrFpWwNSbvSMcn69h/view",
       "https://www.youtube.com/watch?v=3MkM5Mqe4L0",
       "A very concise poetic text (Nadhm) consisting of 31 verses by Dr. Amer Bahjat, may Allah preserve him. In it, he outlines the core of the Islamic creed (ʿAqīdah) through the six pillars of faith mentioned in the famous Hadith of Gabriel. He concluded it with prominent matters regarding the fundamentals of the creed of Ahl al-Sunnah. Despite its brevity, it has come to be — Allah willing — one of the most beneficial texts for children to memorize regarding faith.",
       31,{cat:SC.aqeedah}),
-    b("Mandhuma Ahsan al-Akhlaq",true,
+    b("Mandhumat Ahsan al-Akhlaq",true,
       "#",
       "https://drive.google.com/file/d/14N-VQNuDtyhtrM1lDTCfxgK0a03uZVHY/view",
       "https://www.youtube.com/watch?v=qtyP79xsps8",
@@ -1476,11 +1481,11 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://d1.islamhouse.com/data/ar/ih_articles/single_01/ar_AlKholasah_AlHasna_fee_Azkar_AlSba7_w_AlMsa.pdf",
       "https://www.youtube.com/watch?v=P0XmWGImnu4&list=PLjmCBC6YwAF8wfcob8ahKk1mLH9UvbKVN",
       null,null,{noInfo:true}),
-    b("Khulasa Ta'dhim al-Ilm — al-Usaymi",true,
+    b("Khulasat Ta'dhim al-Ilm — al-Usaymi",true,
       "https://www.sifatusafwa.com/en/al-ilm-wa-talab-al-ilm/sharh-khulasah-ta-dhim-al-ilm-salih-al-usaymi.html",
       "https://drive.google.com/file/d/1ZHsl7sdmrLkmug6oOyCwIKBRMQHmRcK2/view",
       "https://www.youtube.com/watch?v=XlrSvL9eXGg&list=PLV8-LnIygGsnIiXbilybl78u-qkpwSlQy"),
-    b("Adhkar wal-Adaab — Mutoon Series",true,
+    b("Al-Adhkar wal-Adab — Mutun Talib al-Ilm",true,
       "https://www.sifatusafwa.com/en/reminders-and-other-topics/al-adhkar-wa-al-adab-mustawa-tamhidi-mutun-talib-al-ilm.html",
       "https://a-alqasim.com/books/0101athkaar/",
       "https://www.youtube.com/watch?v=A4KgGffrjuw"),
@@ -1494,7 +1499,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
     b("Juz 28",true),
   ]),
   s("Aqeedah",SC.aqeedah,[
-    b("Al-Qasida al-Ha'iyyah — Ibn Abi Dawud",true,
+    b("Al-Qasida al-Ha'iyya — Ibn Abi Dawud",true,
       "https://www.sifatusafwa.com/en/salaf-books-on-sunnah/al-qasidah-al-ha-iyyah-by-imam-ibn-abi-dawud-316h.html",
       "https://files.a-alqasim.com/books/mutoon/081801AlHaiyyahFiAsSunnah.pdf",
       "https://www.youtube.com/watch?v=dSNv2ZOJoVY"),
@@ -1513,7 +1518,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "It consists of ten nullifiers of Islam compiled by Imam Muhammad bin Abdul Wahhab as a sincere advice to Muslims, so that they may know them and beware of them."),
   ]),
   s("Fiqh",SC.fiqh,[
-    b("Al-Nadhm al-Bayin fi al-Fiqh al-Muta'in",true,
+    b("Al-Nadhm al-Bayyin fi al-Fiqh al-Muta'ayyin",true,
       "#",
       "https://drive.google.com/file/d/12KfLPx4WsPHIN5iE_vO_NV4Q9LepoSzz/view",
       "https://www.youtube.com/watch?v=eYPhS4QKMUE",
@@ -1563,7 +1568,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://www.youtube.com/watch?v=2cP-qygQFe8"),
   ]),
   s("Usool al-Tafsir",SC.tafsir,[
-    b("Muqaddima fi Usool al-Tafsir — Ibn Taymiyya",true,
+    b("Muqaddima fi Usul al-Tafsir — Ibn Taymiyya",true,
       "https://www.sifatusafwa.com/en/sciences-of-tafsir/muqaddimah-fi-usul-at-tafsir-ibn-taymiyyah.html",
       "https://a-alqasim.com/books/081201muqaddimahtafseer/",
       "https://www.youtube.com/watch?v=uASWPOco8iE"),
@@ -1590,7 +1595,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
     b("Juz 25",true),
   ]),
   s("Aqeedah",SC.aqeedah,[
-    b("Luma al-I'tiqad — Ibn Qudama",true,
+    b("Lum'at al-I'tiqad — Ibn Qudama",true,
       "https://www.sifatusafwa.com/en/matn-of-aqeedah/matn-lum-at-al-i-tiqad-of-imam-ibn-qudama-al-maqdissi.html",
       "https://www.salafidemontreal.com/wp-content/plugins/wonderplugin-pdf-embed/pdfjslight/web/viewer.html?v=2&file=https://www.salafidemontreal.com/wp-content/uploads/2022/04/متن-لمعة-الاعتقاد.pdf",
       "https://www.youtube.com/watch?v=FOqu0hvAj2c"),
@@ -1604,12 +1609,12 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://www.youtube.com/watch?v=UPgC3slB9zE&list=PLlDH1PXiY8k-iB2QGkpUngURAPcRKiZ-J"),
   ]),
   s("Nahw — Arabic Grammar",SC.nahw,[
-    b("Mutammima al-Ajurrumiyya",false,
+    b("Mutammimat al-Ajurrumiyya",false,
       "https://www.sifatusafwa.com/en/grammar-an-nahw/mutammimah-al-ajroomiyyah-100-harakat.html",
       "https://binthabt.al3ilm.net/up/sites/7/muttmmamat.pdf",
       "#",
       null,null,{noVideo:true}),
-    b("Nuzhat al-Huloom fi Nadhm al-Ajurrumiyya",true,
+    b("Nuzhat al-Hulum fi Nadhm al-Ajurrumiyya",true,
       "#",
       "https://prmoussaismail.com/vendor/pdfjs/web/viewer.html?file=https%3A%2F%2Fprmoussaismail.com%2Fmedia%2Fpdf%2Falnaho%2Faldr-albhy-nthm-alagromy-copie-Dxwt%2Fstream",
       "#",
@@ -1640,7 +1645,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://www.youtube.com/watch?v=S9pm6d44Ze4"),
   ],"shafi"),
   s("Fiqh — Maliki",SC.fiqh,[
-    b("Al-Qayrawaniyya — Ibn Abi Zayd al-Qayrawani",false,
+    b("Al-Risala — Ibn Abi Zayd al-Qayrawani",false,
       "https://www.sifatusafwa.com/en/fiqh-maliki/matn-risalah-al-qayrawani-ibn-abi-zayd-fiqh-maliki.html",
       "https://dn760103.eu.archive.org/0/items/Rissala_Idah/Rissala_Idah.pdf",
       "https://www.youtube.com/watch?v=7OAtDPVIQa8"),
@@ -1668,14 +1673,14 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       null,null,{noInfo:true}),
   ]),
   s("Usool al-Tafsir",SC.tafsir,[
-    b("Mandhuma al-Zamzami fi Usool al-Tafsir",true,
+    b("Mandhumat al-Zamzami fi Usul al-Tafsir",true,
       "#",
       "https://d1.islamhouse.com/data/ar/ih_books/single9/ar_manzomat_eltafseer.pdf",
       "https://www.youtube.com/watch?v=B8hhtuhPKoA",
       null,null,{noInfo:true}),
   ]),
   s("Usool al-Fiqh",SC.usool,[
-    b("Al-Qawa'id wal-Usool al-Jami'a",false,
+    b("Al-Qawa'id wal-Usul al-Jami'a — al-Sa'di",false,
       "https://www.sifatusafwa.com/en/usool-al-fiqh/al-qawaa-id-wal-usool-al-jaami-ah-as-sa-di.html",
       "https://d1.islamhouse.com/data/ar/ih_books/single2/ar_university_rules_and_assets.pdf",
       "https://www.youtube.com/watch?v=x476SIaRaWo"),
@@ -1688,12 +1693,12 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       null,null,{noInfo:true,noVideo:true}),
   ]),
   s("Adab",SC.adab,[
-    b("Mandhuma Abi Ishaq al-Ilbiri",true,
+    b("Mandhumat Abi Ishaq al-Ilbiri",true,
       "#",
       "https://a-alqasim.com/books/0400mutoon/",
       "https://www.youtube.com/watch?v=fpNgaxw9GxE",
       null,null,{noInfo:true}),
-    b("Mandhuma al-Adab al-Shar'iyya al-Sughra",true,
+    b("Mandhumat al-Adab al-Shar'iyya al-Sughra",true,
       "#",
       "https://ketabonline.com/ar/books/102569/read?part=1&page=17&index=5352059",
       "https://www.youtube.com/watch?v=MuKDRqm5ffU",
@@ -1841,25 +1846,25 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://archive.org/details/20200101_20200101_0449/page/n145/mode/2up",
       "https://www.youtube.com/watch?v=GiHpqVKQCh8&list=PLBOng7CIGmTodenT3HeYBLeT1aB1t_mDa"),
   ]),
-  s("Usool al-Tafsir",SC.tafsir,[b("Al-Niqaya fi Ulum al-Quran — al-Suyuti",false,
+  s("Usool al-Tafsir",SC.tafsir,[b("Al-Nuqaya fi Ulum al-Quran — al-Suyuti",false,
       "https://www.sifatusafwa.com/en/sciences-of-tafsir/-ilm-at-tafsir-by-imam-as-suyuti.html",
       "https://archive.org/details/0643_20210109/mode/2up",
       "#",null,null,{noVideo:true})]),
   s("Usool al-Fiqh — Hanbali",SC.usool,[
-    b("Al-Nadhm al-Saghir fi Usool al-Fiqh",true,
+    b("Al-Nadhm al-Saghir fi Usul al-Fiqh",true,
       "#",
       "https://takw.in/files/النظم%20الصغير%20من%20مختصر%20التحرير%20في%20أصول%20الفقه%20-%20عامر%20بهجت.pdf",
       "https://www.youtube.com/watch?v=6Sd_Q_FY8JE&list=PLvWT3mo2nrcNJnhLLdOWL-DenIt9PK606",
       "A poem on the principles of Islamic jurisprudence (Uṣūl al-Fiqh) according to the approved view of the Ḥanbalī school of Imam Aḥmad. It was summarized by the distinguished scholar Dr. ʿĀmir Bahjat al-Ḥanbalī from the Mukhtaṣar al-Taḥrīr of the scholar Ibn al-Najjār al-Futūḥī. Its origin is al-Taḥrīr of Imam al-Mardāwī.",
       90),
-    b("Bidayat al-Ma-mul fi Usool al-Fiqh",false,
+    b("Bidayat al-Ma'mul min Ilm al-Usul",false,
       "#",
       "https://drsaeedalmarri.com/wp-content/uploads/2025/02/بداية-المأمول-من-علم-الأصول.pdf",
       "https://www.youtube.com/watch?v=q4mD6-41XJg",
       "A poem on the principles of Islamic jurisprudence according to the approved view of the Ḥanbalī school of Imam Aḥmad. Its author is Dr. Saʿīd al-Marrī, summarizing the Mukhtaṣar al-Taḥrīr of the scholar Ibn al-Najjār al-Futūḥī.",
       272),
   ]),
-  s("Balagha — Rhetoric",SC.balagha,[b("Al-Jawhar al-Maknun — al-Akhdhori",false,
+  s("Balagha — Rhetoric",SC.balagha,[b("Al-Jawhar al-Maknun — al-Akhdari",false,
       "#",
       "https://archive.org/details/ar102arab181",
       "https://www.youtube.com/watch?v=ekObMYKth6E&list=PLnIOxuFiCacw6dbG-wImgh3n30y1hZmWO",
@@ -1870,14 +1875,14 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://www.sifatusafwa.com/en/usool-al-fiqh/al-qawaaid-al-fiqhiyyah-by-shaykh-as-sa-dee-harakat.html",
       "https://archive.org/details/qwaed-fiqhiya/page/3/mode/2up",
       "https://www.youtube.com/watch?v=7jzHPEKImMA"),
-    b("Mandhuma al-Qawa'id al-Fiqhiyya — Ibn Uthaymin",true,
+    b("Mandhumat al-Qawa'id al-Fiqhiyya — Ibn Uthaymin",true,
       "https://www.sifatusafwa.com/en/matn-of-fiqh/2-risala-on-usool-fiqh-with-harakat-sa-dee-and-uthaymeen.html",
       "#",
       "https://www.youtube.com/watch?v=S2Dcc_7y20w",
       null,null,{noPdf:true}),
   ]),
-  s("Adab / Tazkiyya",SC.adab,[
-    b("Mandhuma Asbab Hayat al-Qulub — Ibn Atiq",true,
+  s("Adab / Tazkiya",SC.adab,[
+    b("Mandhumat Asbab Hayat al-Qulub — Ibn Atiq",true,
       "#",
       "https://www.zad.tv/wp-content/uploads/2021/06/أسباب-حياة-القلوب.pdf",
       "https://www.youtube.com/watch?v=GrscI63aMuY",
@@ -1893,11 +1898,11 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://www.youtube.com/watch?v=Bzsq1YFzQYA&list=PLeeXYShAoJFvjw8ncOcMx53zuNt916mEV"),
   ]),
   s("Seerah",SC.seerah,[
-    b("Rawdat al-Anwar fi Sirati al-Nabi al-Mukhtar — al-Mubarakfuri",false,
+    b("Rawdat al-Anwar fi Sirat al-Nabi al-Mukhtar — al-Mubarakfuri",false,
       "https://www.sifatusafwa.com/en/as-seerah-an-nabawiyyah/rawdatul-anwar-fi-sirati-nabi-al-mukhtar-mubarakfuri.html",
       "https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Roudhah_Alanwar.pdf",
       "https://www.youtube.com/watch?v=pcCmf2wfQvA&list=PLaWy3Fef_ZRkWqJtdK3gExh1l_oZFb8DG&index=1"),
-    b("Al-Fusool fi Seerat al-Rasool — Ibn Kathir",false,
+    b("Al-Fusul fi Sirat al-Rasul — Ibn Kathir",false,
       "https://www.sifatusafwa.com/en/as-seerah-an-nabawiyyah/al-fusul-fi-sirat-ar-rasul-ibn-kathir.html",
       "https://dn760102.eu.archive.org/0/items/WAQ144390/144390.pdf",
       "https://www.youtube.com/watch?v=ykQ9SaHBfFg&list=PLKpkWh3ZAKTcOehqqHaq7COE2oPCoDV3r&index=3"),
@@ -1923,11 +1928,11 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
     b("Juz 11",true),b("Juz 12",true),b("Juz 13",true),b("Juz 14",true),b("Juz 15",true),
   ]),
   s("Aqeedah",SC.aqeedah,[
-    b("Sharh al-Aqeeda at-Tahawiyyah li Ibn Abil-'Izz al-Hanafi",true,
+    b("Sharh al-Aqida al-Tahawiyya — Ibn Abi al-'Izz al-Hanafi",true,
       "https://www.sifatusafwa.com/en/aqeeda-creed/sharh-al-aqeeda-at-tahawiyyah-li-ibn-abil-izz-al-hanafi.html",
       "https://d1.islamhouse.com/data/ar/ih_books/single/ar_explaining_al-aqida_al-tahaweia.pdf",
       "https://www.youtube.com/watch?v=Mh_mx6-uIR0&list=PLhyoo_Xb2E0hUKKiYm_16RmPckWjWeywD"),
-    b("Al-Fatawa al-Hamawiyya — Ibn Taymiyya",true,
+    b("Al-Fatwa al-Hamawiyya al-Kubra — Ibn Taymiyya",true,
       "https://www.sifatusafwa.com/en/treatise-of-aqeedah/al-hamawiyyah-al-kubra-shaykh-al-islam-ibn-taymiyyah.html",
       "https://a-alqasim.com/books/081501alhamawiyyah/",
       "https://www.youtube.com/watch?v=B4i_mzdrc1U&list=PLGmJAooO_nSJjaPWnsjgUSj2-R51pDixy"),
@@ -1938,7 +1943,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
     b("Mukhtasar Qawa'id al-Asma wal-Sifat",true,"#",
       "https://a-alqasim.com/books/0824qawaaidalasmawassifaat_mukhtasar/",
       "https://www.youtube.com/watch?v=4rNq-yZc95o",null,null,{noInfo:true}),
-    b("Sullam al-Wusool ila Ilm al-Usool",true,
+    b("Sullam al-Wusul ila Ilm al-Usul — al-Hakami",true,
       "https://www.sifatusafwa.com/en/matn-of-aqeedah/sullam-al-wusool-ila-ilm-al-usool-hafiz-hakimi.html",
       "https://d1.islamhouse.com/data/ar/ih_books/single/ar_Salim_AlWosool.pdf",
       "https://www.youtube.com/watch?v=4UFKnPZLlyM"),
@@ -1969,7 +1974,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://a-alqasim.com/books/080601almuharrar/",
       "https://www.youtube.com/watch?v=5xszGEu6AkE"),
   ]),
-  s("Mustalah al-Hadith",SC.mustalah,[b("Alfiyyat al-Hadith al-Iraqi",true,
+  s("Mustalah al-Hadith",SC.mustalah,[b("Alfiyyat al-Hadith — al-Iraqi",true,
       "https://www.sifatusafwa.com/en/matn-of-hadeeth/alfiat-al-hadith-by-al-hafidh-al-iraqi-100-harakat.html",
       "https://a-alqasim.com/books/080502alfiyyahaliraaqihawaashee/",
       "https://www.youtube.com/watch?v=HzBOm9HJUc0")]),
@@ -1978,17 +1983,17 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://www.sifatusafwa.com/en/fiqh-hanbali/zaad-al-mustaqni-al-hajaawi-100-harakat-.html",
       "https://a-alqasim.com/books/0602zaad/",
       "https://www.youtube.com/watch?v=oq7fiUhFWos"),
-    b("Ar-Rawdul-Murbi' Matn Zad al-Mustaqni'",false,
+    b("Al-Rawd al-Murbi' Sharh Zad al-Mustaqni' — al-Buhuti",false,
       "https://www.sifatusafwa.com/en/fiqh-hanbali/al-rawd-al-murbi-sharh-zad-al-mustaqni-fiqh-hanbali.html",
       "https://a-alqasim.com/الكتب/كتب%20الجد/حاشية%20الروض%20المربع%20شرح%20زاد%20المستقنع/harumu1.pdf",
       "https://www.youtube.com/watch?v=e9OVCeoPgZs&list=PLBOng7CIGmTrkoWhLa5HLjHxLokeSUzDv"),
-    b("Al-Nadhm al-Jali ma al-Ahmirar",true,
+    b("Al-Nadhm al-Jali ma'a al-Ihmirar",true,
       "#",
       "https://t.me/hanbal_s/410",
       "https://www.youtube.com/watch?v=XsOs0HwirS8&list=PL6KwaPRSP2CLURSbExxXHukpc0yJwyNyt&index=1",
-      "A wonderful arjūza by Shaykh Anwar al-Fuḍaylī, may Allah protect him, in which he versified most of the contents of Zād al-Mustaqniʿ — yielding 889 verses. He then added eight verses in two places, and Shaykh ʿĀmir Bahjat added 74 verses, the additions known as al-Aḥmirār (the Red Additions). The poem was then reviewed and read many times with editing and verification, so it appears in its most beautiful form.",
+      "A wonderful arjūza by Shaykh Anwar al-Fuḍaylī, may Allah protect him, in which he versified most of the contents of Zād al-Mustaqniʿ — yielding 889 verses. He then added eight verses in two places, and Shaykh ʿĀmir Bahjat added 74 verses, the additions known as al-Iḥmirār (the Red Additions). The poem was then reviewed and read many times with editing and verification, so it appears in its most beautiful form.",
       971),
-    b("Ma la Yasi' al-Hanbali Jahluhu",false,
+    b("Ma la Yasa' al-Hanbali Jahluhu",false,
       "#",
       "https://t.me/c/1269314107/222025",
       "https://www.youtube.com/watch?v=ZhwwWoK4sAs",
@@ -2016,7 +2021,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://www.youtube.com/watch?v=YitEEaxSWzU&list=PL7T65dx7pYZzoiN26JKr53aMxLoLzxr_L"),
   ],"maliki"),
   s("Fiqh — Hanafi",SC.fiqh,[
-    b("Matn al-Wiqaya — Sadr al-Shari'a",false,
+    b("Wiqayat al-Riwaya — al-Mahbubi",false,
       "#",
       "https://archive.org/details/20200518_20200518_0121/mode/2up",
       "https://www.youtube.com/watch?v=RSedP1PwhXk&list=PLAJpmKKhLbKwGsQb8yDTij6EKEwGlE1CF",
@@ -2088,14 +2093,14 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       null,null,{noInfo:true}),
   ]),
   s("Seerah",SC.seerah,[
-    b("Alfiyyat al-Sirat al-Nabawiyya — al-Iraqi",true,
+    b("Alfiyyat al-Sira al-Nabawiyya — al-Iraqi",true,
       "#",
       "https://a-alqasim.com/books/080701alfiyyahaliraaqiseerah/",
       "https://www.youtube.com/watch?v=RznEaJu_n40",
       null,null,{noInfo:true}),
   ]),
   s("Arabic Literature",SC.lit,[
-    b("Al-Maqamat al-Hariri — al-Hariri",true,
+    b("Al-Maqamat — al-Hariri",true,
       "https://www.sifatusafwa.com/en/reading-books/maqamat-al-hariri-harakat.html",
       "https://archive.org/details/20201206_20201206_1551/mode/2up",
       "https://www.youtube.com/watch?v=lJv95W29nUI&list=PLYh0SJhKwDYWKkcRud82Ize7oT3H0WNgo"),
@@ -2112,14 +2117,14 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
   s("Qur'an — Hifdh",SC.quran,[
     b("Juz 16",true),b("Juz 17",true),b("Juz 18",true),b("Juz 19",true),
     b("Juz 20",true),b("Juz 21",true),b("Juz 22",true),b("Juz 23",true),
-    b("Juz 24 ❀",true),
+    b("Juz 24",true),
   ]),
   s("Aqeedah — Encyclopedic",SC.aqeedah,[
-    b("A'lam al-Sunna al-Mansura — al-Hakami",false,
+    b("A'lam al-Sunna al-Manshura — al-Hakami",false,
       "https://www.sifatusafwa.com/en/matn-of-aqeedah/a-lam-as-sunnah-al-manshurah-by-al-hakami-checked-by-salih-al-usaymi.html",
       "https://d1.islamhouse.com/data/ar/ih_books/single_010/ar-a3lam-alsunnah-almanshorah.pdf",
       "https://www.youtube.com/watch?v=PyBBmbkULA8"),
-    b("Arwa al-Iman wa Dhura al-Jinan",false,"#",
+    b("Ura al-Iman wa Dhura al-Jinan",false,"#",
       "https://drsaeedalmarri.com/wp-content/uploads/2025/01/عُرَى-الإيْمان%D9%90-وذُرَى-الج%D9%90نان.pdf",
       "https://www.youtube.com/watch?v=TGcoxtAYywM",
       "A poem of 300 verses in which Dr. Saeed al-Marri arranges the creed of the Salaf: beginning with Tawhid and its categories, then its opposite — Shirk in its forms — then iman as in the hadith of Jibril, then the foundational positions of Ahl al-Sunna, relying largely on al-Aqida al-Wasitiyya of Ibn Taymiyya and other works of the scholars.",
@@ -2143,11 +2148,11 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://www.youtube.com/watch?v=UuPurbu6jmA&list=PLPcqPQRKcawVlH7gjC44rDd-W-6SDGWAZ&pp=0gcJCeECOCosWNin",null,null,{noInfo:true}),
   ]),
   s("Hadith — Full Collections",SC.hadith,[
-    b("Sahih al-Bukhari — Full",false,
+    b("Sahih al-Bukhari — Complete",false,
       "https://www.sifatusafwa.com/en/classical-collections-of-hadeeth/sahih-al-bukhari-with-harakat.html",
       "https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Sahih_AlBukhari.pdf",
       "https://www.youtube.com/watch?v=JJXRyxlf7TY&list=PLtf3AxgTit7Pl_cw3CXQS2sORTvsmEnLo"),
-    b("Sahih Muslim — Full",false,
+    b("Sahih Muslim — Complete",false,
       "https://www.sifatusafwa.com/en/classical-collections-of-hadeeth/sahih-muslim-with-harakat.html",
       "https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Sahih_Muslim.pdf",
       "https://www.youtube.com/watch?v=cOOrJSnl8hw&list=PLT_UwgOnhFOoIN44Ipsrpb39mhdX8c7rQ"),
@@ -2171,7 +2176,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://www.sifatusafwa.com/en/hadeeth/mukhtasar-sahih-al-bukhary-ibn-abi-jamrah-675h.html",
       "https://archive.org/details/mbokari/mode/2up",
       "https://www.youtube.com/watch?v=isfYeZJWoSU"),
-    b("Mukhtasar al-Zubaidi li-Sahih al-Bukhari",false,
+    b("Mukhtasar al-Zabidi li-Sahih al-Bukhari",false,
       "https://www.sifatusafwa.com/en/classical-collections-of-hadeeth/mukhtasar-sahih-al-bukhari.html",
       "https://archive.org/details/tajreed-ul-sahi-al-bukhari_202404/mode/2up",
       "https://www.youtube.com/watch?v=OJG7L_xdaZQ&list=PLwFXkpGbiP2kwJkI2ZqHlGu816Do39rO5"),
@@ -2183,7 +2188,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://www.sifatusafwa.com/en/classical-collections-of-hadeeth/al-jam-bayn-as-sahihayn-abdul-haqq-al-ishbili-100-harakat.html",
       "https://archive.org/details/20230108_20230108_1214/mode/2up",
       "https://www.youtube.com/watch?v=ag2ZJyxy798&list=PLBOng7CIGmToksN9fJXi5IIs2SECUa_qO"),
-    b("Muntaqa al-Akhbar — Ibn Taymiyya",false,
+    b("Muntaqa al-Akhbar — Majd al-Din Ibn Taymiyya",false,
       "https://www.sifatusafwa.com/en/thematic-and-misc-collections/al-muntaqa-fil-ahkam-ash-shari-a-min-kalam-khayr-al-bariyyah.html",
       "https://dn760106.eu.archive.org/0/items/waq88327/88327.pdf",
       "#",null,null,{noVideo:true}),
@@ -2193,7 +2198,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://www.sifatusafwa.com/en/mustalah-uloom-al-hadith/sharh-ilal-at-tirmidhi-li-ibn-rajab-2-vol.html",
       "https://archive.org/details/citir/set/mode/2up",
       "https://www.youtube.com/watch?v=E0aE25M6cPU&list=PL-TIj0g_zChx_TXHzwSy1NXQEwlE0-Z0m"),
-    b("Al-Ilal al-Daraqutni",false,
+    b("Al-Ilal — al-Daraqutni",false,
       "https://www.sifatusafwa.com/en/jarh-wa-ta-dil/al-ilal-by-imam-daraqutni.html",
       "https://archive.org/details/elaldar/00/",
       "#",null,null,{noVideo:true}),
@@ -2205,7 +2210,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "#",null,null,{noVideo:true}),
   ]),
   s("Fiqh — Hanbali",SC.fiqh,[
-    b("Umdat al-Talib li-Nayl al-Mathalib",false,
+    b("Umdat al-Talib li-Nayl al-Ma'arib — al-Buhuti",false,
       "https://www.sifatusafwa.com/en/generalist-fiqh/-umdat-ut-talib-li-nayl-al-maarib-mansur-ibn-yunus-al-buhuti-hanbali.html",
       "https://dn760102.eu.archive.org/0/items/FP144796/144796.pdf",
       "https://www.youtube.com/watch?v=ajbY6mJ8HXE"),
@@ -2214,7 +2219,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://www.youtube.com/watch?v=ygfsskzuq2k",
       "A methodological poem (manzuma) by Dr. Amer Bahjat al-Hanbali on the protocol of the mufti (Rasm al-Mufti): guiding him to what is relied upon and what fatwa is given by. Endorsed by some well-known Hanbali jurists.",
       86,{noInfo:true}),
-    b("Malh al-Nad fi Nadhm Zad al-Mustaqni'",true,"#",
+    b("Milh al-Nad fi Nadhm al-Zad",true,"#",
       "https://ibnabbas.wordpress.com/wp-content/uploads/2013/01/d985d984d8ad-d8a7d984d986d8a7d8af.pdf",
       "https://www.youtube.com/watch?v=lSCYosqKrK4",
       "A poem (manzuma) in which Dr. Saeed al-Marri poetically rendered the famous Hanbali fiqh primer Zad al-Mustaqni'.",
@@ -2225,7 +2230,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://www.youtube.com/watch?v=mBrx8Qh4p7I&list=PLnhtgbfAX0xllWP-6R-MBmxjsSM70aadv"),
   ],"hanbali"),
   s("Fiqh — Shafi'i",SC.fiqh,[
-    b("Fath al-Qarib al-Mujib — Ibn Qasim al-Ghazzah",false,
+    b("Fath al-Qarib al-Mujib — Ibn Qasim al-Ghazzi",false,
       "https://www.sifatusafwa.com/en/fiqh-shafii/fath-al-qarib-al-mujib-fi-sharh-alfadh-at-taqrib-fiqh-shafii-harakat.html",
       "https://archive.org/details/20191110/mode/2up",
       "https://www.youtube.com/watch?v=VEbPdpw0noI"),
@@ -2288,11 +2293,11 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "#",null,null,{noVideo:true}),
   ]),
   s("Qawa'id Fiqhiyya — Advanced",SC.qawaid,[
-    b("Nadhm al-Qawa'id wal-Usool al-Jami'a",true,
+    b("Nadhm al-Qawa'id wal-Usul al-Jami'a",true,
       "https://www.sifatusafwa.com/en/usool-al-fiqh/al-qawaa-id-wal-usool-al-jaami-ah-as-sa-di.html",
       "https://d1.islamhouse.com/data/ar/ih_books/single2/ar_university_rules_and_assets.pdf",
       "https://www.youtube.com/watch?v=x476SIaRaWo&list=PL8YbRawUybXT81F9GvGeBBJLBbODuECcr"),
-    b("Al-Mandhuma fi Usool al-Fiqh wa Qawa'iduhu",true,
+    b("Al-Mandhuma fi Usul al-Fiqh wa Qawa'idihi",true,
       "https://www.sifatusafwa.com/en/matn-of-fiqh/2-risala-on-usool-fiqh-with-harakat-sa-dee-and-uthaymeen.html",
       "#",
       "https://www.youtube.com/watch?v=g3Iy0qM86cI",null,null,{noPdf:true}),
@@ -2315,7 +2320,7 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
       "https://archive.org/details/siar_noblaa/00/",
       "#",null,null,{noVideo:true}),
   ]),
-  s("Adab / Tazkiyya",SC.adab,[b("Al-Wabil al-Sayyib — Ibn al-Qayyim",false,
+  s("Adab / Tazkiya",SC.adab,[b("Al-Wabil al-Sayyib — Ibn al-Qayyim",false,
     "https://www.sifatusafwa.com/en/adhkar-and-duah/al-wabil-as-sayyib-min-al-kalim-at-tayyib-ibnul-qayyim.html",
     "https://archive.org/details/ELWBILUAJJIBWeRfiuLKelimiajjibIbnQajjimElDewzijjeh",
     "#",null,null,{noVideo:true})]),
@@ -2329,42 +2334,42 @@ const TREE={name:"Talib al-Ilm",type:"root",children:[
    To undo a choice, delete its entry: the books stay where TREE has them.
 ═══════════════════════════════════════════════════════════ */
 const FORKS=[
- {"id": "ada1", "lvl": 0, "subj": "Adab", "d": 1, "o": [{"k": "hasna", "b": ["al-Khulāṣa al-Ḥasnāʾ fī Adhkār aṣ-Ṣabāḥ wa-l-Masāʾ"]}, {"k": "adhkar", "b": ["Adhkar wal-Adaab — Mutoon Series"]}]}, 
+ {"id": "ada1", "lvl": 0, "subj": "Adab", "d": 1, "o": [{"k": "hasna", "b": ["al-Khulāṣa al-Ḥasnāʾ fī Adhkār aṣ-Ṣabāḥ wa-l-Masāʾ"]}, {"k": "adhkar", "b": ["Al-Adhkar wal-Adab — Mutun Talib al-Ilm"]}]}, 
  {"id": "nah1", "lvl": 1, "subj": "Nahw", "d": 0, "o": [{"k": "madina", "b": ["Madinah Arabic Books (1–3)"]}, {"k": "wadih", "b": ["Al-Nahw al-Wadih"]}]}, 
- {"id": "nah2", "lvl": 1, "subj": "Nahw", "d": 0, "o": [{"k": "prosa", "b": ["Al-Ajurrumiyya"]}, {"k": "vers", "b": ["Nuzhat al-Huloom fi Nadhm al-Ajurrumiyya"]}]}, 
+ {"id": "nah2", "lvl": 1, "subj": "Nahw", "d": 0, "o": [{"k": "prosa", "b": ["Al-Ajurrumiyya"]}, {"k": "vers", "b": ["Nuzhat al-Hulum fi Nadhm al-Ajurrumiyya"]}]}, 
  {"id": "taj1", "lvl": 2, "subj": "Tajweed", "d": 0, "o": [{"k": "jazari", "b": ["Al-Muqaddima al-Jazariyya"]}, {"k": "salsabil", "b": ["Al-Salsabil al-Shafi"]}]}, 
- {"id": "ulu1", "lvl": 2, "subj": "Usool al-Tafsir", "d": 0, "o": [{"k": "vers", "b": ["Mandhuma al-Zamzami fi Usool al-Tafsir"]}, {"k": "prosa", "b": ["Al-Niqaya fi Ulum al-Quran — al-Suyuti"]}]}, 
- {"id": "qaw3", "lvl": 2, "subj": "Usool al-Fiqh", "d": 0, "o": [{"k": "prosa", "b": ["Al-Qawa'id wal-Usool al-Jami'a"]}, {"k": "vers", "b": ["Nadhm al-Qawa'id wal-Usool al-Jami'a"]}]}, 
- {"id": "han1", "lvl": 2, "subj": "Fiqh — Hanbali", "d": 0, "o": [{"k": "akhsar", "b": ["Akhsar al-Mukhtasarat — Ibn Balban"]}, {"k": "umdat-talib", "b": ["Umdat al-Talib li-Nayl al-Mathalib"]}, {"k": "umdat-fiqh", "b": ["Al-Umdah fi al-Fiqh — Ibn Qudama"]}, {"k": "bidaya", "b": ["Bidayat al-Abid wa Kifayat al-Zahid"]}]}, 
+ {"id": "ulu1", "lvl": 2, "subj": "Usool al-Tafsir", "d": 0, "o": [{"k": "vers", "b": ["Mandhumat al-Zamzami fi Usul al-Tafsir"]}, {"k": "prosa", "b": ["Al-Nuqaya fi Ulum al-Quran — al-Suyuti"]}]}, 
+ {"id": "qaw3", "lvl": 2, "subj": "Usool al-Fiqh", "d": 0, "o": [{"k": "prosa", "b": ["Al-Qawa'id wal-Usul al-Jami'a — al-Sa'di"]}, {"k": "vers", "b": ["Nadhm al-Qawa'id wal-Usul al-Jami'a"]}]}, 
+ {"id": "han1", "lvl": 2, "subj": "Fiqh — Hanbali", "d": 0, "o": [{"k": "akhsar", "b": ["Akhsar al-Mukhtasarat — Ibn Balban"]}, {"k": "umdat-talib", "b": ["Umdat al-Talib li-Nayl al-Ma'arib — al-Buhuti"]}, {"k": "umdat-fiqh", "b": ["Al-Umdah fi al-Fiqh — Ibn Qudama"]}, {"k": "bidaya", "b": ["Bidayat al-Abid wa Kifayat al-Zahid"]}]}, 
  {"id": "han2", "lvl": 3, "subj": "Fiqh — Hanbali", "d": 1, "o": [{"k": "dalil", "b": ["Dalil al-Talib li-Nayl al-Matalib"]}, {"k": "zad", "b": ["Zad al-Mustaqni' — al-Hajjawi"], "ref": 1}]}, 
- {"id": "han3", "lvl": 4, "subj": "Fiqh — Hanbali", "d": 0, "when": ["han2", "zad"], "o": [{"k": "prosa", "b": ["Zad al-Mustaqni' — al-Hajjawi"]}, {"k": "jali", "b": ["Al-Nadhm al-Jali ma al-Ahmirar"]}, {"k": "malh", "b": ["Malh al-Nad fi Nadhm Zad al-Mustaqni'"]}]}, 
+ {"id": "han3", "lvl": 4, "subj": "Fiqh — Hanbali", "d": 0, "when": ["han2", "zad"], "o": [{"k": "prosa", "b": ["Zad al-Mustaqni' — al-Hajjawi"]}, {"k": "jali", "b": ["Al-Nadhm al-Jali ma'a al-Ihmirar"]}, {"k": "malh", "b": ["Milh al-Nad fi Nadhm al-Zad"]}]}, 
  {"id": "sha1", "lvl": 2, "subj": "Fiqh — Shafi'i", "d": 0, "o": [{"k": "shuja", "b": ["Matn al-Ghaya wal-Taqrib — Abu Shuja'"]}, {"k": "zubad", "b": ["Matn al-Zubad — Ibn Raslan"]}]}, 
  {"id": "sha2", "lvl": 3, "subj": "Fiqh — Shafi'i", "d": 0, "o": [{"k": "umda", "b": ["Umdat al-Salik wa Uddat al-Nasik"]}, {"k": "tanbih", "b": ["Al-Tanbih fi al-Fiqh al-Shafi'i — Abu Ishaq al-Shirazi"]}]}, 
  {"id": "sha3", "lvl": 5, "subj": "Fiqh — Shafi'i", "d": 0, "o": [{"k": "rawda", "b": ["Rawdat al-Talibin — Imam al-Nawawi"]}, {"k": "majmu", "b": ["Al-Majmu' Sharh al-Muhadhdhab — Imam al-Nawawi"]}]}, 
- {"id": "haf1", "lvl": 3, "subj": "Fiqh — Hanafi", "d": 0, "o": [{"k": "mukhtar", "b": ["Al-Mukhtar li'l-Fatwa — al-Musili"]}, {"k": "kanz", "b": ["Kanz al-Daqa'iq — al-Nasafi"]}, {"k": "wiqaya", "b": ["Matn al-Wiqaya — Sadr al-Shari'a"]}]}, 
+ {"id": "haf1", "lvl": 3, "subj": "Fiqh — Hanafi", "d": 0, "o": [{"k": "mukhtar", "b": ["Al-Mukhtar li'l-Fatwa — al-Musili"]}, {"k": "kanz", "b": ["Kanz al-Daqa'iq — al-Nasafi"]}, {"k": "wiqaya", "b": ["Wiqayat al-Riwaya — al-Mahbubi"]}]}, 
  {"id": "haf2", "lvl": 5, "subj": "Fiqh — Hanafi", "d": 0, "o": [{"k": "badai", "b": ["Bada'i al-Sana'i fi Tartib al-Shara'i — al-Kasani"]}, {"k": "mabsut", "b": ["Al-Mabsut — al-Sarakhsi"]}]}, 
  {"id": "aq1", "lvl": 3, "subj": "Aqeedah", "d": 0, "o": [{"k": "qawl", "b": ["Al-Qawl al-Mufid Sharh Kitab al-Tawhid — Ibn Uthaymin"]}, {"k": "fath", "b": ["Fath al-Majid Sharh Kitab al-Tawhid"]}]}, 
- {"id": "aq2", "lvl": 4, "subj": "Aqeedah", "d": 0, "o": [{"k": "sullam", "b": ["Sullam al-Wusool ila Ilm al-Usool"]}, {"k": "alam", "b": ["A'lam al-Sunna al-Mansura — al-Hakami"]}, {"k": "ura", "b": ["Arwa al-Iman wa Dhura al-Jinan"]}]}, 
+ {"id": "aq2", "lvl": 4, "subj": "Aqeedah", "d": 0, "o": [{"k": "sullam", "b": ["Sullam al-Wusul ila Ilm al-Usul — al-Hakami"]}, {"k": "alam", "b": ["A'lam al-Sunna al-Manshura — al-Hakami"]}, {"k": "ura", "b": ["Ura al-Iman wa Dhura al-Jinan"]}]}, 
  {"id": "aq3", "lvl": 5, "subj": "Aqeedah", "d": 0, "o": [{"k": "qahtani", "b": ["Al-Qasida al-Nuniyya — al-Qahtani al-Andalusi"]}, {"k": "qayyim", "b": ["Al-Kafiya al-Shafiya — Ibn al-Qayyim"]}]}, 
  {"id": "had1", "lvl": 3, "subj": "Hadith", "d": 0, "o": [{"k": "bulugh", "b": ["Bulugh al-Maram — Ibn Hajar al-Asqalani"]}, {"k": "muharrar", "b": ["Al-Muharrar fi al-Hadith — Ibn Abd al-Hadi"]}]}, 
  {"id": "had2", "lvl": 4, "subj": "Hadith", "d": 0, "o": [{"k": "lulu", "b": ["Al-Lu'lu' wal-Marjan"]}, {"k": "jamra", "b": ["Mukhtasar Ibn Abi Jamra"]}]}, 
- {"id": "had3", "lvl": 5, "subj": "Hadith", "d": 0, "o": [{"k": "voll", "b": ["Sahih al-Bukhari — Full", "Sahih Muslim — Full"]}, {"k": "kurz", "b": ["Mukhtasar al-Zubaidi li-Sahih al-Bukhari", "Mukhtasar al-Mundhiri li-Sahih Muslim"]}, {"k": "beide", "b": ["Al-Jam' bayn al-Sahihayn — Abdul Haqq al-Ishbili"]}]}, 
- {"id": "mus1", "lvl": 4, "subj": "Mustalah", "d": 1, "o": [{"k": "prosa", "b": ["Ikhtisar Ulum al-Hadith — Ibn Kathir"]}, {"k": "vers", "b": ["Alfiyyat al-Hadith al-Iraqi"]}]}, 
+ {"id": "had3", "lvl": 5, "subj": "Hadith", "d": 0, "o": [{"k": "voll", "b": ["Sahih al-Bukhari — Complete", "Sahih Muslim — Complete"]}, {"k": "kurz", "b": ["Mukhtasar al-Zabidi li-Sahih al-Bukhari", "Mukhtasar al-Mundhiri li-Sahih Muslim"]}, {"k": "beide", "b": ["Al-Jam' bayn al-Sahihayn — Abdul Haqq al-Ishbili"]}]}, 
+ {"id": "mus1", "lvl": 4, "subj": "Mustalah", "d": 1, "o": [{"k": "prosa", "b": ["Ikhtisar Ulum al-Hadith — Ibn Kathir"]}, {"k": "vers", "b": ["Alfiyyat al-Hadith — al-Iraqi"]}]}, 
  {"id": "taf1", "lvl": 3, "subj": "Tafsir", "d": 0, "o": [{"k": "sadi", "b": ["Tafsir al-Sa'di — Taysir al-Karim al-Rahman"]}, {"k": "jalalayn", "b": ["Tafsir al-Jalalayn"]}]}, 
  {"id": "taf2", "lvl": 5, "subj": "Tafsir", "d": 0, "o": [{"k": "kathir", "b": ["Tafsir Ibn Kathir"]}, {"k": "tabari", "b": ["Tafsir al-Tabari"]}, {"k": "muharrar", "b": ["At-Tafsir al-Muharrar — al-Durar al-Saniyya"]}]}, 
  {"id": "qir1", "lvl": 4, "subj": "Tajweed", "d": 0, "o": [{"k": "sughra", "b": ["Al-Durra al-Mudiyya — Ibn al-Jazari"]}, {"k": "kubra", "b": ["Tayyibat al-Nashr fi al-Qira'at al-Ashr — Ibn al-Jazari"]}]}, 
  {"id": "nah3", "lvl": 3, "subj": "Nahw", "d": 0, "o": [{"k": "qatr", "b": ["Qatr al-Nada wa Ball al-Sada — Ibn Hisham"]}, {"k": "shudhur", "b": ["Shudhur al-Dhahab — Ibn Hisham"]}, {"k": "mulha", "b": ["Mulhat al-I'rab — al-Hariri"]}]}, 
  {"id": "nah4", "lvl": 4, "subj": "Nahw", "d": 0, "o": [{"k": "alfiyya", "b": ["Alfiyyat Ibn Malik — 1002 verses"]}, {"k": "kafiya", "b": ["Al-Kafiya fi Ilm al-Nahw — Ibn al-Hajib"]}]}, 
- {"id": "bal1", "lvl": 3, "subj": "Balagha", "d": 0, "o": [{"k": "mia", "b": ["Mi'at al-Ma'ani wal-Bayan"]}, {"k": "jawhar", "b": ["Al-Jawhar al-Maknun — al-Akhdhori"]}]}, 
- {"id": "usu1", "lvl": 3, "subj": "Usool al-Fiqh", "d": 0, "o": [{"k": "saghir", "b": ["Al-Nadhm al-Saghir fi Usool al-Fiqh"]}, {"k": "mamul", "b": ["Bidayat al-Ma-mul fi Usool al-Fiqh"]}, {"k": "bulgha", "b": ["Bulghat al-Wusul ila Ilm al-Usul"]}]}, 
+ {"id": "bal1", "lvl": 3, "subj": "Balagha", "d": 0, "o": [{"k": "mia", "b": ["Mi'at al-Ma'ani wal-Bayan"]}, {"k": "jawhar", "b": ["Al-Jawhar al-Maknun — al-Akhdari"]}]}, 
+ {"id": "usu1", "lvl": 3, "subj": "Usool al-Fiqh", "d": 0, "o": [{"k": "saghir", "b": ["Al-Nadhm al-Saghir fi Usul al-Fiqh"]}, {"k": "mamul", "b": ["Bidayat al-Ma'mul min Ilm al-Usul"]}, {"k": "bulgha", "b": ["Bulghat al-Wusul ila Ilm al-Usul"]}]}, 
  {"id": "usu2", "lvl": 4, "subj": "Usool al-Fiqh", "d": 0, "by": {"maliki": 1}, "o": [{"k": "tahrir", "b": ["Mukhtasar al-Tahrir — Ibn al-Najjar al-Hanbali"]}, {"k": "maraqi", "b": ["Maraqi al-Su'ud — al-Shinqiti"]}]}, 
- {"id": "qaw2", "lvl": 3, "subj": "Qawa'id", "d": 1, "o": [{"k": "sadi", "b": ["Al-Qawa'id al-Fiqhiyya — al-Sa'di"]}, {"k": "uthaymin", "b": ["Mandhuma al-Qawa'id al-Fiqhiyya — Ibn Uthaymin"]}]}, 
- {"id": "sir1", "lvl": 3, "subj": "Seerah", "d": 0, "o": [{"k": "rawda", "b": ["Rawdat al-Anwar fi Sirati al-Nabi al-Mukhtar — al-Mubarakfuri"]}, {"k": "fusul", "b": ["Al-Fusool fi Seerat al-Rasool — Ibn Kathir"]}]}, 
+ {"id": "qaw2", "lvl": 3, "subj": "Qawa'id", "d": 1, "o": [{"k": "sadi", "b": ["Al-Qawa'id al-Fiqhiyya — al-Sa'di"]}, {"k": "uthaymin", "b": ["Mandhumat al-Qawa'id al-Fiqhiyya — Ibn Uthaymin"]}]}, 
+ {"id": "sir1", "lvl": 3, "subj": "Seerah", "d": 0, "o": [{"k": "rawda", "b": ["Rawdat al-Anwar fi Sirat al-Nabi al-Mukhtar — al-Mubarakfuri"]}, {"k": "fusul", "b": ["Al-Fusul fi Sirat al-Rasul — Ibn Kathir"]}]}, 
  {"id": "sir2", "lvl": 5, "subj": "Islamic History", "d": 0, "o": [{"k": "bidaya", "b": ["Al-Bidaya wal-Nihaya — Ibn Kathir"]}, {"k": "tabari", "b": ["Tarikh al-Tabari"]}]}, 
  {"id": "ada3", "lvl": 3, "subj": "Adab", "d": 0, "o": [{"k": "kalim", "b": ["Al-Kalim al-Tayyib — Ibn Taymiyya"]}, {"k": "wabil", "b": ["Al-Wabil al-Sayyib — Ibn al-Qayyim"]}]}];
 const FORK_BY={},OPT={};                 // fork id → fork · book name → [fork id, option index]
-// "Al-Mandhuma fi Usool al-Fiqh wa Qawa'iduhu" was a second entry for Ibn Uthaymin's poem
-const SAME_BOOK={"Al-Mandhuma fi Usool al-Fiqh wa Qawa'iduhu":"Mandhuma al-Qawa'id al-Fiqhiyya — Ibn Uthaymin"};
+// "Al-Mandhuma fi Usul al-Fiqh wa Qawa'idihi" was a second entry for Ibn Uthaymin's poem
+const SAME_BOOK={"Al-Mandhuma fi Usul al-Fiqh wa Qawa'idihi":"Mandhumat al-Qawa'id al-Fiqhiyya — Ibn Uthaymin"};
 // taken out after the check of the authors (delete a line to bring a text back)
 const REMOVED=["Zubdat al-Qawa'id al-Fiqhiyya","Al-Yaqut al-Nafis — al-Hadrami","Mutahharat al-Qulub — al-Sanusi"];
 (function applyForks(){
@@ -2391,14 +2396,14 @@ const REMOVED=["Zubdat al-Qawa'id al-Fiqhiyya","Al-Yaqut al-Nafis — al-Hadrami
 
 /* ═══ SPECIALIZATION MAP ════════════════════════════ */
 const SPEC_MAP={
-  "Mandhuma al-Ruh wal-Rayhan — al-Qadi":"core",
-  "Mandhuma al-Tawhid wal-Iman":"core",
-  "Mandhuma Ahsan al-Akhlaq":"core",
+  "Mandhumat al-Ruh wal-Rayhan — al-Qadi":"core",
+  "Mandhumat al-Tawhid wal-Iman":"core",
+  "Mandhumat Ahsan al-Akhlaq":"core",
   "Al-Mandhuma al-Munira fi Muhimm Ilm al-Sira":"core",
   "al-Khulāṣa al-Ḥasnāʾ fī Adhkār aṣ-Ṣabāḥ wa-l-Masāʾ":"core",
-  "Khulasa Ta'dhim al-Ilm — al-Usaymi":"core",
-  "Adhkar wal-Adaab — Mutoon Series":"core",
-  "Al-Qasida al-Ha'iyyah — Ibn Abi Dawud":"core",
+  "Khulasat Ta'dhim al-Ilm — al-Usaymi":"core",
+  "Al-Adhkar wal-Adab — Mutun Talib al-Ilm":"core",
+  "Al-Qasida al-Ha'iyya — Ibn Abi Dawud":"core",
   "Al-Usul al-Thalatha — The Three Fundamentals":"core",
   "Al-Qawa'id al-Arba'a — The Four Principles":"core",
   "Nawaqid al-Islam — Nullifiers of Islam":"core",
@@ -2407,47 +2412,47 @@ const SPEC_MAP={
   "Al-Ajurrumiyya":"core",
   "Tuhfat al-Atfal":"core",
   "Al-Waraqat — al-Juwayni":"core",
-  "Muqaddima fi Usool al-Tafsir — Ibn Taymiyya":"core",
+  "Muqaddima fi Usul al-Tafsir — Ibn Taymiyya":"core",
   "Al-Rahabiyya":"core",
-  "Luma al-I'tiqad — Ibn Qudama":"core",
+  "Lum'at al-I'tiqad — Ibn Qudama":"core",
   "Kitab al-Tawhid — Ibn Abd al-Wahhab":"core",
   "Kashf al-Shubuhat":"core",
   "Umdat al-Ahkam — al-Maqdisi":"core",
   "Al-Mandhuma al-Bayquniyya":"core",
   "Al-Muqaddima al-Jazariyya":"core",
-  "Mandhuma al-Zamzami fi Usool al-Tafsir":"core",
-  "Mandhuma Abi Ishaq al-Ilbiri":"core",
-  "Mandhuma al-Adab al-Shar'iyya al-Sughra":"core",
-  "Mandhuma Asbab Hayat al-Qulub — Ibn Atiq":"core",
+  "Mandhumat al-Zamzami fi Usul al-Tafsir":"core",
+  "Mandhumat Abi Ishaq al-Ilbiri":"core",
+  "Mandhumat al-Adab al-Shar'iyya al-Sughra":"core",
+  "Mandhumat Asbab Hayat al-Qulub — Ibn Atiq":"core",
   "Al-Aqida al-Wasitiyya — Ibn Taymiyya":"aqida",
-  "Sharh al-Aqeeda at-Tahawiyyah li Ibn Abil-'Izz al-Hanafi":"aqida",
-  "Al-Fatawa al-Hamawiyya — Ibn Taymiyya":"aqida",
+  "Sharh al-Aqida al-Tahawiyya — Ibn Abi al-'Izz al-Hanafi":"aqida",
+  "Al-Fatwa al-Hamawiyya al-Kubra — Ibn Taymiyya":"aqida",
   "Al-Risala al-Tadmuriyya — Ibn Taymiyya":"aqida",
   "Mukhtasar Qawa'id al-Asma wal-Sifat":"aqida",
-  "Sullam al-Wusool ila Ilm al-Usool":"aqida",
+  "Sullam al-Wusul ila Ilm al-Usul — al-Hakami":"aqida",
   "Al-Qasida al-Nuniyya — al-Qahtani al-Andalusi":"aqida",
   "Bulugh al-Maram — Ibn Hajar al-Asqalani":"hadith",
   "Nukhbat al-Fikar — Ibn Hajar al-Asqalani":"hadith",
   "Riyad al-Salihin — Imam al-Nawawi":"hadith",
   "Al-Lu'lu' wal-Marjan":"hadith",
   "Al-Muharrar fi al-Hadith — Ibn Abd al-Hadi":"hadith",
-  "Alfiyyat al-Hadith al-Iraqi":"hadith",
-  "Al-Nadhm al-Bayin fi al-Fiqh al-Muta'in":"core",
+  "Alfiyyat al-Hadith — al-Iraqi":"hadith",
+  "Al-Nadhm al-Bayyin fi al-Fiqh al-Muta'ayyin":"core",
   "Shurut al-Salah — Conditions, Pillars & Obligations":"core",
   "Matn al-Ghaya wal-Taqrib — Abu Shuja'":"fiqh",
   "Al-Durar al-Bahiyya — al-Shawkani":"fiqh",
-  "Al-Nadhm al-Saghir fi Usool al-Fiqh":"fiqh",
-  "Mandhuma al-Qawa'id al-Fiqhiyya — Ibn Uthaymin":"fiqh",
+  "Al-Nadhm al-Saghir fi Usul al-Fiqh":"fiqh",
+  "Mandhumat al-Qawa'id al-Fiqhiyya — Ibn Uthaymin":"fiqh",
   "Zad al-Mustaqni' — al-Hajjawi":"fiqh",
-  "Al-Nadhm al-Jali ma al-Ahmirar":"fiqh",
+  "Al-Nadhm al-Jali ma'a al-Ihmirar":"fiqh",
   "Minhaj al-Talibin — Imam al-Nawawi":"fiqh",
   "Maraqi al-Su'ud — al-Shinqiti":"fiqh",
   "Al-Fara'id al-Bahiyya — Abu Bakr al-Ahdal":"fiqh",
-  "Malh al-Nad fi Nadhm Zad al-Mustaqni'":"fiqh",
+  "Milh al-Nad fi Nadhm al-Zad":"fiqh",
   "Rasm al-Mufti al-Hanbali":"fiqh",
-  "Nadhm al-Qawa'id wal-Usool al-Jami'a":"fiqh",
-  "Al-Mandhuma fi Usool al-Fiqh wa Qawa'iduhu":"fiqh",
-  "Nuzhat al-Huloom fi Nadhm al-Ajurrumiyya":"arabic",
+  "Nadhm al-Qawa'id wal-Usul al-Jami'a":"fiqh",
+  "Al-Mandhuma fi Usul al-Fiqh wa Qawa'idihi":"fiqh",
+  "Nuzhat al-Hulum fi Nadhm al-Ajurrumiyya":"arabic",
   "Mulhat al-I'rab — al-Hariri":"arabic",
   "Lamiyyat al-Af'al — Ibn Malik":"arabic",
   "Banat Su'ad — Ka'b ibn Zuhayr":"arabic",
@@ -2456,14 +2461,14 @@ const SPEC_MAP={
   "Mi'at al-Ma'ani wal-Bayan":"arabic",
   "Al-Khazrajiyya — al-Ramiza fi ʿIlmay al-ʿArud wal-Qafiya":"arabic",
   "Uqud al-Juman — al-Suyuti":"arabic",
-  "Al-Maqamat al-Hariri — al-Hariri":"arabic",
+  "Al-Maqamat — al-Hariri":"arabic",
   "Al-Mu'allaqat — Pre-Islamic Odes":"arabic",
   "Hirz al-Amani — Al-Shatibiyya (7 Qira'at)":"tafsir",
   "Nazimat al-Zuhr — al-Shatibi":"tafsir",
   "Al-Durra al-Mudiyya — Ibn al-Jazari":"tafsir",
   "Tayyibat al-Nashr fi al-Qira'at al-Ashr — Ibn al-Jazari":"tafsir",
   "Al-Urjuza al-Mi'iyya":"sira",
-  "Alfiyyat al-Sirat al-Nabawiyya — al-Iraqi":"sira"
+  "Alfiyyat al-Sira al-Nabawiyya — al-Iraqi":"sira"
 };
 // Tag every memorize book node with its specialization track (core = always shown)
 (function tagSpec(node){
@@ -2537,7 +2542,7 @@ let progressData=(function(){
 })();
 let _currentPanelBook=null; // tracks which book is open in panel
 // the other language edition shares this storage and names a few books differently
-const OTHER_NAME={"Al-Usul al-Thalatha — Die drei Grundlagen": "Al-Usul al-Thalatha — The Three Fundamentals", "Al-Qawa'id al-Arba'a — Die vier Grundregeln": "Al-Qawa'id al-Arba'a — The Four Principles", "Nawaqid al-Islam — Die Nichtigkeitsgründe des Islam": "Nawaqid al-Islam — Nullifiers of Islam", "Shurut al-Salah — Bedingungen, Pfeiler & Pflichten": "Shurut al-Salah — Conditions, Pillars & Obligations", "Al-Ziyadat — 8 Hadithe von Ibn Rajab": "Al-Ziyadat — 8 Hadiths of Ibn Rajab", "Bidayat al-Mujtahid wa Nihayat al-Muqtasid — Ibn Rushd (Studium der Adilla)": "Bidayat al-Mujtahid wa Nihayat al-Muqtasid — Ibn Rushd (Study of Adillah)", "Alfiyyat Ibn Malik — 1002 Verse": "Alfiyyat Ibn Malik — 1002 verses", "Al-Mu'allaqat — Vorislamische Oden": "Al-Mu'allaqat — Pre-Islamic Odes"};
+const OTHER_NAME={"Mandhuma al-Ruh wal-Rayhan — al-Qadi": "Mandhumat al-Ruh wal-Rayhan — al-Qadi", "Mandhuma al-Tawhid wal-Iman": "Mandhumat al-Tawhid wal-Iman", "Mandhuma Ahsan al-Akhlaq": "Mandhumat Ahsan al-Akhlaq", "Khulasa Ta'dhim al-Ilm — al-Usaymi": "Khulasat Ta'dhim al-Ilm — al-Usaymi", "Adhkar wal-Adaab — Mutoon Series": "Al-Adhkar wal-Adab — Mutun Talib al-Ilm", "Al-Qasida al-Ha'iyyah — Ibn Abi Dawud": "Al-Qasida al-Ha'iyya — Ibn Abi Dawud", "Al-Usul al-Thalatha — Die drei Grundlagen": "Al-Usul al-Thalatha — The Three Fundamentals", "Al-Qawa'id al-Arba'a — Die vier Grundregeln": "Al-Qawa'id al-Arba'a — The Four Principles", "Nawaqid al-Islam — Die Nichtigkeitsgründe des Islam": "Nawaqid al-Islam — Nullifiers of Islam", "Al-Nadhm al-Bayin fi al-Fiqh al-Muta'in": "Al-Nadhm al-Bayyin fi al-Fiqh al-Muta'ayyin", "Shurut al-Salah — Bedingungen, Pfeiler & Pflichten": "Shurut al-Salah — Conditions, Pillars & Obligations", "Al-Ziyadat — 8 Hadithe von Ibn Rajab": "Al-Ziyadat — 8 Hadiths of Ibn Rajab", "Muqaddima fi Usool al-Tafsir — Ibn Taymiyya": "Muqaddima fi Usul al-Tafsir — Ibn Taymiyya", "Luma al-I'tiqad — Ibn Qudama": "Lum'at al-I'tiqad — Ibn Qudama", "Mutammima al-Ajurrumiyya": "Mutammimat al-Ajurrumiyya", "Nuzhat al-Huloom fi Nadhm al-Ajurrumiyya": "Nuzhat al-Hulum fi Nadhm al-Ajurrumiyya", "Al-Qayrawaniyya — Ibn Abi Zayd al-Qayrawani": "Al-Risala — Ibn Abi Zayd al-Qayrawani", "Mandhuma al-Zamzami fi Usool al-Tafsir": "Mandhumat al-Zamzami fi Usul al-Tafsir", "Al-Qawa'id wal-Usool al-Jami'a": "Al-Qawa'id wal-Usul al-Jami'a — al-Sa'di", "Mandhuma Abi Ishaq al-Ilbiri": "Mandhumat Abi Ishaq al-Ilbiri", "Mandhuma al-Adab al-Shar'iyya al-Sughra": "Mandhumat al-Adab al-Shar'iyya al-Sughra", "Bidayat al-Mujtahid wa Nihayat al-Muqtasid — Ibn Rushd (Studium der Adilla)": "Bidayat al-Mujtahid wa Nihayat al-Muqtasid — Ibn Rushd (Study of Adillah)", "Al-Niqaya fi Ulum al-Quran — al-Suyuti": "Al-Nuqaya fi Ulum al-Quran — al-Suyuti", "Al-Nadhm al-Saghir fi Usool al-Fiqh": "Al-Nadhm al-Saghir fi Usul al-Fiqh", "Bidayat al-Ma-mul fi Usool al-Fiqh": "Bidayat al-Ma'mul min Ilm al-Usul", "Al-Jawhar al-Maknun — al-Akhdhori": "Al-Jawhar al-Maknun — al-Akhdari", "Mandhuma al-Qawa'id al-Fiqhiyya — Ibn Uthaymin": "Mandhumat al-Qawa'id al-Fiqhiyya — Ibn Uthaymin", "Mandhuma Asbab Hayat al-Qulub — Ibn Atiq": "Mandhumat Asbab Hayat al-Qulub — Ibn Atiq", "Rawdat al-Anwar fi Sirati al-Nabi al-Mukhtar — al-Mubarakfuri": "Rawdat al-Anwar fi Sirat al-Nabi al-Mukhtar — al-Mubarakfuri", "Al-Fusool fi Seerat al-Rasool — Ibn Kathir": "Al-Fusul fi Sirat al-Rasul — Ibn Kathir", "Sharh al-Aqeeda at-Tahawiyyah li Ibn Abil-'Izz al-Hanafi": "Sharh al-Aqida al-Tahawiyya — Ibn Abi al-'Izz al-Hanafi", "Al-Fatawa al-Hamawiyya — Ibn Taymiyya": "Al-Fatwa al-Hamawiyya al-Kubra — Ibn Taymiyya", "Sullam al-Wusool ila Ilm al-Usool": "Sullam al-Wusul ila Ilm al-Usul — al-Hakami", "Alfiyyat Ibn Malik — 1002 Verse": "Alfiyyat Ibn Malik — 1002 verses", "Alfiyyat al-Hadith al-Iraqi": "Alfiyyat al-Hadith — al-Iraqi", "Ar-Rawdul-Murbi' Matn Zad al-Mustaqni'": "Al-Rawd al-Murbi' Sharh Zad al-Mustaqni' — al-Buhuti", "Al-Nadhm al-Jali ma al-Ahmirar": "Al-Nadhm al-Jali ma'a al-Ihmirar", "Ma la Yasi' al-Hanbali Jahluhu": "Ma la Yasa' al-Hanbali Jahluhu", "Matn al-Wiqaya — Sadr al-Shari'a": "Wiqayat al-Riwaya — al-Mahbubi", "Alfiyyat al-Sirat al-Nabawiyya — al-Iraqi": "Alfiyyat al-Sira al-Nabawiyya — al-Iraqi", "Al-Maqamat al-Hariri — al-Hariri": "Al-Maqamat — al-Hariri", "Al-Mu'allaqat — Vorislamische Oden": "Al-Mu'allaqat — Pre-Islamic Odes", "Juz 24 ❀": "Juz 24", "A'lam al-Sunna al-Mansura — al-Hakami": "A'lam al-Sunna al-Manshura — al-Hakami", "Arwa al-Iman wa Dhura al-Jinan": "Ura al-Iman wa Dhura al-Jinan", "Sahih al-Bukhari — Full": "Sahih al-Bukhari — Complete", "Sahih al-Bukhari — Vollständig": "Sahih al-Bukhari — Complete", "Sahih Muslim — Full": "Sahih Muslim — Complete", "Sahih Muslim — Vollständig": "Sahih Muslim — Complete", "Mukhtasar al-Zubaidi li-Sahih al-Bukhari": "Mukhtasar al-Zabidi li-Sahih al-Bukhari", "Muntaqa al-Akhbar — Ibn Taymiyya": "Muntaqa al-Akhbar — Majd al-Din Ibn Taymiyya", "Al-Ilal al-Daraqutni": "Al-Ilal — al-Daraqutni", "Umdat al-Talib li-Nayl al-Mathalib": "Umdat al-Talib li-Nayl al-Ma'arib — al-Buhuti", "Malh al-Nad fi Nadhm Zad al-Mustaqni'": "Milh al-Nad fi Nadhm al-Zad", "Fath al-Qarib al-Mujib — Ibn Qasim al-Ghazzah": "Fath al-Qarib al-Mujib — Ibn Qasim al-Ghazzi", "Nadhm al-Qawa'id wal-Usool al-Jami'a": "Nadhm al-Qawa'id wal-Usul al-Jami'a", "Al-Mandhuma fi Usool al-Fiqh wa Qawa'iduhu": "Al-Mandhuma fi Usul al-Fiqh wa Qawa'idihi"};
 function renameKeys(o){Object.keys(OTHER_NAME).forEach(k=>{if(o[k]!==undefined){const n=OTHER_NAME[k];if(o[n]===undefined)o[n]=o[k];delete o[k];}});}
 renameKeys(progressData);
 Object.keys(SAME_BOOK).forEach(o=>{if(progressData[o]&&!progressData[SAME_BOOK[o]])progressData[SAME_BOOK[o]]=progressData[o];});
@@ -2561,12 +2566,34 @@ function saveProgress(){
 let statusFilter='all'; // #4: all | none | started | finished
 
 /* ═══ SPACED REPETITION SYSTEM ════════════════════════
-   When a text is marked Finished, it enters a review schedule.
-   Intervals (days): 1 → 3 → 7 → 16 → 35 → 90 → 180.
-   Each successful review advances to the next interval.
-   "Need work" resets to the first interval.
+   FSRS-6 (open-spaced-repetition), default parameters: every text has its own
+   stability s (days until recall drops to 90 %) and difficulty d (1–10).
+   Three answers: 1 forgotten · 2 with mistakes · 3 solid. A late review counts
+   for more, a forgotten text comes back tomorrow without losing everything.
+   Qur'an at least once a month (Bukhari 5054), other texts every 180 days.
+   r.stage stays the 1–7 step shown on screen and keeps old backups readable.
 ════════════════════════════════════════════════════════ */
-const SRS_INTERVALS=[1,3,7,16,35,90,180]; // days
+const SRS_INTERVALS=[1,3,7,16,35,90,180]; // steps shown as x/7
+const FW=[0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542];
+const FD0=g=>FW[4]-Math.exp(FW[5]*(g-1))+1,FK=Math.pow(.9,-1/FW[20])-1;
+const recall=(t,s)=>Math.pow(1+FK*t/s,-FW[20]);
+const daysBetween=(a,b)=>Math.round((Date.parse(b+"T12:00:00Z")-Date.parse(a+"T12:00:00Z"))/864e5);
+const srsMax=n=>/^Juz \d/.test(n)?30:180;
+function srsNext(name,g){            // what this answer would lead to; nothing is stored here
+  const r=reviewData[name],s0=r.s>0?r.s:Math.max(FW[2],SRS_INTERVALS[r.stage]||1),d0=r.d>0?r.d:FD0(2);
+  const last=/^\d{4}-\d\d-\d\d$/.test(r.last||"")?r.last:null,t=Math.max(1,last?daysBetween(last,todayStr()):SRS_INTERVALS[r.stage]||1),R=recall(t,s0);
+  let s=g===1?Math.min(s0,FW[11]*Math.pow(d0,-FW[12])*(Math.pow(s0+1,FW[13])-1)*Math.exp(FW[14]*(1-R)))
+    :s0*(1+Math.exp(FW[8])*(11-d0)*Math.pow(s0,-FW[9])*(Math.exp(FW[10]*(1-R))-1)*(g===2?FW[15]:1));
+  if(g===2)s=Math.min(s,Math.max(s0,t)*1.2); // reciting with mistakes is not full recall: the gap hardly grows
+  const d=Math.min(10,Math.max(1,FW[7]*FD0(4)+(1-FW[7])*(d0-FW[6]*(g-3)*(10-d0)/9))),max=srsMax(name);
+  let n=g===1?1:Math.min(max,Math.max(g===3?2:1,Math.round(s)));
+  if(n>6){                            // same week, quieter day: texts do not pile up
+    const w=Math.max(1,Math.round(n*.06)),load={};Object.keys(reviewData).forEach(k=>{if(k!==name)load[reviewData[k].due]=(load[reviewData[k].due]||0)+1;});
+    let best=n,c=1/0;for(let i=0;i<=w;i++)for(const q of i?[n-i,n+i]:[n]){const l=load[daysFromNow(q)]||0;if(q<=max&&l<c){c=l;best=q;}}n=best;
+  }
+  return{s:+s.toFixed(2),d:+d.toFixed(2),days:n};
+}
+const srsStage=n=>{let i=0;while(i<SRS_INTERVALS.length-1&&SRS_INTERVALS[i+1]<=n)i++;return i;};
 let reviewData=(function(){
   try{const d=JSON.parse(localStorage.getItem('talib_reviews')||'{}');return (d&&typeof d==='object'&&!Array.isArray(d))?d:{};}
   catch(e){return {};}
@@ -2600,13 +2627,11 @@ function startReview(name){
 function stopReview(name){
   if(reviewData[name]){delete reviewData[name];saveReviews();}
 }
-// Mark a review done — advance or reset
-function reviewDone(name,success){
+// Mark a review done: 1 forgotten · 2 with mistakes · 3 solid
+function reviewDone(name,g){
   const r=reviewData[name];if(!r)return;
-  if(success){r.stage=Math.min(r.stage+1,SRS_INTERVALS.length-1);}
-  else{r.stage=0;}
-  r.due=daysFromNow(SRS_INTERVALS[r.stage]);
-  r.last=todayStr();
+  const n=srsNext(name,g);
+  r.s=n.s;r.d=n.d;r.stage=srsStage(n.days);r.due=daysFromNow(n.days);r.last=todayStr();
   saveReviews();
   updateReviewBadge();
 }
@@ -2615,25 +2640,27 @@ function getDueReviews(){
   const t=todayStr();
   return Object.keys(reviewData)
     .filter(n=>reviewData[n].due<=t)
-    .filter(n=>SI.some(b=>b.name===n&&effMem(b))); // only currently-active memorize texts
+    .filter(n=>SI.some(b=>b.name===n&&effMem(b))) // only currently-active memorize texts
+    .sort((a,b)=>reviewData[a].due<reviewData[b].due?-1:reviewData[a].due>reviewData[b].due?1:(reviewData[a].s||9)-(reviewData[b].s||9)); // longest overdue first, then the weakest
 }
 function updateReviewBadge(){
   const due=getDueReviews();
   const badge=document.getElementById('review-badge');
   if(!badge)return;
   if(due.length){
-    badge.style.display='flex';
+    badge.style.display='flex';document.body.classList.add('has-due');
     badge.querySelector('.rv-count').textContent=due.length;
   } else {
-    badge.style.display='none';
+    badge.style.display='none';document.body.classList.remove('has-due');
   }
   refreshHifzIfActive();
 }
 
 /* ── Review session controller ── */
 let _reviewQueue=[],_reviewIdx=0;
-function openReviewSession(){
+function openReviewSession(first){
   _reviewQueue=getDueReviews();
+  if(typeof first==='string'&&_reviewQueue.includes(first))_reviewQueue=[first,..._reviewQueue.filter(n=>n!==first)];
   if(!_reviewQueue.length)return;
   _reviewIdx=0;
   document.getElementById('rv-done').classList.remove('show');
@@ -2651,15 +2678,11 @@ function showReviewCard(){
   document.getElementById('rv-text-path').textContent=meta?`${meta.ln} › ${meta.sn}`:'';
   document.getElementById('rv-progress-text').textContent=`${_reviewIdx+1} of ${_reviewQueue.length}`;
   document.getElementById('rv-track-fill').style.width=((_reviewIdx)/_reviewQueue.length*100)+'%';
-  // show next interval if they pass
-  const r=reviewData[name];
-  const nextStage=r?Math.min(r.stage+1,SRS_INTERVALS.length-1):0;
-  const days=SRS_INTERVALS[nextStage];
-  document.getElementById('rv-next-interval').textContent=`Next: ${days} day${days>1?'s':''}`;
+  [1,2,3].forEach(g=>{const n=srsNext(name,g).days;document.getElementById('rv-n'+g).textContent=`${n===1?'tomorrow':'in '+n+' days'}`;});
 }
-function answerReview(success){
+function answerReview(g){
   const name=_reviewQueue[_reviewIdx];
-  reviewDone(name,success);
+  reviewDone(name,g);
   _reviewIdx++;
   document.getElementById('rv-track-fill').style.width=(_reviewIdx/_reviewQueue.length*100)+'%';
   if(_reviewIdx>=_reviewQueue.length){
@@ -2676,7 +2699,7 @@ function answerReview(success){
 }
 function closeReviewSession(){
   document.getElementById('review-modal').classList.remove('show');
-  updateReviewBadge();
+  updateReviewBadge();if(_currentPanelBook)renderPanelReview(_currentPanelBook);
 }
 
 function setBookProgress(name,state){
@@ -2740,10 +2763,10 @@ function renderPanelReview(name){
     const stageLabel=`${r.stage+1} of ${SRS_INTERVALS.length}`;
     if(due){
       el.style.display='flex';
-      el.innerHTML=`<span class="pr-icon">&#10227;</span><span>Due for review now &middot; stage ${stageLabel}. Open the review badge in the header.</span>`;
+      el.innerHTML=`<button class="pr-go" onclick="openReviewSession(_currentPanelBook)"><span class="pr-icon">&#10227;</span><span>Due for review &middot; stage ${stageLabel}. Tap here to review.</span></button>`;
     } else {
       // days until due
-      const diff=Math.max(1,Math.round((new Date(r.due)-new Date(today))/86400000));
+      const diff=Math.max(1,daysBetween(today,r.due));
       el.style.display='flex';
       el.innerHTML=`<span class="pr-icon">&#10227;</span><span>In review schedule &middot; next revision in ${diff} day${diff>1?'s':''} (stage ${stageLabel}).</span>`;
     }
@@ -2860,7 +2883,7 @@ function importProgress(e){
         const v=raw[k];
         if(v==="started"||v==="finished")clean[k]=v;
       });
-      progressData=clean;
+      renameKeys(clean);progressData=clean;
       // import review schedule if present
       if(parsed&&parsed.reviews&&typeof parsed.reviews==="object"&&!Array.isArray(parsed.reviews)){
         const cr={};
@@ -2868,7 +2891,7 @@ function importProgress(e){
           const r=parsed.reviews[k];
           if(r&&typeof r==="object"&&typeof r.due==="string"&&typeof r.stage==="number")cr[k]=r;
         });
-        reviewData=cr;saveReviews();
+        renameKeys(cr);reviewData=cr;saveReviews();
       }
       // import specializations + madhab track if present
       paths={};if(parsed&&parsed.paths&&typeof parsed.paths==='object')Object.keys(parsed.paths).forEach(k=>{if(FORK_BY[k]&&FORK_BY[k].o.some(o=>o.k===parsed.paths[k]))paths[k]=parsed.paths[k];});savePaths();
@@ -2884,7 +2907,7 @@ function importProgress(e){
       }
       saveProgress();updateProgressBars();update(root);
       if(listBuilt){listBuilt=false;buildList();}
-      setTimeout(()=>{updateLevelRings();updateReviewBadge();},350);
+      setTimeout(()=>{updateLevelRings();updateReviewBadge();refreshHifzIfActive();},350);
     }catch{alert('Invalid progress file.');}
     e.target.value='';
   };
@@ -3040,7 +3063,7 @@ function acc(el){
   rows.forEach(r=>{const y=r.getBoundingClientRect().top,d=a.get(r)-y;if(Math.abs(d)>1&&r.offsetParent&&(y<vh+200||a.get(r)<vh+200))r.animate([{transform:`translateY(${Math.max(-vh,Math.min(vh,d))}px)`},{transform:"none"}],{duration:380,easing:E});});
   if(on)[...body.querySelectorAll(sub?".lv-sinner>*":".lv-linner>.lv-subject")].slice(0,22).forEach((r,i)=>r.animate([{opacity:0,transform:"translateY(-14px)"},{opacity:1,transform:"none"}],{duration:340,delay:30+i*22,easing:E,fill:"backwards"}));
 }
-const foldName=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[ʿʾ’'‘`]/g,"").replace(/[-—]/g," ").replace(/\s+/g," ");
+const foldName=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[ʿʾ’'‘`]/g,"").replace(/[-—]/g," ").replace(/oo/g,"u").replace(/ee/g,"i").replace(/\s+/g," ");
 
 /* ═══ TREE ENGINE ═════════════════════════════════════════
    One canvas instead of hundreds of SVG elements. Every node hangs on a spring,
@@ -3683,7 +3706,7 @@ const TUT_STEPS=[
   {el:"#progress-panel", title:"Track your progress",
    text:"Mark each text Started or Finished from its panel. These bars show your overall progress, each level node carries its own completion ring, and you can export a backup of everything from here."},
   {el:"#review-badge", title:"Spaced repetition",
-   text:"When you finish a text, it enters a review schedule (1 → 3 → 7 → 16 days, and beyond). When texts are due, this green badge appears — tap it to revise and settle knowledge into long-term memory.",forceShow:"#review-badge"},
+   text:"When you finish a text, it enters your review schedule. The schedule adapts to you: what sits firmly comes less often, what is hard comes sooner. When texts are due, this green badge appears — tap it to revise and settle knowledge into long-term memory.",forceShow:"#review-badge"},
   {el:"#btn-notes", title:"Companion apps",
    text:"Open your companion tools here — Fawāid, to record the benefits of your Shaykh; Miqāt, to order your day around the prayers; Layl, for the times of the night and its last third; and QUWWA, to log your strength."},
   {el:"#btn-lang", title:"Switch language",
@@ -3882,7 +3905,7 @@ function updateMadhabBadge(){
   const badge=document.getElementById("madhab-badge");
   const key=chosenMadhab||"all";   // keep the button visible even before a madhhab is chosen
   const color=MCOL[key]||"#c9a84c";
-  badge.innerHTML=`<span class="mh-dot"></span>${MNAME[key]||""}<span class="mh-cv">&#9662;</span>`;
+  badge.innerHTML=`<span class="mh-dot"></span>${key==="all"&&innerWidth<=700?"All":MNAME[key]||""}<span class="mh-cv">&#9662;</span>`;
   badge.style.display="";
   badge.style.color=color;
   badge.style.borderColor=color+"66";
@@ -4048,7 +4071,7 @@ function buildHifz(){
   const chip=e=>{
     const r=reviewData[e.book.name];
     if(e.st==="due")return `<span class="hz-chip due">revise now${r?` · ${r.stage+1}/${SRS_INTERVALS.length}`:""}</span>`;
-    if(e.st==="review"){const d=Math.max(0,Math.round((new Date(r.due)-new Date(todayStr()))/DAY_MS));return `<span class="hz-chip review">in ${d} day${d===1?"":"s"} · ${r.stage+1}/${SRS_INTERVALS.length}</span>`;}
+    if(e.st==="review"){const d=Math.max(0,daysBetween(todayStr(),r.due));return `<span class="hz-chip review">in ${d} day${d===1?"":"s"} · ${r.stage+1}/${SRS_INTERVALS.length}</span>`;}
     if(e.st==="learning")return `<span class="hz-chip learning">learning</span>`;
     return `<span class="hz-chip todo">not started</span>`;
   };
@@ -4065,7 +4088,7 @@ function buildHifz(){
 
   let html=`<div class="hz-wrap"><div class="hz-summary">`
     +`<div class="hz-stat hz-gold"><span class="hz-num">${inReview}</span><span class="hz-lbl">In review</span></div>`
-    +`<div class="hz-stat hz-green"><span class="hz-num">${due}</span><span class="hz-lbl">Due today</span></div>`
+    +`<div class="hz-stat hz-green"${due?` role="button" tabindex="0" title="Start review" style="cursor:pointer" onclick="openReviewSession()" onkeydown="if(event.key==='Enter')openReviewSession()"`:""}><span class="hz-num">${due}</span><span class="hz-lbl">Due today</span></div>`
     +`<div class="hz-stat"><span class="hz-num">${total}</span><span class="hz-lbl">Total &#10048;</span></div>`
     +`</div><div class="hz-bar"><div class="hz-bar-fill" style="width:${total?Math.round(inReview/total*100):0}%"></div></div>`;
   html+=sec("Qur'an","Ḥifẓ",SC.quran,quran);
