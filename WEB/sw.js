@@ -1,5 +1,5 @@
 // Macht die Seite offline nutzbar: erst das Netz, bei Ausfall die gespeicherte Fassung.
-const CACHE = 'talib-web-v2';
+const CACHE = 'talib-web-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 // Nur eigene alte Fassungen löschen: Die anderen Apps auf derselben Adresse haben eigene Speicher.
