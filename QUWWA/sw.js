@@ -1,5 +1,5 @@
 // Macht die Seite offline nutzbar: erst das Netz; bleibt es aus oder antwortet es drei Sekunden nicht, kommt die gespeicherte Fassung.
-const NAME = 'quwwa-v', CACHE = NAME + '5';
+const NAME = 'quwwa-v', CACHE = NAME + '6';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 // Nur eigene alte Fassungen löschen: Die anderen Apps auf derselben Adresse haben eigene Speicher.

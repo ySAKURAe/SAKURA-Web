@@ -344,7 +344,7 @@ const LANG={
   back:'Back', next:'Next', begin:'Begin', skipT:'Skip',
   tLogged:'Logged', tPB:'New personal best!', tRestored:'Restored',
   confDelSet:'Delete this set?', confDelEx:'Delete "#" and all its sets? This cannot be undone.',
-  confReset:'Reset everything? This permanently deletes every exercise and all your logged sets.\n\nTip: export a backup first.',
+  confReset:'Reset everything? This permanently deletes every exercise and all your logged sets.\n\nTip: back up everything first.',
   alertImport:'That file could not be read as a QUWWA backup.', alertRead:'Could not read the file.',
   alertSave:'Could not save automatically in this browser. Open QUWWA in Safari or Chrome to export, in shaa ALLAH.',
   had:{url:'https://hadeethenc.com/en/browse/hadith/5493'},
@@ -385,7 +385,7 @@ const LANG={
   back:'Zurück', next:'Weiter', begin:'Los geht’s', skipT:'Überspringen',
   tLogged:'Eingetragen', tPB:'Neue Bestleistung!', tRestored:'Wiederhergestellt',
   confDelSet:'Diesen Satz löschen?', confDelEx:'„#“ und alle Sätze löschen? Dies kann nicht rückgängig gemacht werden.',
-  confReset:'Alles zurücksetzen? Dies löscht dauerhaft jede Übung und alle eingetragenen Sätze.\n\nTipp: Exportiere zuerst eine Sicherung.',
+  confReset:'Alles zurücksetzen? Dies löscht dauerhaft jede Übung und alle eingetragenen Sätze.\n\nTipp: Sichere zuerst alles.',
   alertImport:'Diese Datei konnte nicht als QUWWA-Sicherung gelesen werden.', alertRead:'Datei konnte nicht gelesen werden.',
   alertSave:'Konnte in diesem Browser nicht automatisch speichern. Öffne QUWWA in Safari oder Chrome zum Exportieren, in shaa ALLAH.',
   had:{url:'https://hadeethenc.com/de/browse/hadith/5493'},
@@ -516,8 +516,8 @@ const BACKUP=(()=>{
     return null;
   }
   function clean(s){ if(typeof s!=="string")return ""; if(!/[<&]/.test(s))return s; const t=document.createElement("template");t.innerHTML=s;
-    (function go(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType!==1||/^(SCRIPT|STYLE|IFRAME|OBJECT|TEMPLATE|SVG|MATH|LINK|META)$/i.test(c.nodeName)){c.remove();return;}go(c);const p=c.nodeName==="SPAN"&&c.classList.contains("pg-ref")&&/^\d{1,5}$/.test(c.dataset.p||"")?c.dataset.p:null;
-      if(/^(BR|DIV|P|B|I|U|EM|STRONG|SPAN)$/.test(c.nodeName)){[...c.attributes].forEach(a=>c.removeAttribute(a.name));if(p){c.textContent=c.textContent;c.className="pg-ref";c.setAttribute("contenteditable","false");c.dataset.p=p;}}else c.replaceWith(...c.childNodes);});})(t.content); return t.innerHTML; }
+    (function go(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType!==1||/^(SCRIPT|STYLE|IFRAME|OBJECT|TEMPLATE|SVG|MATH|LINK|META)$/i.test(c.nodeName)){c.remove();return;}go(c);const g=c.nodeName==="SPAN"&&c.classList.contains("pg-ref"),p=g&&/^\d{1,5}$/.test(c.dataset.p||"")?c.dataset.p:null,v=g&&/^\d{1,6}$/.test(c.dataset.t||"")&&/^https:\/\/[^\s"'<>]{4,900}$/.test(c.dataset.u||"")?[c.dataset.t,c.dataset.u]:null;
+      if(/^(BR|DIV|P|B|I|U|EM|STRONG|SPAN)$/.test(c.nodeName)){[...c.attributes].forEach(a=>c.removeAttribute(a.name));if(p||v){c.textContent=c.textContent;c.className="pg-ref"+(v?" vt":"");c.setAttribute("contenteditable","false");if(p)c.dataset.p=p;else[c.dataset.t,c.dataset.u]=v;}}else c.replaceWith(...c.childNodes);});})(t.content); return t.innerHTML; }
   async function restore(r){
     const L=r.ls,mine=k=>obj(get(k)),theirs=k=>obj(L[k]),only=k=>{if(L[k]!=null&&get(k)==null)put(k,L[k]);};
     if(L.talib_progress){ const a=mine("talib_progress")||{},b=theirs("talib_progress")||{},rank={started:1,finished:2},empty=!Object.keys(a).length; Object.keys(b).forEach(k=>{if(rank[b[k]]>(rank[a[k]]||0))a[k]=b[k];}); put("talib_progress",JSON.stringify(a));
