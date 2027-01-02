@@ -1194,11 +1194,11 @@ body.is-mobile #btn-pdf{min-height:40px;margin:0 9px 0 4px;padding:0 11px;border
 .pdf{position:relative;display:none;flex-direction:column;flex:0 0 var(--pw,50%);min-width:0;background:#0b130e;border-left:1px solid var(--sb)}
 .pdf.open{display:flex}
 .pdf-bar{display:flex;align-items:center;gap:2px;height:52px;flex:none;padding:0 8px 0 18px;background:#0f1a13;border-bottom:1px solid var(--sb);position:relative;z-index:3}
-#pdf-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sm);font-size:16px}
+:is(#pdf-nm,#vid-nm){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sm);font-size:16px}
 .pdf-bar button{display:grid;place-items:center;width:42px;height:42px;flex:none;border:0;border-radius:11px;background:none;color:var(--st);cursor:pointer;transition:background-color .2s;-webkit-tap-highlight-color:transparent}
 .pdf-bar button:hover{background:var(--s2)}.pdf-bar svg{width:21px;height:21px}
 .pdf button:focus-visible,#btn-pdf:focus-visible,#pa button:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
-#pdf-x-t,#pdf-x .l{display:none}
+:is(#pdf-x-t,#vid-x-t),:is(#pdf-x,#vid-x) .l{display:none}
 #pdf-sc{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;scrollbar-width:thin;scrollbar-color:var(--sb) transparent;outline:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #pdf-in{position:relative;min-width:100%}
 .pdf-p{position:absolute;overflow:hidden;border-radius:3px;background:#f6f5ef;box-shadow:0 10px 26px -16px #000}
@@ -1206,14 +1206,15 @@ body.is-mobile #btn-pdf{min-height:40px;margin:0 9px 0 4px;padding:0 11px;border
 .pdf-foot{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:6px;height:56px;padding:5px 5px 5px 18px;border:1px solid #33523f;border-radius:28px;background:#14241a;box-shadow:0 14px 30px -12px #000;color:var(--st);font-size:17px;white-space:nowrap;opacity:0;visibility:hidden;transform:translate(-50%,24px);transition:opacity .25s,transform .45s var(--ease),visibility 0s .3s}
 .pdf.ready .pdf-foot{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .45s var(--ease)}
 #pdf-num{box-sizing:content-box;min-width:2ch;height:44px;padding:0;border:0;border-bottom:1.5px solid transparent;background:none;color:inherit;font:600 18px/1 var(--body);font-variant-numeric:tabular-nums lining-nums;text-align:right;outline:none;border-radius:0}#pdf-num:focus{border-color:var(--g2)}
+#vid-t{font:600 18px/1 var(--body);font-variant-numeric:tabular-nums lining-nums;margin-right:9px}
 #pdf-tot{color:var(--sm);margin-right:12px;font-variant-numeric:tabular-nums lining-nums}
-#pdf-ref{display:flex;align-items:center;gap:8px;height:46px;padding:0 19px 0 15px;border:0;border-radius:23px;background:linear-gradient(178deg,#93dcae,#5fbd84);color:#07130b;font:700 17px/1 var(--body);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.45,1);-webkit-tap-highlight-color:transparent}#pdf-ref:active{transform:scale(.95)}#pdf-ref svg{width:19px;height:19px}
-#pdf-menu{position:absolute;right:10px;top:56px;z-index:6;display:grid;min-width:248px;padding:7px;border:1px solid #33523f;border-radius:17px;background:#14241a;box-shadow:0 22px 44px -14px #000;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:100% 0;transition:opacity .18s,transform .3s var(--ease),visibility 0s .2s}
-#pdf-menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .3s var(--ease)}
-#pdf-menu button{min-height:48px;padding:0 15px;border:0;border-radius:11px;background:none;color:var(--st);font:500 17px/1.2 var(--body);text-align:left;cursor:pointer}#pdf-menu button:hover{background:var(--s3)}#pdf-m3{color:#ff9d86!important}
+:is(#pdf-ref,#vid-ref){display:flex;align-items:center;gap:8px;height:46px;padding:0 19px 0 15px;border:0;border-radius:23px;background:linear-gradient(178deg,#93dcae,#5fbd84);color:#07130b;font:700 17px/1 var(--body);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.45,1);-webkit-tap-highlight-color:transparent}:is(#pdf-ref,#vid-ref):active{transform:scale(.95)}:is(#pdf-ref,#vid-ref) svg{width:19px;height:19px}
+:is(#pdf-menu,#vid-menu){position:absolute;right:10px;top:56px;z-index:6;display:grid;min-width:248px;padding:7px;border:1px solid #33523f;border-radius:17px;background:#14241a;box-shadow:0 22px 44px -14px #000;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:100% 0;transition:opacity .18s,transform .3s var(--ease),visibility 0s .2s}
+:is(#pdf-menu,#vid-menu).open{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .3s var(--ease)}
+:is(#pdf-menu,#vid-menu) :is(button,a){min-height:48px;padding:0 15px;border:0;border-radius:11px;background:none;color:var(--st);font:500 17px/1.2 var(--body);text-align:left;cursor:pointer}:is(#pdf-menu,#vid-menu) :is(button,a):hover{background:var(--s3)}:is(#pdf-m3,#vid-m3){color:#ff9d86!important}
 .pdf-wait{position:absolute;inset:52px 0 0;z-index:2;display:grid;place-content:center;justify-items:center;gap:16px;color:var(--sm);font-size:17px;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}.pdf.wait .pdf-wait{opacity:1;visibility:visible;transition:opacity .25s .15s}
 .pdf-wait svg{width:46px;height:46px;animation:pdfturn 3.2s linear infinite}@keyframes pdfturn{to{transform:rotate(90deg)}}
-#pdf-grip{position:absolute;left:-7px;top:0;bottom:0;z-index:7;width:13px;cursor:col-resize;touch-action:none}#pdf-grip::after{content:'';position:absolute;left:5px;top:50%;width:4px;height:46px;margin-top:-23px;border-radius:2px;background:#3b6b4d;transition:background-color .2s,height .3s var(--ease),margin .3s var(--ease)}#pdf-grip:hover::after,#pdf-grip:focus-visible::after{background:var(--g2);height:70px;margin-top:-35px}#pdf-grip:focus{outline:none}
+:is(#pdf-grip,#vid-grip){position:absolute;left:-7px;top:0;bottom:0;z-index:7;width:13px;cursor:col-resize;touch-action:none}:is(#pdf-grip,#vid-grip)::after{content:'';position:absolute;left:5px;top:50%;width:4px;height:46px;margin-top:-23px;border-radius:2px;background:#3b6b4d;transition:background-color .2s,height .3s var(--ease),margin .3s var(--ease)}:is(#pdf-grip,#vid-grip):hover::after,:is(#pdf-grip,#vid-grip):focus-visible::after{background:var(--g2);height:70px;margin-top:-35px}:is(#pdf-grip,#vid-grip):focus{outline:none}
 /* two side by side */
 #edt.two .preview{padding:24px 20px 100px;min-width:0}#edt.two .preview .pages-cnt{zoom:var(--pz,1)}
 body:not(.is-mobile) #edt.slim .edt-main{position:relative}
@@ -1228,10 +1229,10 @@ body:not(.is-mobile) #edt.slim .sb-backdrop{display:block;position:absolute;inse
 .pdf-solo .pdf::before{content:'';position:absolute;right:100%;top:0;bottom:0;width:26px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.34));pointer-events:none;opacity:0}
 .pdf-solo .pdf.open,.pdf-solo .pdf.drag{visibility:visible}.pdf-solo .pdf.drag::before,.pdf-solo .pdf.open::before{opacity:1}
 .pdf-solo .pdf.open{transform:none;transition:transform .44s var(--ease)}.pdf-solo .pdf.drag{transition:none}
-.pdf-solo #pdf-grip,.pdf-solo #pdf-in1,.pdf-solo #pdf-out{display:none}
-.pdf-solo .pdf-bar{height:58px;padding:0 8px 0 4px;gap:6px}.pdf-solo #pdf-x{order:-1;display:flex;align-items:center;gap:5px;width:auto;padding:0 12px 0 8px;color:var(--g2);font:500 17px/1 var(--body)}.pdf-solo #pdf-x-t,.pdf-solo #pdf-x .l{display:block}.pdf-solo #pdf-x .c{display:none}.pdf-solo #pdf-nm{text-align:right}
-.pdf-solo #pdf-menu{top:62px}.pdf-solo .pdf-wait{inset:58px 0 0}
-.pdf-solo.has-pdf .preview{touch-action:pan-y pinch-zoom}
+.pdf-solo :is(#pdf-grip,#vid-grip),.pdf-solo #pdf-in1,.pdf-solo #pdf-out{display:none}
+.pdf-solo .pdf-bar{height:58px;padding:0 8px 0 4px;gap:6px}.pdf-solo :is(#pdf-x,#vid-x){order:-1;display:flex;align-items:center;gap:5px;width:auto;padding:0 12px 0 8px;color:var(--g2);font:500 17px/1 var(--body)}.pdf-solo :is(#pdf-x-t,#vid-x-t),.pdf-solo :is(#pdf-x,#vid-x) .l{display:block}.pdf-solo :is(#pdf-x,#vid-x) .c{display:none}.pdf-solo :is(#pdf-nm,#vid-nm){text-align:right}
+.pdf-solo :is(#pdf-menu,#vid-menu){top:62px}.pdf-solo .pdf-wait{inset:58px 0 0}
+:is(.pdf-solo.has-pdf,.pdf-solo.has-vid) .preview{touch-action:pan-y pinch-zoom}
 /* page number in the note */
 .pg-ref{display:inline-block;padding:0 .5em;border-radius:.5em;background:#dfeedd;color:#1f5a37;font-family:var(--body);font-size:.86em;font-weight:600;font-style:normal;line-height:1.55;white-space:nowrap;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color .2s;-webkit-tap-highlight-color:transparent}.pg-ref:hover{background:#cbe5cb}.pg-ref:active{background:#b9dabb}
 @media print{.pg-ref{padding:0!important;background:none!important}}
@@ -1268,10 +1269,10 @@ body.drop #edt::after{content:'PDF';position:absolute;inset:70px 14px 14px;z-ind
 .ql-e{padding:90px 20px;text-align:center;color:var(--sm)}.ql-e svg{width:92px;height:92px;fill:none;stroke:#7d5a94;stroke-width:1.4}.ql-e p{margin-top:16px;font-size:18px;line-height:1.5;text-wrap:balance}
 /* marks on the page */
 .pdf-q{position:absolute;z-index:3;width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}.pdf-q i{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 7px;background:#8f5fa8;color:#fff;font:700 18px/1 var(--body);font-style:normal;box-shadow:0 0 0 2px #fff,0 5px 12px rgba(40,10,60,.45);animation:qpin .45s cubic-bezier(.3,1.6,.45,1) backwards}.pdf-q:hover i{transform:scale(1.1)}@keyframes qpin{from{transform:translateY(-22px) scale(.4);opacity:0}}
-#pdf-ask{display:flex;align-items:center;gap:7px;height:46px;margin-right:2px;padding:0 15px 0 11px;border:0;border-radius:23px;background:#3a2748;color:#ecdcf6;font:700 17px/1 var(--body);cursor:pointer;transition:background-color .2s,transform .3s cubic-bezier(.3,1.6,.45,1);-webkit-tap-highlight-color:transparent}#pdf-ask i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#a778c0;color:#fff;font-style:normal;font-size:16px}#pdf-ask:active{transform:scale(.95)}
-.pdf-foot{padding-left:15px!important}#pdf-tot{margin-right:7px!important}#pdf-ref{padding:0 16px 0 12px!important}
-@media(max-width:379px){#pdf-ask{width:46px;padding:0;justify-content:center}#pdf-ask span{display:none}}
-.pdf.aim #pdf-sc{cursor:crosshair}.pdf.aim #pdf-ask{background:#a778c0;color:#fff}.pdf-aim{position:absolute;left:50%;top:70px;z-index:5;padding:12px 20px;border-radius:24px;background:#8f5fa8;color:#fff;font-weight:700;font-size:17px;white-space:nowrap;box-shadow:0 12px 26px -10px #000;opacity:0;transform:translate(-50%,-16px);pointer-events:none;transition:opacity .2s,transform .4s var(--ease)}.pdf.aim .pdf-aim{opacity:1;transform:translate(-50%,0)}.pdf:not(.ready) .pdf-aim{opacity:0}
+:is(#pdf-ask,#vid-ask){display:flex;align-items:center;gap:7px;height:46px;margin-right:2px;padding:0 15px 0 11px;border:0;border-radius:23px;background:#3a2748;color:#ecdcf6;font:700 17px/1 var(--body);cursor:pointer;transition:background-color .2s,transform .3s cubic-bezier(.3,1.6,.45,1);-webkit-tap-highlight-color:transparent}:is(#pdf-ask,#vid-ask) i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#a778c0;color:#fff;font-style:normal;font-size:16px}:is(#pdf-ask,#vid-ask):active{transform:scale(.95)}
+.pdf-foot{padding-left:15px!important}#pdf-tot{margin-right:7px!important}:is(#pdf-ref,#vid-ref){padding:0 16px 0 12px!important}
+@media(max-width:379px){:is(#pdf-ask,#vid-ask){width:46px;padding:0;justify-content:center}:is(#pdf-ask,#vid-ask) span{display:none}}
+.pdf.aim #pdf-sc{cursor:crosshair}.pdf.aim :is(#pdf-ask,#vid-ask){background:#a778c0;color:#fff}.pdf-aim{position:absolute;left:50%;top:70px;z-index:5;padding:12px 20px;border-radius:24px;background:#8f5fa8;color:#fff;font-weight:700;font-size:17px;white-space:nowrap;box-shadow:0 12px 26px -10px #000;opacity:0;transform:translate(-50%,-16px);pointer-events:none;transition:opacity .2s,transform .4s var(--ease)}.pdf.aim .pdf-aim{opacity:1;transform:translate(-50%,0)}.pdf:not(.ready) .pdf-aim{opacity:0}
 #pad{overflow-x:auto;scrollbar-width:none}#pad::-webkit-scrollbar{display:none}body.is-mobile #pad button{min-width:31px}
 /* ═══ a benefit as a picture ═══ */
 #sh{position:fixed;inset:0;z-index:64;display:flex;padding:14px;overflow-y:auto;background:rgba(4,9,6,.86);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}#sh.open{opacity:1;visibility:visible;transition:opacity .25s}
@@ -1282,8 +1283,42 @@ body.drop #edt::after{content:'PDF';position:absolute;inset:70px 14px 14px;z-ind
 .sh-a{display:flex;flex-wrap:wrap;gap:8px}.sh-a button{flex:1 1 auto;min-height:50px;padding:0 16px;border:1px solid var(--sb);border-radius:25px;background:none;color:var(--st);font:700 17px/1 var(--body);white-space:nowrap;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.45,1),opacity .2s}.sh-a button:active{transform:scale(.96)}.sh-a button:disabled{opacity:.4;cursor:default}.sh-a #sh-go,.sh-a .main{border-color:transparent;background:linear-gradient(178deg,#93dcae,#5fbd84);color:#07130b}#sh-w{flex:1 0 100%;color:#ffb39e;font-size:16px}#sh-w:empty{display:none}
 #sh-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;color:var(--sm);font-size:20px;cursor:pointer}
 @media(max-width:700px){#sh{padding:0;background:#14211a}.sh-b{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:8px;width:100%;height:100%;padding:16px 16px calc(14px + env(safe-area-inset-bottom));border:0;border-radius:0}.sh-v{grid-row:auto;min-height:0}#sh h2{order:-1}#sh-c{max-width:100%;max-height:100%}.sh-v{overflow:hidden}#sh-l{max-height:24vh;min-height:58px}}
-.ql-h button:focus-visible,.q-t:focus-visible,#sh button:focus-visible,.q-bar:focus-visible,#pdf-ask:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+.ql-h button:focus-visible,.q-t:focus-visible,#sh button:focus-visible,.q-bar:focus-visible,:is(#pdf-ask,#vid-ask):focus-visible{outline:2px solid var(--g2);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#ql,#sh,#sh *,.q-bar,.pdf-aim,.pdf-q i{transition:none!important;animation:none!important}}
+/* ═══ video — the third sheet; what is hidden goes on ═══ */
+.vc{display:flex;align-items:center;flex:none;box-sizing:border-box;min-height:42px;margin-left:8px;border:1px solid var(--sb);border-radius:11px;background:var(--s2);color:var(--st);overflow:hidden;transition:background-color .25s,border-color .25s,color .25s}.vc:hover{background:var(--s3)}
+.vc button,.pdf-bar .vc button{display:flex;align-items:center;justify-content:center;width:auto;min-height:40px;padding:0;border:0;border-radius:0;background:none;color:inherit;font:500 14.5px/1 var(--mono);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vc .vc-o{gap:7px;padding:0 15px}.vc-i{width:20px;height:20px}.vc-t{display:none;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums lining-nums}
+.vc .vc-p,.pdf-bar .vc .vc-p{width:0;opacity:0;visibility:hidden;transition:width .36s var(--ease),opacity .25s}.vc-p svg{flex:none;width:22px;height:22px}.vc-p path{transform-origin:50% 50%;transition:opacity .18s,transform .32s cubic-bezier(.3,1.5,.45,1)}.vc:not(.goes) .b,.vc.goes .a{opacity:0;transform:scale(.5)}
+.vc.has{border-color:#3b6b4d;background:#203a2b;color:var(--g2)}.vc.on{border-color:var(--g2);background:var(--g2);color:#07130b}
+.vc.live .vc-p{width:40px;opacity:1;visibility:visible}.vc.live .vc-i,.vc.live .vc-l{display:none}.vc.live .vc-t{display:block}.vc.live .vc-o{padding:0 13px 0 3px}
+.vc button:focus-visible{outline:2px solid var(--g2);outline-offset:-4px;border-radius:10px}.vc.on button:focus-visible{outline-color:#07130b}
+.vc+.btn-tags{margin-left:8px}.pdf-bar .vc{display:none}
+body.is-mobile #btn-pdf{margin-right:6px}body.is-mobile .vc{min-height:40px;margin:0 9px 0 0;border-radius:12px}body.is-mobile .vc .vc-o{padding:0 10px}body.is-mobile .vc.live .vc-o{padding:0 11px 0 1px}body.is-mobile .vc.live .vc-p{width:36px}body.is-mobile .vc-l{display:none}.vc button,body.is-mobile .vc button{min-height:38px}
+.pdf-solo .pdf-bar .vc.live{display:flex;margin:0;border-color:#3b6b4d;background:#203a2b;color:var(--g2)}
+#vid{background:#080d0a}
+#vid-st{position:relative;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:20px;box-sizing:border-box;min-height:0;padding:14px 16px 96px}
+#vid-box{position:relative;flex:0 1 auto;width:100%;min-height:0;max-height:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#000;box-shadow:0 0 0 1px #1c2b22,0 26px 50px -30px #000}
+#vid-box>:not(svg):not(b){position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .4s}#vid.wait #vid-box>iframe{opacity:0}
+#vid-box>svg{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;color:var(--g2);opacity:0;transition:opacity .25s}#vid.wait #vid-box>svg{opacity:1;transition:opacity .25s .15s;animation:pdfturn 3.2s linear infinite}
+#vid-box.sound{aspect-ratio:auto;height:170px;background:#101d15}#vid-box.sound>audio{inset:auto 14px 22px;width:calc(100% - 28px);height:54px}
+#vid-box>b{position:absolute;inset:0;display:grid;place-items:center;color:var(--sm);font:italic 500 24px/1.3 var(--disp)}
+#vid-say{display:grid;justify-items:center;gap:12px;text-align:center}#vid-say:empty{display:none}#vid-say p{margin:0;color:var(--sm);font-size:17px;line-height:1.45;text-wrap:balance}#vid-say a{display:flex;align-items:center;min-height:46px;padding:0 22px;border-radius:23px;background:linear-gradient(178deg,#93dcae,#5fbd84);color:#07130b;font:700 17px/1 var(--body);text-decoration:none}
+#vid-menu a{display:flex;align-items:center;text-decoration:none}
+/* hidden on the computer: still there, only out of sight */
+#vid:not(.open){position:absolute;right:0;top:0;bottom:0;display:flex;width:480px;visibility:hidden;pointer-events:none}
+.pdf-solo #vid{position:fixed;left:0;right:0;top:var(--vt,0px);bottom:var(--kb,0px);z-index:59;width:auto;pointer-events:auto}
+.pdf-solo #vid-st{padding:8px 8px calc(14vh + 76px);touch-action:pan-y}
+.pulls #vid-box{pointer-events:none}
+.edt-main{position:relative}
+/* a phone held sideways: the picture gets all the room */
+@media(max-height:500px){.pdf-solo #vid-st{padding:4px 6px 6px}.pdf-solo #vid-box{width:auto;height:100%;max-width:100%}.pdf-solo #vid #vid-nm{visibility:hidden}.pdf-solo #vid .pdf-foot{bottom:auto;top:3px;height:50px;border-color:transparent;background:none;box-shadow:none}}
+/* a moment of the video in the note */
+.pg-ref.vt::before{content:'';display:inline-block;width:.52em;height:.62em;margin-right:.38em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+#pa-i.url{font:500 17px/1.3 var(--body);text-align:left;padding:0 15px}#pa-e{min-height:0;color:#ff9d86;font-size:16.5px}#pa-e:empty{display:none}#pa-e{margin:-8px 2px 14px}
+@media(prefers-reduced-motion:reduce){.vc,.vc *,#vid *{transition:none!important}#vid.wait #vid-box>svg{animation:none}}
+/* the bar at the foot belongs to its sheet, also when that is out of sight */
+.pdf:not(.open):not(.drag) .pdf-foot{visibility:hidden}.pdf-solo .pdf:not(.open):not(.drag) .pdf-foot{transition:visibility 0s .44s}
 /* ═══ binding ═══ */
 .einband{display:none}
 @media print{
@@ -1366,7 +1401,7 @@ body.drop #edt::after{content:'PDF';position:absolute;inset:70px 14px 14px;z-ind
   </div>
   <div class="ls-warn" id="ls-warn">
     <span style="display:flex;color:var(--g1)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 22 20H2z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></svg></span>
-    <span>Notes are stored in this browser only — <strong>Export Backup</strong> regularly to avoid data loss.</span>
+    <span>Notes live only in this browser. <strong>Back them up regularly</strong> so that nothing gets lost.</span>
     <button class="ls-close" id="ls-close">✕</button>
   </div>
   <div id="book-bar" style="display:none"><button type="button" class="bk-new"><b></b><small></small></button><a href="#" target="talib"></a><button type="button" class="bk-x" aria-label="✕">✕</button></div>
@@ -1384,6 +1419,7 @@ body.drop #edt::after{content:'PDF';position:absolute;inset:70px 14px 14px;z-ind
     <div class="edt-name" id="edt-name">Untitled</div>
     <div class="save-pill" id="save-pill"><div class="save-dot"></div><span id="save-lbl">Saved</span></div>
     <button type="button" id="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.500c3-1.200 5.800-.8 8 1 2.200-1.800 5-2.200 8-1v13c-3-1.200-5.800-.8-8 1-2.200-1.800-5-2.200-8-1z"/><path d="M12 6.500v13"/></svg>PDF</button>
+    <div class="vc"><button type="button" class="vc-p" tabindex="-1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="a" d="M8.500 5.700v12.600a.8.8 0 0 0 1.200.7l10-6.300a.8.8 0 0 0 0-1.400l-10-6.300a.8.8 0 0 0-1.200.7z"/><path class="b" d="M7.300 5h2.400c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H7.300c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1zM14.300 5h2.400c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1h-2.400c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1z"/></svg></button><button type="button" id="btn-vid" class="vc-o"><svg class="vc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="3.200"/><path d="M10.400 9.600v4.800l4.100-2.400z" fill="currentColor"/></svg><span class="vc-l">Video</span><b class="vc-t"></b></button></div>
     <button class="btn-tags" id="btn-tags">⟐ Sciences</button>
     <button class="btn-review" id="btn-review"><span id="review-lbl">Mark as Reviewed</span></button>
     <button class="edt-menu" id="edt-menu" aria-label="Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
@@ -1500,7 +1536,7 @@ body.drop #edt::after{content:'PDF';position:absolute;inset:70px 14px 14px;z-ind
         </div>
       </div>
     </main>
-  <section id="pdf" class="pdf" aria-label="PDF"><div id="pdf-grip" role="separator" aria-orientation="vertical" tabindex="0"></div><div class="pdf-bar"><div id="pdf-nm"></div><button type="button" id="pdf-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><button type="button" id="pdf-in1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button><button type="button" id="pdf-more" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.500 12h.01M12 12h.01M18.500 12h.01" stroke-width="3"/></svg></button><button type="button" id="pdf-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="c"><path d="M7 7l10 10M17 7L7 17"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="l"><path d="M14.500 6l-6 6 6 6"/></svg><span id="pdf-x-t"></span></button></div><div id="pdf-menu"><button type="button" id="pdf-m1"></button><button type="button" id="pdf-m2"></button><button type="button" id="pdf-m3"></button></div><div class="pdf-wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 6.500h11v11h-11z"/><path d="M12 4.200 19.800 12 12 19.800 4.200 12z"/></svg><span id="pdf-wait-t"></span></div><div id="pdf-sc" tabindex="0" aria-label="PDF"><div id="pdf-in"></div></div><div class="pdf-aim" id="pdf-aim" role="status"></div><div class="pdf-foot"><input id="pdf-num" type="text" inputmode="numeric" autocomplete="off"><span id="pdf-tot"></span><button type="button" id="pdf-ask" aria-pressed="false"><i aria-hidden="true">?</i><span id="pdf-ask-t"></span></button><button type="button" id="pdf-ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/><path d="M14 6.500l3.500 3.500"/></svg><span id="pdf-ref-t"></span></button></div></section>
+  <section id="pdf" class="pdf" aria-label="PDF"><div id="pdf-grip" role="separator" aria-orientation="vertical" tabindex="0"></div><div class="pdf-bar"><div id="pdf-nm"></div><div class="vc"><button type="button" class="vc-p" tabindex="-1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="a" d="M8.500 5.700v12.600a.8.8 0 0 0 1.200.7l10-6.300a.8.8 0 0 0 0-1.400l-10-6.300a.8.8 0 0 0-1.200.7z"/><path class="b" d="M7.300 5h2.400c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H7.300c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1zM14.300 5h2.400c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1h-2.400c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1z"/></svg></button><button type="button" class="vc-o"><svg class="vc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="3.200"/><path d="M10.400 9.600v4.800l4.100-2.400z" fill="currentColor"/></svg><span class="vc-l">Video</span><b class="vc-t"></b></button></div><button type="button" id="pdf-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><button type="button" id="pdf-in1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button><button type="button" id="pdf-more" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.500 12h.01M12 12h.01M18.500 12h.01" stroke-width="3"/></svg></button><button type="button" id="pdf-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="c"><path d="M7 7l10 10M17 7L7 17"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="l"><path d="M14.500 6l-6 6 6 6"/></svg><span id="pdf-x-t"></span></button></div><div id="pdf-menu"><button type="button" id="pdf-m1"></button><button type="button" id="pdf-m2"></button><button type="button" id="pdf-m3"></button></div><div class="pdf-wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 6.500h11v11h-11z"/><path d="M12 4.200 19.800 12 12 19.800 4.200 12z"/></svg><span id="pdf-wait-t"></span></div><div id="pdf-sc" tabindex="0" aria-label="PDF"><div id="pdf-in"></div></div><div class="pdf-aim" id="pdf-aim" role="status"></div><div class="pdf-foot"><input id="pdf-num" type="text" inputmode="numeric" autocomplete="off"><span id="pdf-tot"></span><button type="button" id="pdf-ask" aria-pressed="false"><i aria-hidden="true">?</i><span id="pdf-ask-t"></span></button><button type="button" id="pdf-ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/><path d="M14 6.500l3.500 3.500"/></svg><span id="pdf-ref-t"></span></button></div></section><section id="vid" class="pdf" aria-label="Video"><div id="vid-grip" role="separator" aria-orientation="vertical" tabindex="0"></div><div class="pdf-bar"><div id="vid-nm" dir="auto"></div><button type="button" id="vid-more" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.500 12h.01M12 12h.01M18.500 12h.01" stroke-width="3"/></svg></button><button type="button" id="vid-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="c"><path d="M7 7l10 10M17 7L7 17"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="l"><path d="M14.500 6l-6 6 6 6"/></svg><span id="vid-x-t"></span></button></div><div id="vid-menu"><a id="vid-m1" href="#" target="_blank" rel="noopener"></a><button type="button" id="vid-m2"></button><button type="button" id="vid-m3"></button></div><div id="vid-st"><div id="vid-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 6.500h11v11h-11z"/><path d="M12 4.200 19.800 12 12 19.800 4.200 12z"/></svg></div><div id="vid-say" role="status"></div></div><div class="pdf-foot"><span id="vid-t"></span><button type="button" id="vid-ask"><i aria-hidden="true">?</i><span id="vid-ask-t"></span></button><button type="button" id="vid-ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/><path d="M14 6.500l3.500 3.500"/></svg><span id="vid-ref-t"></span></button></div></section>
   </div>
 </div>
 
@@ -1535,7 +1571,6 @@ body.drop #edt::after{content:'PDF';position:absolute;inset:70px 14px 14px;z-ind
 
 <div class="toast" id="toast"></div>
 <div id="hk-badge"></div>
-<input type="file" id="imp-inp" accept=".json" style="display:none;">
 
 <script>
 const IA_HOME="https://talibalilm.github.io/FAWAAID/";
@@ -1581,16 +1616,16 @@ var LANG='en', MOBILE=false;
 try{ var _sl=localStorage.getItem('fawaaid-lang'); if(_sl==='en'||_sl==='de') LANG=_sl;
      else if((localStorage.getItem('talib_lang')||navigator.language||'en').slice(0,2)==='de') LANG='de'; }catch(_){}
 const T={
- en:{qOne:"Question", qTtl:"Questions for your Shaykh", qAim:"Tap the place on the page", qPh:"What would you like to ask?", qAns:"The answer of your Shaykh", qKeep:"Keep", qSave:"Save", qDel:"Delete question", qKept:"Question kept. It is in your note too", qGone:"Question deleted", qN1:"1 open question", qN:"# open questions", qAll:"Questions and answers", qBar:"For your Shaykh at the next lesson", qDoneN:"# answered", qOpen:"Open", qDone:"Answered", qNone:"No open questions", qNoneD:"No answers yet", qBack:"Library", qSend:"Share open questions", qGo:"Show in the note", qCopied:"Questions copied", lnQuestion:"Question", phbQuestion:"Your question…", shBtn:"Share as a picture", shPick:"Choose what should be on the card.", shGo:"Share", shSave:"Save picture", shLight:"Light", shDark:"Dark", shLong:"Too much text for one card. Choose less.", shNone:"Write something first", shSaved:"Picture saved", pdfAdd:"Add a PDF", pdfTtl:"PDF for this text", pdfI1:"Choose the PDF once. It is then there for all your notes on this text.", pdfI2:"“To my note” puts the page number into your note. Tap it later to return to that page.", pdfI3:"The PDF and your note stand side by side.", pdfI3s:"Swipe sideways to go from your note to the PDF and back.", pdfI4:"The PDF stays on this device only and is not part of the backup. So keep the original file.", pdfPick:"Choose a PDF", pdfMiss:"The PDF “#” is missing on this device. Choose it once more.", pdfP:"p.", pdfRef:"To my note", pdfNote:"Note", pdfOff:"Adjust page numbers", pdfOffQ:"Which page number is printed on this page?", pdfOk:"Apply", pdfSwap:"Choose another PDF", pdfRemove:"Remove PDF", pdfWait:"Opening the PDF", pdfMore:"More", pdfIn:"Larger", pdfOut:"Smaller", pdfGrip:"Divide the space", pdfClose:"Close PDF", pdfDel:"Remove the PDF from this device? Your notes stay.", pdfSwapQ:"Replace the PDF for this text?", pdfGone:"PDF removed", pdfDelToo:"Its PDF will be removed from this device too.", pdfBig:"This PDF is # MB in size. It may be slow on older devices. Add it anyway?", pdfFull:"Not enough storage on this device for this PDF", pdfBad:"This file cannot be opened as a PDF", pdfLocked:"This PDF is protected by a password", pdfEngine:"The PDF reader could not load. Check your internet connection", pdfLost:"The PDF is no longer on this device", instApp:"Install as an app", undo:"Undo", blockGone:"Block deleted", toMap:"Open in the roadmap", bookNew:"Write a note on this text", noNotes:"No notes on this text yet", noNotesSub:"Write down what you learn from your Shaykh.", tools:"Tools",
+ en:{qOne:"Question", qTtl:"Questions for your Shaykh", qAim:"Tap the place on the page", qPh:"What would you like to ask?", qAns:"The answer of your Shaykh", qKeep:"Keep", qSave:"Save", qDel:"Delete question", qKept:"Question kept. It is in your note too", qGone:"Question deleted", qN1:"1 open question", qN:"# open questions", qAll:"Questions and answers", qBar:"For your Shaykh at the next lesson", qDoneN:"# answered", qOpen:"Open", qDone:"Answered", qNone:"No open questions", qNoneD:"No answers yet", qBack:"Library", qSend:"Share open questions", qGo:"Show in the note", qCopied:"Questions copied", lnQuestion:"Question", phbQuestion:"Your question…", shBtn:"Share as a picture", shPick:"Choose what should be on the card.", shGo:"Share", shSave:"Save picture", shLight:"Light", shDark:"Dark", shLong:"Too much text for one card. Choose less.", shNone:"Write something first", shSaved:"Picture saved", pdfAdd:"Add a PDF", pdfTtl:"PDF for this text", pdfI1:"Choose the PDF once. It is then there for all your notes on this text.", pdfI2:"“To my note” puts the page number into your note. Tap it later to return to that page.", pdfI3:"The PDF and your note stand side by side.", pdfI3s:"Swipe sideways to go from your note to the PDF and back.", pdfI4:"The PDF stays on this device only and is not part of the backup. So keep the original file.", pdfPick:"Choose a PDF", pdfMiss:"The PDF “#” is missing on this device. Choose it once more.", pdfP:"p.", pdfRef:"To my note", pdfNote:"Note", pdfOff:"Adjust page numbers", pdfOffQ:"Which page number is printed on this page?", pdfOk:"Apply", pdfSwap:"Choose another PDF", pdfRemove:"Remove PDF", pdfWait:"Opening the PDF", pdfMore:"More", pdfIn:"Larger", pdfOut:"Smaller", pdfGrip:"Divide the space", pdfClose:"Close PDF", pdfDel:"Remove the PDF from this device? Your notes stay.", pdfSwapQ:"Replace the PDF for this text?", pdfGone:"PDF removed", pdfDelToo:"Its PDF will be removed from this device too.", pdfBig:"This PDF is # MB in size. It may be slow on older devices. Add it anyway?", pdfFull:"Not enough storage on this device for this PDF", pdfBad:"This file cannot be opened as a PDF", pdfLocked:"This PDF is protected by a password", pdfEngine:"The PDF reader could not load. Check your internet connection", pdfLost:"The PDF is no longer on this device", vidAdd:"Add a video link", vidTtl:"Video for this text", vidQ:"Paste a link, for example from YouTube.", vidI1:"The video plays next to your note and goes on while you write.", vidI1s:"Then simply keep swiping: note, PDF, video. It goes on while you read or write.", vidI2:"“To my note” puts the moment into your note. Tap it later to go on from there.", vidI3:"Videos need an internet connection. Where you stopped is remembered on this device.", vidBad:"This is not a link. Copy it once more.", vidShow:"Show the video", vidClose:"Close the video", vidPlay:"Resume", vidPause:"Pause", vidGo:"Open on YouTube", vidOut:"Open the link", vidSwap:"Use another link", vidRemove:"Remove link", vidGone:"Link removed", vidOff:"You need an internet connection for the video.", vidE1:"This video may only be played on YouTube itself.", vidE2:"This video is private or no longer there.", vidE3:"The video is not loading right now.", vidPage:"This link opens in a new window.", instApp:"Install as an app", undo:"Undo", blockGone:"Block deleted", toMap:"Open in the roadmap", bookNew:"Write a note on this text", noNotes:"No notes on this text yet", noNotesSub:"Write down what you learn from your Shaykh.", tools:"Tools",
   tagline:"Islamic Study Notes",
   obWrite:"Write & organise", obReview:"Review & remember", obBackup:"Back up your notes",
   obWriteP:'Four colour-coded blocks — <strong style="color:#D4A015;">Āyah</strong>, <strong style="color:#58b57c;">Ḥadīth</strong>, <strong style="color:#86a9ea;">Athar</strong>, Note — on printable A4 pages.',
   obReviewP:"Spaced repetition schedules each note for review before you forget.",
-  obBackupP:'Your notes live only in this browser. They can disappear if you clear site data or stay away for seven days in Safari. <strong>Export a backup regularly.</strong><button type="button" class="ob-app" data-install onclick="installApp()">Install as an app</button>',
+  obBackupP:'Your notes live only in this browser. They can disappear if you clear site data or stay away for seven days in Safari. <strong>Back them up regularly.</strong><button type="button" class="ob-app" data-install onclick="installApp()">Install as an app</button>',
   begin:"Begin Studying", obNote:"Reopen this guide anytime via the About button in the library.",
   exportPdf:"Export All as PDF", exportBackup:"Export Backup", importBackup:"Import Backup", about:"About", newDoc:"New Document",
   searchPh:"Search by title, author, chapter, science, or text…",
-  lsWarn:'Notes are stored in this browser only — <strong>Export Backup</strong> regularly to avoid data loss.',
+  lsWarn:'Notes live only in this browser. <strong>Back them up regularly</strong> so that nothing gets lost.',
   back:"← Library", done:"Done",
   secDoc:"Document", secTypes:'Note Types<span class="kb"> &nbsp;·&nbsp; click or Alt+key</span>', secActions:"Actions", secShort:"Shortcuts",
   fTitle:"Book Title", fAuthor:"Author", fChapter:"Chapter / Section", fLayout:"First Page Layout", fPageNum:"Which page number is this?",
@@ -1619,22 +1654,22 @@ const T={
   untitled:"Untitled Document", open:"Open ↗", justNow:"Just now", mAgo:"m ago", hAgo:"h ago", dAgo:"d ago",
   noExport:"No documents to export", preparing:"Preparing", forPdf:"for PDF…", backupExported:"Backup exported — keep this file safe",
   imported:"Imported", docDeleted:"Document deleted", clickBlockFirst:"Tap a block first", tagsCleared:"Tags cleared", sciSaved:"saved",
-  nextReview:"Next review:", switchedTo:"→", saveFailed:"⚠ Save failed — export a backup",
+  nextReview:"Next review:", switchedTo:"→", saveFailed:"⚠ Save failed. Back up everything now",
   confDel:'Delete "#"?',
-  alertQuota:"Storage is full — this note may not be saved.\n\nExport a backup, then remove a few old documents to free space.",
-  alertSave:"Saving failed in this browser (private mode can block storage).\n\nExport a backup so your work is not lost.",
+  alertQuota:"Storage is full — this note may not be saved.\n\nBack up everything first, then remove a few old notes to free space.",
+  alertSave:"Saving failed in this browser (private mode can block storage).\n\nBack up everything now so that your work is not lost.",
   alertImport:"Invalid backup file. Use a file exported from this app.",
   lastReviewed:"Last reviewed:", rep:"Rep", ease:"Ease", untitledShort:"Untitled"},
- de:{qOne:"Frage", qTtl:"Fragen an den Shaykh", qAim:"Tippe auf die Stelle", qPh:"Was möchtest du fragen?", qAns:"Antwort des Shaykh", qKeep:"Merken", qSave:"Speichern", qDel:"Frage löschen", qKept:"Frage gemerkt. Sie steht auch in deiner Notiz", qGone:"Frage gelöscht", qN1:"1 offene Frage", qN:"# offene Fragen", qAll:"Fragen und Antworten", qBar:"Für deinen nächsten Unterricht", qDoneN:"# beantwortet", qOpen:"Offen", qDone:"Beantwortet", qNone:"Keine offenen Fragen", qNoneD:"Noch keine Antworten", qBack:"Bibliothek", qSend:"Offene Fragen teilen", qGo:"In der Notiz zeigen", qCopied:"Fragen kopiert", lnQuestion:"Frage", phbQuestion:"Deine Frage …", shBtn:"Als Bild teilen", shPick:"Wähle, was auf der Karte stehen soll.", shGo:"Teilen", shSave:"Bild speichern", shLight:"Hell", shDark:"Dunkel", shLong:"Zu viel Text für eine Karte. Wähle weniger aus.", shNone:"Schreib zuerst etwas", shSaved:"Bild gespeichert", pdfAdd:"PDF hinterlegen", pdfTtl:"PDF zum Werk", pdfI1:"Wähle das PDF einmal aus. Danach ist es bei allen Notizen zu diesem Werk dabei.", pdfI2:"„In die Notiz“ setzt die Seitenzahl in deine Notiz. Tippst du sie später an, öffnet sich diese Seite.", pdfI3:"PDF und Notiz stehen nebeneinander.", pdfI3s:"Wische zur Seite, um zwischen Notiz und PDF zu wechseln.", pdfI4:"Das PDF liegt nur auf diesem Gerät und ist nicht im Backup. Behalte deshalb die Originaldatei.", pdfPick:"PDF auswählen", pdfMiss:"Auf diesem Gerät fehlt das PDF „#“. Wähle es noch einmal aus.", pdfP:"S.", pdfRef:"In die Notiz", pdfNote:"Notiz", pdfOff:"Seitenzahlen anpassen", pdfOffQ:"Welche Seitenzahl steht auf dieser Seite?", pdfOk:"Übernehmen", pdfSwap:"Anderes PDF wählen", pdfRemove:"PDF entfernen", pdfWait:"PDF wird geöffnet", pdfMore:"Mehr", pdfIn:"Größer", pdfOut:"Kleiner", pdfGrip:"Platz aufteilen", pdfClose:"PDF schließen", pdfDel:"PDF von diesem Gerät entfernen? Deine Notizen bleiben.", pdfSwapQ:"Das PDF zu diesem Werk ersetzen?", pdfGone:"PDF entfernt", pdfDelToo:"Auch das PDF dazu wird von diesem Gerät entfernt.", pdfBig:"Dieses PDF ist # MB groß. Auf älteren Geräten kann es langsam sein. Trotzdem hinterlegen?", pdfFull:"Auf diesem Gerät ist zu wenig Platz für dieses PDF", pdfBad:"Diese Datei lässt sich nicht als PDF öffnen", pdfLocked:"Dieses PDF ist mit einem Passwort geschützt", pdfEngine:"Der PDF-Leser konnte nicht laden. Prüfe deine Internetverbindung", pdfLost:"Das PDF liegt nicht mehr auf diesem Gerät", instApp:"Als App installieren", undo:"Rückgängig", blockGone:"Block gelöscht", toMap:"Im Wegweiser öffnen", bookNew:"Notiz zu diesem Werk schreiben", noNotes:"Noch keine Notizen zu diesem Text", noNotesSub:"Halte fest, was du von deinem Shaykh lernst.", tools:"Werkzeuge",
+ de:{qOne:"Frage", qTtl:"Fragen an den Shaykh", qAim:"Tippe auf die Stelle", qPh:"Was möchtest du fragen?", qAns:"Antwort des Shaykh", qKeep:"Merken", qSave:"Speichern", qDel:"Frage löschen", qKept:"Frage gemerkt. Sie steht auch in deiner Notiz", qGone:"Frage gelöscht", qN1:"1 offene Frage", qN:"# offene Fragen", qAll:"Fragen und Antworten", qBar:"Für deinen nächsten Unterricht", qDoneN:"# beantwortet", qOpen:"Offen", qDone:"Beantwortet", qNone:"Keine offenen Fragen", qNoneD:"Noch keine Antworten", qBack:"Bibliothek", qSend:"Offene Fragen teilen", qGo:"In der Notiz zeigen", qCopied:"Fragen kopiert", lnQuestion:"Frage", phbQuestion:"Deine Frage …", shBtn:"Als Bild teilen", shPick:"Wähle, was auf der Karte stehen soll.", shGo:"Teilen", shSave:"Bild speichern", shLight:"Hell", shDark:"Dunkel", shLong:"Zu viel Text für eine Karte. Wähle weniger aus.", shNone:"Schreib zuerst etwas", shSaved:"Bild gespeichert", pdfAdd:"PDF hinterlegen", pdfTtl:"PDF zum Werk", pdfI1:"Wähle das PDF einmal aus. Danach ist es bei allen Notizen zu diesem Werk dabei.", pdfI2:"„In die Notiz“ setzt die Seitenzahl in deine Notiz. Tippst du sie später an, öffnet sich diese Seite.", pdfI3:"PDF und Notiz stehen nebeneinander.", pdfI3s:"Wische zur Seite, um zwischen Notiz und PDF zu wechseln.", pdfI4:"Das PDF liegt nur auf diesem Gerät und ist nicht in der Sicherung. Behalte deshalb die Originaldatei.", pdfPick:"PDF auswählen", pdfMiss:"Auf diesem Gerät fehlt das PDF „#“. Wähle es noch einmal aus.", pdfP:"S.", pdfRef:"In die Notiz", pdfNote:"Notiz", pdfOff:"Seitenzahlen anpassen", pdfOffQ:"Welche Seitenzahl steht auf dieser Seite?", pdfOk:"Übernehmen", pdfSwap:"Anderes PDF wählen", pdfRemove:"PDF entfernen", pdfWait:"PDF wird geöffnet", pdfMore:"Mehr", pdfIn:"Größer", pdfOut:"Kleiner", pdfGrip:"Platz aufteilen", pdfClose:"PDF schließen", pdfDel:"PDF von diesem Gerät entfernen? Deine Notizen bleiben.", pdfSwapQ:"Das PDF zu diesem Werk ersetzen?", pdfGone:"PDF entfernt", pdfDelToo:"Auch das PDF dazu wird von diesem Gerät entfernt.", pdfBig:"Dieses PDF ist # MB groß. Auf älteren Geräten kann es langsam sein. Trotzdem hinterlegen?", pdfFull:"Auf diesem Gerät ist zu wenig Platz für dieses PDF", pdfBad:"Diese Datei lässt sich nicht als PDF öffnen", pdfLocked:"Dieses PDF ist mit einem Passwort geschützt", pdfEngine:"Der PDF-Leser konnte nicht laden. Prüfe deine Internetverbindung", pdfLost:"Das PDF liegt nicht mehr auf diesem Gerät", vidAdd:"Video-Link hinterlegen", vidTtl:"Video zum Werk", vidQ:"Füge einen Link ein, zum Beispiel von YouTube.", vidI1:"Das Video steht neben deiner Notiz und läuft weiter, während du schreibst.", vidI1s:"Danach wischst du einfach weiter: Notiz, PDF, Video. Es läuft weiter, während du liest oder schreibst.", vidI2:"„In die Notiz“ setzt die Stelle in deine Notiz. Tippst du sie später an, geht es dort weiter.", vidI3:"Videos brauchen Internet. Wo du aufgehört hast, merkt sich dieses Gerät.", vidBad:"Das ist kein Link. Kopiere ihn noch einmal.", vidShow:"Video zeigen", vidClose:"Video schließen", vidPlay:"Weiter abspielen", vidPause:"Anhalten", vidGo:"Auf YouTube öffnen", vidOut:"Link öffnen", vidSwap:"Anderer Link", vidRemove:"Link entfernen", vidGone:"Link entfernt", vidOff:"Für das Video brauchst du Internet.", vidE1:"Dieses Video darf nur auf YouTube selbst laufen.", vidE2:"Dieses Video ist privat oder nicht mehr da.", vidE3:"Das Video lädt gerade nicht.", vidPage:"Dieser Link öffnet sich in einem neuen Fenster.", instApp:"Als App installieren", undo:"Rückgängig", blockGone:"Block gelöscht", toMap:"Im Wegweiser öffnen", bookNew:"Notiz zu diesem Werk schreiben", noNotes:"Noch keine Notizen zu diesem Text", noNotesSub:"Halte fest, was du von deinem Shaykh lernst.", tools:"Werkzeuge",
   tagline:"Islamische Studiennotizen",
   obWrite:"Schreiben & ordnen", obReview:"Wiederholen & behalten", obBackup:"Sichere deine Notizen",
   obWriteP:'Vier farbcodierte Blöcke — <strong style="color:#D4A015;">Āya</strong>, <strong style="color:#58b57c;">Ḥadīth</strong>, <strong style="color:#86a9ea;">Athar</strong>, Notiz — auf druckbaren A4-Seiten.',
   obReviewP:"Verteilte Wiederholung plant jede Notiz zur Wiederholung, bevor du sie vergisst.",
-  obBackupP:'Deine Notizen liegen nur in diesem Browser. Sie können verschwinden, wenn du Websitedaten löschst oder in Safari sieben Tage nicht hier warst. <strong>Exportiere regelmäßig ein Backup.</strong><button type="button" class="ob-app" data-install onclick="installApp()">Als App installieren</button>',
+  obBackupP:'Deine Notizen liegen nur in diesem Browser. Sie können verschwinden, wenn du Websitedaten löschst oder in Safari sieben Tage nicht hier warst. <strong>Sichere sie regelmäßig.</strong><button type="button" class="ob-app" data-install onclick="installApp()">Als App installieren</button>',
   begin:"Studium beginnen", obNote:"Diese Anleitung jederzeit über die Schaltfläche „Über“ in der Bibliothek erneut öffnen.",
   exportPdf:"Alle als PDF exportieren", exportBackup:"Backup exportieren", importBackup:"Backup importieren", about:"Über", newDoc:"Neues Dokument",
   searchPh:"Nach Titel, Autor, Kapitel, Wissenschaft oder Text suchen…",
-  lsWarn:'Notizen werden nur in diesem Browser gespeichert — <strong>exportiere regelmäßig ein Backup</strong>, um Datenverlust zu vermeiden.',
+  lsWarn:'Notizen liegen nur in diesem Browser. <strong>Sichere sie regelmäßig</strong>, damit nichts verloren geht.',
   back:"← Bibliothek", done:"Fertig",
   secDoc:"Dokument", secTypes:'Notiztypen<span class="kb"> &nbsp;·&nbsp; Klick oder Alt+Taste</span>', secActions:"Aktionen", secShort:"Tastenkürzel",
   fTitle:"Buchtitel", fAuthor:"Autor", fChapter:"Kapitel / Abschnitt", fLayout:"Layout der ersten Seite", fPageNum:"Welche Seitenzahl ist das?",
@@ -1663,10 +1698,10 @@ const T={
   untitled:"Unbenanntes Dokument", open:"Öffnen ↗", justNow:"Gerade eben", mAgo:" Min.", hAgo:" Std.", dAgo:" T",
   noExport:"Keine Dokumente zum Exportieren", preparing:"Bereite", forPdf:"für PDF vor…", backupExported:"Backup exportiert — bewahre diese Datei sicher auf",
   imported:"Importiert", docDeleted:"Dokument gelöscht", clickBlockFirst:"Tippe zuerst auf einen Block", tagsCleared:"Tags entfernt", sciSaved:"gespeichert",
-  nextReview:"Nächste Wiederholung:", switchedTo:"→", saveFailed:"⚠ Speichern fehlgeschlagen — exportiere ein Backup",
+  nextReview:"Nächste Wiederholung:", switchedTo:"→", saveFailed:"⚠ Speichern fehlgeschlagen. Sichere jetzt alles",
   confDel:'„#“ löschen?',
-  alertQuota:"Der Speicher ist voll — diese Notiz wird evtl. nicht gespeichert.\n\nExportiere ein Backup und entferne dann ein paar alte Dokumente, um Platz zu schaffen.",
-  alertSave:"Speichern in diesem Browser fehlgeschlagen (privater Modus kann Speicher blockieren).\n\nExportiere ein Backup, damit deine Arbeit nicht verloren geht.",
+  alertQuota:"Der Speicher ist voll — diese Notiz wird evtl. nicht gespeichert.\n\nSichere zuerst alles und entferne dann ein paar alte Notizen, um Platz zu schaffen.",
+  alertSave:"Speichern in diesem Browser fehlgeschlagen (privater Modus kann Speicher blockieren).\n\nSichere jetzt alles, damit deine Arbeit nicht verloren geht.",
   alertImport:"Ungültige Backup-Datei. Verwende eine aus dieser App exportierte Datei.",
   lastReviewed:"Zuletzt wiederholt:", rep:"Wdh.", ease:"Faktor", untitledShort:"Unbenannt"}
 };
@@ -1880,8 +1915,8 @@ const BACKUP=(()=>{
     return null;
   }
   function clean(s){ if(typeof s!=="string")return ""; if(!/[<&]/.test(s))return s; const t=document.createElement("template");t.innerHTML=s;
-    (function go(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType!==1||/^(SCRIPT|STYLE|IFRAME|OBJECT|TEMPLATE|SVG|MATH|LINK|META)$/i.test(c.nodeName)){c.remove();return;}go(c);const p=c.nodeName==="SPAN"&&c.classList.contains("pg-ref")&&/^\d{1,5}$/.test(c.dataset.p||"")?c.dataset.p:null;
-      if(/^(BR|DIV|P|B|I|U|EM|STRONG|SPAN)$/.test(c.nodeName)){[...c.attributes].forEach(a=>c.removeAttribute(a.name));if(p){c.textContent=c.textContent;c.className="pg-ref";c.setAttribute("contenteditable","false");c.dataset.p=p;}}else c.replaceWith(...c.childNodes);});})(t.content); return t.innerHTML; }
+    (function go(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType!==1||/^(SCRIPT|STYLE|IFRAME|OBJECT|TEMPLATE|SVG|MATH|LINK|META)$/i.test(c.nodeName)){c.remove();return;}go(c);const g=c.nodeName==="SPAN"&&c.classList.contains("pg-ref"),p=g&&/^\d{1,5}$/.test(c.dataset.p||"")?c.dataset.p:null,v=g&&/^\d{1,6}$/.test(c.dataset.t||"")&&/^https:\/\/[^\s"'<>]{4,900}$/.test(c.dataset.u||"")?[c.dataset.t,c.dataset.u]:null;
+      if(/^(BR|DIV|P|B|I|U|EM|STRONG|SPAN)$/.test(c.nodeName)){[...c.attributes].forEach(a=>c.removeAttribute(a.name));if(p||v){c.textContent=c.textContent;c.className="pg-ref"+(v?" vt":"");c.setAttribute("contenteditable","false");if(p)c.dataset.p=p;else[c.dataset.t,c.dataset.u]=v;}}else c.replaceWith(...c.childNodes);});})(t.content); return t.innerHTML; }
   async function restore(r){
     const L=r.ls,mine=k=>obj(get(k)),theirs=k=>obj(L[k]),only=k=>{if(L[k]!=null&&get(k)==null)put(k,L[k]);};
     if(L.talib_progress){ const a=mine("talib_progress")||{},b=theirs("talib_progress")||{},rank={started:1,finished:2},empty=!Object.keys(a).length; Object.keys(b).forEach(k=>{if(rank[b[k]]>(rank[a[k]]||0))a[k]=b[k];}); put("talib_progress",JSON.stringify(a));
@@ -1920,6 +1955,7 @@ function normDoc(d){
   d.chapter=typeof d.chapter==='string'?d.chapter:'';
   if(typeof d.link!=='string'||!d.link) delete d.link;      // the text of the roadmap these notes belong to
   if(d.pdf&&typeof d.pdf==='object'&&/^[\w-]{1,60}$/.test(d.pdf.id)) d.pdf={id:d.pdf.id,name:String(d.pdf.name||'PDF').slice(0,200),...(parseInt(d.pdf.off)?{off:parseInt(d.pdf.off)}:{})}; else delete d.pdf;      // the file itself lies apart from the notes
+  if(d.video&&typeof d.video==='object'&&typeof d.video.u==='string'&&(d.video.u===''||/^https:\/\//.test(d.video.u))) d.video={u:d.video.u.slice(0,900)}; else delete d.video;      // empty: taken away on purpose
   d.pageType = d.pageType==='cont' ? 'cont' : 'chapter';
   d.pgStart  = Math.max(1, parseInt(d.pgStart)||1);
   d.blocks = Array.isArray(d.blocks) ? d.blocks.filter(b=>b&&typeof b==='object') : [];
@@ -2380,7 +2416,7 @@ document.getElementById('pg-start').addEventListener('input',e=>applyPageStart(e
    LOAD / SAVE
 ══════════════════════════════════ */
 let dirty=false;
-const emptyDoc=d=>!(d.pdf&&PDFX.has(d.pdf.id))&&(!d.title&&!d.author||!!d.link)&&!d.chapter&&!d.blocks.some(b=>b.html.replace(/<[^>]*>|&nbsp;/g,'').trim());
+const emptyDoc=d=>!(d.pdf&&PDFX.has(d.pdf.id))&&!(d.video&&d.video.u)&&(!d.title&&!d.author||!!d.link)&&!d.chapter&&!d.blocks.some(b=>b.html.replace(/<[^>]*>|&nbsp;/g,'').trim());
 function loadDoc(id){
   const doc=DB.get(id); if(!doc){ currentDocId=null; toLibrary(); return false; }
   clearTimeout(saveTimer); clearTimeout(layoutTimer); dirty=false;
@@ -2813,10 +2849,10 @@ function caretEnd(el){ try{const r=document.createRange();r.selectNodeContents(e
 ══════════════════════════════════ */
 const QA=(()=>{
 const $=id=>document.getElementById(id), ql=$('ql'), qb=$('ql-b'); let tab='open', shownIds=new Set();
-const plain=h=>{ const d=document.createElement('div'); d.innerHTML=(h||'').replace(/<(?:br|\/div|\/p)[^>]*>/gi,'$&\n'); const c=d.querySelector('.pg-ref'), p=c?+c.dataset.p:0; d.querySelectorAll('.pg-ref').forEach(x=>x.remove()); return {t:d.textContent.replace(/\u00a0/g,' ').replace(/\n{2,}/g,'\n').trim(),p,ref:c?c.outerHTML:''}; };
+const plain=h=>{ const d=document.createElement('div'); d.innerHTML=(h||'').replace(/<(?:br|\/div|\/p)[^>]*>/gi,'$&\n'); const c=d.querySelector('.pg-ref'), p=c&&+c.dataset.p||0, v=c&&c.dataset.t?{t:+c.dataset.t,u:c.dataset.u}:null; d.querySelectorAll('.pg-ref').forEach(x=>x.remove()); return {t:d.textContent.replace(/\u00a0/g,' ').replace(/\n{2,}/g,'\n').trim(),p,v,ref:c?c.outerHTML:''}; };
 const done=b=>!!(b.ans||'').trim();
 /* all questions that say something; what is being typed right now counts too */
-function all(){ if(inEditor()&&dirty) saveCurrentDoc(); const L=[]; DB.all().forEach(d=>d.blocks.forEach(b=>{ if(b.type!=='question') return; const q=plain(b.html); if(q.t) L.push({d,b,t:q.t,p:q.p||b.at&&b.at[0]||0,done:done(b)}); })); return L; }
+function all(){ if(inEditor()&&dirty) saveCurrentDoc(); const L=[]; DB.all().forEach(d=>d.blocks.forEach(b=>{ if(b.type!=='question') return; const q=plain(b.html); if(q.t) L.push({d,b,t:q.t,p:q.p||b.at&&b.at[0]||0,v:q.v,done:done(b)}); })); return L; }
 const domOf=(d,id)=>inEditor()&&currentDocId===d?allBlocks().find(b=>b.dataset.blockId===id):null;
 function change(docId,id,v){                                  // text, answer or nothing at all (deleted)
   const el=domOf(docId,id), d=DB.get(docId); if(!d) return;
@@ -2834,12 +2870,12 @@ const extra=b=>{ const a=b.querySelector('.q-ans'), t=a?a.innerText.replace(/\u0
 pages.addEventListener('input',e=>{ const a=e.target.closest('.q-ans'); if(!a) return; if(!a.textContent.trim()&&a.childNodes.length) a.replaceChildren(); if(mark(a.closest('.block'))) setTimeout(saveCurrentDoc); });
 pages.addEventListener('beforeinput',e=>{ if(e.target.closest('.q-ans')&&e.inputType==='insertParagraph'){ e.preventDefault(); document.execCommand('insertLineBreak'); } });
 pages.addEventListener('paste',e=>{ if(!e.target.closest('.q-ans')) return; e.preventDefault(); document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain')); });
-/* from the PDF: [page, x, y] */
-function add(p,x,y,text){ const at=[p,+x.toFixed(3),+y.toFixed(3)], a=allBlocks(), l=a[a.length-1], html=write(PDFX.chipHTML(p),text); let b; if(l&&isEmpty(l.querySelector('.block-text'))&&!l.querySelector('.q-ans')){ b=mkBlock('question',html,{at}); l.replaceWith(b); layoutNow(); } else { b=mkBlock('question',html,{at}); (l?l.after(b):lastBody().appendChild(b)); layoutNow(); if(!MOBILE) b.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'}); } dirty=true; saveCurrentDoc(); return b.dataset.blockId; }
+/* from the PDF: [page, x, y]; from the video: its moment */
+function add(x,text){ const at=x.v?undefined:[x.p,+x.x.toFixed(3),+x.y.toFixed(3)], a=allBlocks(), l=a[a.length-1], html=write(x.v?VIDX.chip(x.v.t,x.v.u).outerHTML:PDFX.chipHTML(x.p),text); let b; if(l&&isEmpty(l.querySelector('.block-text'))&&!l.querySelector('.q-ans')){ b=mkBlock('question',html,{at}); l.replaceWith(b); layoutNow(); } else { b=mkBlock('question',html,{at}); (l?l.after(b):lastBody().appendChild(b)); layoutNow(); if(!MOBILE) b.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'}); } dirty=true; saveCurrentDoc(); return b.dataset.blockId; }
 /* the small window for one question, over the PDF */
-function edit(x){ PDFX.ask({qa:true,h:tr('qOne')+(x.p?' · '+PDFX.label(x.p):''),html:`<textarea id="pa-q" rows="3" maxlength="2000" placeholder="${tr('qPh')}"></textarea>`+(x.b?`<textarea id="pa-a" rows="3" maxlength="6000" placeholder="${tr('qAns')}"></textarea>`:''),ok:tr(x.b?'qSave':'qKeep'),
+function edit(x){ PDFX.ask({qa:true,h:tr('qOne')+(x.v?' · '+VIDX.clock(x.v.t):x.p?' · '+PDFX.label(x.p):''),html:`<textarea id="pa-q" rows="3" maxlength="2000" placeholder="${tr('qPh')}"></textarea>`+(x.b?`<textarea id="pa-a" rows="3" maxlength="6000" placeholder="${tr('qAns')}"></textarea>`:''),ok:tr(x.b?'qSave':'qKeep'),
   init(){ const q=$('pa-q'), a=$('pa-a'); q.dir='auto'; q.value=x.t||''; if(a){ a.dir='auto'; a.value=x.b.ans||''; } [q,a].forEach(e=>{ if(!e) return; grow(e); e.addEventListener('input',()=>grow(e)); }); if(!x.b) q.focus(); },
-  done(){ const t=$('pa-q').value.trim(), a=$('pa-a'); if(!x.b){ if(!t) return; add(x.p,x.x,x.y,t); PDFX.pins(x.p); showToast(tr('qKept')); } else if(!t) change(x.d.id,x.b.id,null); else change(x.d.id,x.b.id,{t,ans:a.value}); },
+  done(){ const t=$('pa-q').value.trim(), a=$('pa-a'); if(!x.b){ if(!t) return; add(x,t); PDFX.pins(x.p); showToast(tr('qKept')); } else if(!t) change(x.d.id,x.b.id,null); else change(x.d.id,x.b.id,{t,ans:a.value}); },
   gone(){ if(!x.b) PDFX.pins(); }, extra:x.b?{t:tr('qDel'),f(){ const d=x.d.id, b={...x.b}; change(d,b.id,null); showToast(tr('qGone'),()=>{ const el=inEditor()&&currentDocId===d; if(el){ const n=mkBlock('question',b.html,b); lastBody().appendChild(n); layoutNow(); dirty=true; saveCurrentDoc(); } else { const z=DB.get(d); if(z){ z.blocks.push(b); z.updatedAt=Date.now(); DB.save(z); } } PDFX.pins(); }); }}:null}); }
 const grow=e=>{ e.style.height='auto'; e.style.height=Math.min(e.scrollHeight+2,innerHeight*.34)+'px'; };
 /* the questions on the pages of one PDF */
@@ -2855,22 +2891,22 @@ function draw(){
   $('ql-t').textContent=tr('qTtl'); $('ql-1').innerHTML=tr('qOpen')+` <b>${o.length}</b>`; $('ql-2').innerHTML=tr('qDone')+` <b>${d.length}</b>`; $('ql-1').setAttribute('aria-selected',tab==='open'); $('ql-2').setAttribute('aria-selected',tab!=='open'); $('ql-s').style.visibility=tab==='open'&&o.length?'':'hidden';
   qb.replaceChildren(); if(!now.length){ qb.innerHTML=`<div class="ql-e"><svg viewBox="-30 -30 60 60" aria-hidden="true"><path d="M-17-17H17V17H-17z"/><path d="M-17-17H17V17H-17z" transform="rotate(45)"/></svg><p>${tr(tab==='open'?'qNone':'qNoneD')}</p></div>`; return; }
   const G=new Map(); now.forEach(x=>{ const k=x.d.link||bookKey(x.d.title)||x.d.id; if(!G.has(k)) G.set(k,[]); G.get(k).push(x); }); let n=0;
-  G.forEach(l=>{ l.sort((a,b)=>(a.p||1e6)-(b.p||1e6)); const s=document.createElement('section'); s.innerHTML=`<h3>${esc(l[0].d.title)||tr('untitled')}</h3>`; l.forEach(x=>{ const c=card(x); if(!calm.matches) c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(n++,8)*40,easing:'cubic-bezier(.2,.9,.22,1)',fill:'backwards'}); s.append(c); }); qb.append(s); });
+  G.forEach(l=>{ l.sort((a,b)=>(a.p||1e6)-(b.p||1e6)||(a.v?a.v.t:1e9)-(b.v?b.v.t:1e9)); const s=document.createElement('section'); s.innerHTML=`<h3>${esc(l[0].d.title)||tr('untitled')}</h3>`; l.forEach(x=>{ const c=card(x); if(!calm.matches) c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(n++,8)*40,easing:'cubic-bezier(.2,.9,.22,1)',fill:'backwards'}); s.append(c); }); qb.append(s); });
   qb.querySelectorAll('textarea').forEach(tall);
 }
 const tall=e=>{ e.style.height='auto'; e.style.height=e.scrollHeight+2+'px'; };
 function card(x){
   const c=document.createElement('article'); c.className='q-card'+(x.done?' ok':''); const m=PDFX.of(x.d);
   c.innerHTML=`<i aria-hidden="true"><span>?</span><svg viewBox="0 0 24 24"><path pathLength="1" d="M6 12.500l4 4 8-9"/></svg></i><div><button type="button" class="q-t" dir="auto"></button><textarea rows="1" maxlength="6000" dir="auto" placeholder="${tr('qAns')}" aria-label="${tr('qAns')}"></textarea></div>`;
-  const q=c.querySelector('.q-t'), a=c.querySelector('textarea'); q.textContent=x.t; q.title=tr('qGo'); if(x.p){ const r=document.createElement('button'); r.type='button'; r.className='pg-ref'; r.textContent=PDFX.label(x.p,m); r.addEventListener('click',()=>go(x,true)); c.querySelector('div').prepend(r); }
+  const q=c.querySelector('.q-t'), a=c.querySelector('textarea'); q.textContent=x.t; q.title=tr('qGo'); if(x.p||x.v){ const r=document.createElement('button'); r.type='button'; r.className='pg-ref'+(x.v?' vt':''); r.textContent=x.v?VIDX.clock(x.v.t):PDFX.label(x.p,m); r.addEventListener('click',()=>go(x,true)); c.querySelector('div').prepend(r); }
   a.value=x.b.ans||''; q.addEventListener('click',()=>go(x));
   a.addEventListener('input',()=>{ tall(a); c.classList.toggle('ok',!!a.value.trim()); flushOther(x); clearTimeout(tm); wait=()=>{ change(x.d.id,x.b.id,{ans:a.value}); counts(); }; tm=setTimeout(flush,500); }); a.addEventListener('blur',flush); return c;
 }
 let lastX=null; const flushOther=x=>{ if(lastX&&lastX!==x) flush(); lastX=x; };
 function counts(){ const L=all(), o=L.filter(x=>!x.done).length; $('ql-1').querySelector('b').textContent=o; $('ql-2').querySelector('b').textContent=L.length-o; }
-function go(x,pdf){ flush(); ql.classList.remove('open'); const show=()=>{ const b=allBlocks().find(e=>e.dataset.blockId===x.b.id); if(b){ b.scrollIntoView({block:'center'}); b.classList.add('flashed'); setTimeout(()=>b.classList.remove('flashed'),900); } const m=PDFX.of(DB.get(x.d.id)); if(pdf&&m&&x.p) PDFX.show(m,x.p); else if(pdf&&x.p) showToast(tr('pdfLost')); };
+function go(x,pdf){ flush(); ql.classList.remove('open'); const show=()=>{ const b=allBlocks().find(e=>e.dataset.blockId===x.b.id); if(b){ b.scrollIntoView({block:'center'}); b.classList.add('flashed'); setTimeout(()=>b.classList.remove('flashed'),900); } if(pdf&&x.v){ VIDX.at(x.v.u,x.v.t); return; } const m=PDFX.of(DB.get(x.d.id)); if(pdf&&m&&x.p) PDFX.show(m,x.p); else if(pdf&&x.p) showToast(tr('pdfLost')); };
   if(inEditor()&&currentDocId===x.d.id) show(); else { if(inEditor()){ saveCurrentDoc(); toLibrary(); } showEditor(x.d.id); setTimeout(show,calm.matches?60:480); } }
-async function send(){ const L=all().filter(x=>!x.done), G=new Map(); L.forEach(x=>{ const k=x.d.title||tr('untitled'); if(!G.has(k)) G.set(k,[]); G.get(k).push(x); }); let n=0; const t=[...G].map(([k,l])=>k+'\n'+l.map(x=>(++n)+'. '+x.t+(x.p?' ('+PDFX.label(x.p,PDFX.of(x.d))+')':'')).join('\n')).join('\n\n');
+async function send(){ const L=all().filter(x=>!x.done), G=new Map(); L.forEach(x=>{ const k=x.d.title||tr('untitled'); if(!G.has(k)) G.set(k,[]); G.get(k).push(x); }); let n=0; const t=[...G].map(([k,l])=>k+'\n'+l.map(x=>(++n)+'. '+x.t+(x.v?' ('+VIDX.clock(x.v.t)+')':x.p?' ('+PDFX.label(x.p,PDFX.of(x.d))+')':'')).join('\n')).join('\n\n');
   if(navigator.share&&matchMedia('(pointer:coarse)').matches) try{ await navigator.share({text:t}); return; }catch(e){ if(e&&e.name==='AbortError') return; } try{ await navigator.clipboard.writeText(t); showToast(tr('qCopied')); }catch(_){ showToast(tr('saveFailed')); } }
 $('ql-x').addEventListener('click',shut); $('ql-s').addEventListener('click',send); $('ql-1').addEventListener('click',()=>{ flush(); tab='open'; draw(); }); $('ql-2').addEventListener('click',()=>{ flush(); tab='done'; draw(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&ql.classList.contains('open')&&!PDFX.asking()){ e.preventDefault(); e.stopPropagation(); shut(); } },true);
@@ -2885,6 +2921,7 @@ const PDFX=(()=>{
 const $=id=>document.getElementById(id), BASE=new URL('./pdf/',document.baseURI).href;
 const pane=$('pdf'), sc=$('pdf-sc'), inn=$('pdf-in'), nm=$('pdf-nm'), num=$('pdf-num'), tot=$('pdf-tot'), menu=$('pdf-menu'), btn=$('btn-pdf'), inp=$('pdf-inp'), pa=$('pa');
 const META={}; let _db=null, _lib=null, V=null, turnNo=0, wantOpen=false;
+let W={isOpen:()=>false,of:()=>null,sync(){},leave(){},paint(){},back(){}};      // the video, which comes after the PDF (video.js)
 const ENGINE=['pdf.js','pdf.worker.js'].concat(['FoxitDingbats.pfb','FoxitFixed.pfb','FoxitFixedBold.pfb','FoxitFixedBoldItalic.pfb','FoxitFixedItalic.pfb','FoxitSerif.pfb','FoxitSerifBold.pfb','FoxitSerifBoldItalic.pfb','FoxitSerifItalic.pfb','FoxitSymbol.pfb','LiberationSans-Bold.ttf','LiberationSans-BoldItalic.ttf','LiberationSans-Italic.ttf','LiberationSans-Regular.ttf'].map(f=>'fonts/'+f));
 
 /* ── store: the file in one place, name, page and so on in another ── */
@@ -3008,24 +3045,28 @@ function show(m,page,blob,t){
   if(solo()&&document.activeElement) document.activeElement.blur(); if(!solo()&&!m.open){ m.open=true; putMeta(m); }
   reveal(); const was=V&&V.m.id===m.id&&!blob, go=prepare(m,blob,t); if(page){ if(was&&V.n) jump(page); else if(V) V.want=page; } return go;
 }
-function reveal(){
-  if(isOpen()) return; closeMenu(); const two=!solo(), a=two&&!calm.matches?pages.getBoundingClientRect():null; pane.style.transform=''; pane.classList.add('open'); fit();
-  if(a){ const b=pages.getBoundingClientRect(); pages.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,0) scale(${a.width/b.width})`},{transformOrigin:'0 0',transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.9,.22,1)'}); pane.animate([{transform:'translateX(60px)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.9,.22,1)'}); }
-  button();
+/* a pane beside the note (computer) or over it (phone); where one takes the place of the other, the note stays as it is */
+const GLIDE={duration:420,easing:'cubic-bezier(.2,.9,.22,1)'};
+function lay(el,on,old){
+  const two=!solo(), a=two&&!old&&!calm.matches&&inEditor()?pages.getBoundingClientRect():null; el.style.transform=''; el.classList.toggle('open',on); if(old) old.classList.remove('open'); fit();
+  if(a){ const b=pages.getBoundingClientRect(); pages.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,0) scale(${a.width/b.width})`},{transformOrigin:'0 0',transform:'none'}],GLIDE); }
+  if(two&&on&&!calm.matches) el.animate([{transform:`translateX(${old?24:60}px)`,opacity:0},{transform:'none',opacity:1}],GLIDE);
 }
-function hide(){ if(!isOpen()) return; closeMenu(); aim(false); num.blur(); const two=!solo(), a=two&&!calm.matches&&inEditor()?pages.getBoundingClientRect():null; remember(); pane.style.transform=''; pane.classList.remove('open'); fit(); if(a){ const b=pages.getBoundingClientRect(); pages.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,0) scale(${a.width/b.width})`},{transformOrigin:'0 0',transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.9,.22,1)'}); } button(); }
+function reveal(){ if(isOpen()){ W.back(); return; } closeMenu(); const old=!solo()&&W.isOpen()?W.pane:null; if(!old) W.back(); lay(pane,true,old); button(); W.paint(); }
+const rest=()=>{ closeMenu(); aim(false); num.blur(); remember(); };
+function hide(){ if(!isOpen()) return; rest(); lay(pane,false); button(); }
 function close(){ const m=V&&V.m; if(m&&!solo()&&m.open){ m.open=false; putMeta(m); } hide(); }
 /* side by side the sheet becomes as small as it must be, never larger than usual */
 function fit(){
-  const two=isOpen()&&!solo(), e=$('edt'); e.classList.toggle('two',two); e.classList.toggle('slim',two&&innerWidth<1680); document.body.classList.toggle('pdf-solo',solo()); document.body.classList.toggle('pdf-two',two); if(!two&&!MOBILE) closeDrawer();
+  const two=(isOpen()||W.isOpen())&&!solo(), e=$('edt'); e.classList.toggle('two',two); e.classList.toggle('slim',two&&innerWidth<1680); document.body.classList.toggle('pdf-solo',solo()); document.body.classList.toggle('pdf-two',two); if(!two&&!MOBILE) closeDrawer();
   preview.style.setProperty('--pz',two?Math.max(.45,Math.min(1,(preview.clientWidth-44)/794)).toFixed(3):1);
 }
 let _rw=0; new ResizeObserver(()=>{ const w=sc.clientWidth; if(!V||!V.n||!w||w===_rw){ _rw=w; return; } _rw=w; const r=sc.getBoundingClientRect(), g=V.goal, y=r.top+20, p=pointAt(r.left+r.width/2,y); if(V.z<minZ()) V.z=minZ(); measure(); if(g!=null) jump(g+1); else pin(p,r.left+r.width/2,y); tick(); }).observe(sc);
-window.addEventListener('resize',()=>{ fit(); closeMenu(); });
+window.addEventListener('resize',()=>{ setMode(); if(!solo()&&isOpen()&&W.isOpen()) pane.classList.remove('open'); fit(); closeMenu(); button(); });
 function button(){ const m=inEditor()||currentDocId?of(now()):null; btn.classList.toggle('has',!!m); btn.classList.toggle('on',isOpen()); btn.setAttribute('aria-pressed',isOpen()); btn.title=m?m.name:tr('pdfAdd'); btn.setAttribute('aria-label',m?'PDF: '+m.name:tr('pdfAdd')); document.body.classList.toggle('has-pdf',!!m); }
 /* called whenever a note is opened (fresh) or saved */
-function sync(d,fresh){ const m=of(d); button(); if(!fresh) return; if(V&&(!m||V.m.id!==m.id)) unload(); if(m&&m.open&&!solo()) show(m); else if(isOpen()) hide(); }
-function leave(){ caret=null; if(isOpen()){ pane.style.transform=''; pane.classList.remove('open'); fit(); } unload(); button(); }
+function sync(d,fresh){ const m=of(d); button(); W.sync(d,fresh); if(!fresh) return; if(V&&(!m||V.m.id!==m.id)) unload(); if(m&&m.open&&!solo()&&!W.isOpen()) show(m); else if(isOpen()) hide(); }
+function leave(){ caret=null; const any=isOpen()||W.isOpen(); W.leave(); pane.style.transform=''; pane.classList.remove('open'); if(any) fit(); unload(); button(); }
 
 /* ── choosing a file ── */
 const seen=()=>{ try{ return !!localStorage.getItem('fawaaid-pdf-info'); }catch(_){ return false; } };
@@ -3065,28 +3106,29 @@ function bin(m){ m.gone=Date.now(); putMeta(m); } function back(m){ delete m.gon
 let caret=null;
 document.addEventListener('selectionchange',()=>{ const s=getSelection(); if(!s.rangeCount) return; const n=s.focusNode, e=n&&(n.nodeType===1?n:n.parentElement); if(e&&e.closest&&e.closest('#pages .block-text')) caret={id:currentDocId,r:s.getRangeAt(0).cloneRange()}; });
 function chip(m,p){ const s=document.createElement('span'); s.className='pg-ref'; s.contentEditable='false'; s.dataset.p=p; s.textContent=label(m,p); return s; }
-function addRef(){
-  if(!V||!V.n||V.cur<0) return; const c=chip(V.m,V.cur+1), sp=document.createTextNode('\u00a0'); let r=caret&&caret.id===currentDocId&&pages.contains(caret.r.endContainer)?caret.r:null, ed;
+function addRef(){ if(V&&V.n&&V.cur>=0) put(chip(V.m,V.cur+1)); }
+function put(c){
+  const sp=document.createTextNode('\u00a0'); let r=caret&&caret.id===currentDocId&&pages.contains(caret.r.endContainer)?caret.r:null, ed;
   if(r){ const n=r.endContainer, e=n.nodeType===1?n:n.parentElement; ed=e.closest('.block-text'); if(!ed) r=null; }
-  if(solo()) hide();
+  if(solo()) W.isOpen()?W.home():hide();
   if(r){ r=r.cloneRange(); r.collapse(false); const q=document.createRange(); q.selectNodeContents(ed); q.setEnd(r.endContainer,r.endOffset); const before=q.toString(); r.insertNode(sp); r.insertNode(c); if(before&&!/\s$/.test(before)) c.before(' '); }
   else { const all=allBlocks(), l=all[all.length-1], b=l&&isEmpty(l.querySelector('.block-text'))?l:insertB('note','',l); ed=b.querySelector('.block-text'); ed.replaceChildren(c,sp); }
   ed.focus({preventScroll:true}); const s=getSelection(), z=document.createRange(); z.setStart(sp,1); z.collapse(true); s.removeAllRanges(); s.addRange(z); caret={id:currentDocId,r:z.cloneRange()};
   layoutNow(); scheduleSave(); keepCaret(); if(!calm.matches) c.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.6},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.9,.22,1)'});
 }
 pages.addEventListener('mousedown',e=>{ if(e.target.closest('.pg-ref')) e.preventDefault(); });
-pages.addEventListener('click',e=>{ const c=e.target.closest('.pg-ref'); if(!c) return; e.preventDefault(); const m=of(now()); if(m) show(m,+c.dataset.p); else choose(); });
+pages.addEventListener('click',e=>{ const c=e.target.closest('.pg-ref'); if(!c) return; e.preventDefault(); if(c.dataset.t){ W.at(c.dataset.u,+c.dataset.t); return; } const m=of(now()); if(m) show(m,+c.dataset.p); else choose(); });
 /* the book counts its pages differently from the file: all numbers in the notes follow */
 function shift(){
   const m=V.m, p=V.cur+1; closeMenu();
   ask({h:tr('pdfOff'),html:`<p>${tr('pdfOffQ')}</p><input id="pa-i" type="number" inputmode="numeric" value="${shown(p)}" aria-label="${tr('pdfOffQ')}">`,ok:tr('pdfOk'),done(){ const x=parseInt($('pa-i').value); if(!isFinite(x)) return; m.off=x-p; putMeta(m); flushSave();
     const L=DB.all().filter(d=>of(d)===m&&/pg-ref/.test(JSON.stringify(d.blocks))); L.forEach(d=>{ d.blocks.forEach(b=>{ b.html=b.html.replace(/<span\b(?=[^>]*\bpg-ref\b)[^>]*\bdata-p="(\d+)"[^>]*>[^<]*<\/span>/g,(a,n)=>a.replace(/>[^<]*</,'>'+label(m,+n)+'<')); }); d.updatedAt+=1; }); if(L.length) DB.saveAll(L);
-    pages.querySelectorAll('.pg-ref').forEach(c=>{ c.textContent=label(m,+c.dataset.p); }); showNum(); }});
+    pages.querySelectorAll('.pg-ref[data-p]').forEach(c=>{ c.textContent=label(m,+c.dataset.p); }); showNum(); }});
 }
 
 /* ── small window ── */
 let paFocus=null, paGone=null;
-function ask(o){ closeMenu(); paFocus=document.activeElement; pa.classList.toggle('qa',!!o.qa); $('pa-h').textContent=o.h; $('pa-b').innerHTML=o.html; $('pa-ok').textContent=o.ok; $('pa-no').textContent=tr('cancel'); $('pa-ok').onclick=()=>{ paGone=null; const f=()=>o.done(); if(o.init){ f(); unask(); } else { unask(); f(); } }; pa.classList.add('open'); const i=$('pa-i'); paGone=o.gone||null; { const x=$('pa-x'); x.classList.toggle('on',!!o.extra); if(o.extra){ x.textContent=o.extra.t; x.onclick=()=>{ paGone=null; unask(); o.extra.f(); }; } } if(o.init) o.init(); else if(i){ i.onkeydown=e=>{ if(e.key==='Enter') $('pa-ok').click(); }; i.focus(); i.select(); } else $('pa-ok').focus({preventScroll:true}); }
+function ask(o){ closeMenu(); paFocus=document.activeElement; pa.classList.toggle('qa',!!o.qa); $('pa-h').textContent=o.h; $('pa-b').innerHTML=o.html; $('pa-ok').textContent=o.ok; $('pa-no').textContent=tr('cancel'); $('pa-ok').onclick=()=>{ if(o.check&&!o.check()) return; paGone=null; const f=()=>o.done(); if(o.init){ f(); unask(); } else { unask(); f(); } }; pa.classList.add('open'); const i=$('pa-i'); paGone=o.gone||null; { const x=$('pa-x'); x.classList.toggle('on',!!o.extra); if(o.extra){ x.textContent=o.extra.t; x.onclick=()=>{ paGone=null; unask(); o.extra.f(); }; } } if(o.init) o.init(); else if(i){ if(o.value) i.value=o.value; i.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('pa-ok').click(); } }; i.focus(); i.select(); } else $('pa-ok').focus({preventScroll:true}); }
 function unask(){ pa.classList.remove('open'); const g=paGone; paGone=null; if(g) g(); if(paFocus&&paFocus.focus&&!(MOBILE&&pages.contains(paFocus))) paFocus.focus({preventScroll:true}); paFocus=null; }
 $('pa-no').addEventListener('click',unask); pa.addEventListener('click',e=>{ if(e.target===pa&&!($('pa-q')&&$('pa-q').value.trim())) unask(); });
 document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(pa.classList.contains('open')){ e.preventDefault(); e.stopPropagation(); unask(); } else if(menu.classList.contains('open')){ e.stopPropagation(); closeMenu(); $('pdf-more').focus(); } },true);
@@ -3126,32 +3168,177 @@ const lift=e=>{ if(pz&&e.touches.length<2){ pz=null; sc.removeEventListener('tou
 sc.addEventListener('touchend',lift,{passive:false}); sc.addEventListener('touchcancel',lift);
 ['gesturestart','gesturechange'].forEach(n=>sc.addEventListener(n,e=>e.preventDefault()));
 let wt; sc.addEventListener('wheel',e=>{ if(!e.ctrlKey&&!e.metaKey||!V||!V.n) return; e.preventDefault(); if(!V.pinch) pinchStart(e.clientX,e.clientY); pinchMove(V.pinch.s*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.008),e.clientX,e.clientY); clearTimeout(wt); wt=setTimeout(pinchEnd,140); },{passive:false});
-/* sideways */
-function swipeStart(e,toPdf){
-  if(!solo()||e.touches.length!==1||sw) return; const c=e.touches[0]; if(c.clientX<24||c.clientX>innerWidth-24) return; if(toPdf?!of(now())||isOpen()||!getSelection().isCollapsed||_sb.classList.contains('open'):!isOpen()||V&&V.z>1.01||e.target.closest('input')) return;
-  sw={x:c.clientX,y:c.clientY,toPdf,on:false,lx:c.clientX,lt:e.timeStamp,v:0};
+/* sideways: note, PDF, video; each sheet lies over the one before */
+function swipeStart(e,from){                                                                        // from: 0 note, 1 PDF, 2 video
+  if(!solo()||e.touches.length!==1||sw) return; const c=e.touches[0]; if(c.clientX<24||c.clientX>innerWidth-24) return;
+  if(from===0?isOpen()||W.isOpen()||!getSelection().isCollapsed||_sb.classList.contains('open'):from===1?!isOpen()||W.isOpen()||V&&V.z>1.01||e.target.closest('input'):!W.isOpen()||e.target.closest('button,a')) return;
+  sw={x:c.clientX,y:c.clientY,from,on:false,lx:c.clientX,lt:e.timeStamp,v:0};
 }
 function swipeMove(e){
   if(!sw) return; if(e.touches.length!==1){ swipeEnd(null); return; } const c=e.touches[0], dx=c.clientX-sw.x, dy=c.clientY-sw.y;
-  if(!sw.on){ if(Math.hypot(dx,dy)<12) return; if(Math.abs(dy)*1.4>Math.abs(dx)||(sw.toPdf?dx>0:dx<0)){ sw=null; return; } sw.on=true; tap=null; pane.classList.add('drag'); if(sw.toPdf){ const m=of(now()); if(document.activeElement) document.activeElement.blur(); prepare(m); } else closeMenu(); }
+  if(!sw.on){ if(Math.hypot(dx,dy)<12) return; const d=now(), m=of(d), ahead=dx<0?sw.from===0&&m?1:sw.from<2&&W.of(d)?2:0:sw.from; if(Math.abs(dy)*1.4>Math.abs(dx)||!ahead){ sw=null; return; }
+    sw.on=true; sw.fwd=dx<0; sw.el=ahead===2?W.pane:pane; sw.to=ahead; tap=null; sw.el.classList.add('drag'); if(sw.fwd){ if(document.activeElement) document.activeElement.blur(); ahead===2?W.prepare():prepare(m); } closeMenu(); }
   const t=e.timeStamp-sw.lt; if(t>0){ sw.v=sw.v*.4+(c.clientX-sw.lx)/t*.6; sw.lx=c.clientX; sw.lt=e.timeStamp; }
-  const w=innerWidth; pane.style.transform=`translateX(${Math.max(0,Math.min(w,(sw.toPdf?w:0)+dx))}px)`;
+  const w=innerWidth; sw.el.style.transform=`translateX(${Math.max(0,Math.min(w,(sw.fwd?w:0)+dx))}px)`;
 }
 function swipeEnd(e){
-  const q=sw; sw=null; if(!q||!q.on) return; const c=e&&e.changedTouches&&e.changedTouches[0], dx=c?c.clientX-q.x:0, v=e&&e.timeStamp-q.lt>90?0:q.v, go=!!c&&e.type!=='touchcancel'&&(Math.abs(dx)>innerWidth*.3||Math.abs(v)>.35)&&dx*(q.toPdf?-1:1)>0&&v*(q.toPdf?-1:1)>-.2;
-  void pane.offsetWidth; pane.classList.remove('drag'); const m=of(now()); if(q.toPdf){ if(go&&m) show(m); else pane.style.transform=''; } else if(go) close(); else pane.style.transform='';
+  const q=sw; sw=null; if(!q||!q.on) return; const c=e&&e.changedTouches&&e.changedTouches[0], dx=c?c.clientX-q.x:0, v=e&&e.timeStamp-q.lt>90?0:q.v, s=q.fwd?-1:1, go=!!c&&e.type!=='touchcancel'&&(Math.abs(dx)>innerWidth*.3||Math.abs(v)>.35)&&dx*s>0&&v*s>-.2;
+  void q.el.offsetWidth; q.el.classList.remove('drag'); if(!go){ q.el.style.transform=''; return; }
+  if(!q.fwd) q.to===2?W.back():close(); else { const d=now(), m=q.to===2?W.of(d):of(d); if(!m) q.el.style.transform=''; else q.to===2?W.show(m):show(m); }
 }
-preview.addEventListener('touchstart',e=>swipeStart(e,true),{passive:true}); pane.addEventListener('touchstart',e=>swipeStart(e,false),{passive:true});
-[preview,pane].forEach(x=>{ x.addEventListener('touchmove',swipeMove,{passive:true}); x.addEventListener('touchend',swipeEnd); x.addEventListener('touchcancel',swipeEnd); });
+const swipes=(el,from)=>{ el.addEventListener('touchstart',e=>swipeStart(e,from),{passive:true}); el.addEventListener('touchmove',swipeMove,{passive:true}); el.addEventListener('touchend',swipeEnd); el.addEventListener('touchcancel',swipeEnd); };
+swipes(preview,0); swipes(pane,1);
 /* the line between note and PDF can be moved */
-const grip=$('pdf-grip'); let part=50; try{ part=+localStorage.getItem('fawaaid-pdf-split')||50; }catch(_){}
-const setPart=x=>{ part=Math.max(28,Math.min(72,x)); pane.style.setProperty('--pw',part+'%'); grip.setAttribute('aria-valuenow',Math.round(part)); }; setPart(part);
+const grips=[$('pdf-grip'),$('vid-grip')]; let part=50; try{ part=+localStorage.getItem('fawaaid-pdf-split')||50; }catch(_){}
+const setPart=x=>{ part=Math.max(28,Math.min(72,x)); pane.parentElement.style.setProperty('--pw',part+'%'); grips.forEach(g=>g.setAttribute('aria-valuenow',Math.round(part))); }; setPart(part);
 const savePart=()=>{ try{ localStorage.setItem('fawaaid-pdf-split',part.toFixed(1)); }catch(_){} };
-grip.addEventListener('pointerdown',e=>{ e.preventDefault(); grip.setPointerCapture(e.pointerId); const mv=x=>{ const r=pane.parentElement.getBoundingClientRect(); setPart((r.right-x.clientX)/r.width*100); fit(); }, up=()=>{ grip.removeEventListener('pointermove',mv); savePart(); layoutSched(); }; grip.addEventListener('pointermove',mv); grip.addEventListener('pointerup',up,{once:true}); grip.addEventListener('pointercancel',up,{once:true}); });
-grip.addEventListener('keydown',e=>{ const d=e.key==='ArrowLeft'?4:e.key==='ArrowRight'?-4:0; if(d){ e.preventDefault(); setPart(part+d); fit(); savePart(); } });
+grips.forEach(grip=>{
+  grip.addEventListener('pointerdown',e=>{ e.preventDefault(); grip.setPointerCapture(e.pointerId); document.body.classList.add('pulls'); const mv=x=>{ const r=pane.parentElement.getBoundingClientRect(); setPart((r.right-x.clientX)/r.width*100); fit(); }, up=()=>{ grip.removeEventListener('pointermove',mv); document.body.classList.remove('pulls'); savePart(); layoutSched(); }; grip.addEventListener('pointermove',mv); grip.addEventListener('pointerup',up,{once:true}); grip.addEventListener('pointercancel',up,{once:true}); });
+  grip.addEventListener('keydown',e=>{ const d=e.key==='ArrowLeft'?4:e.key==='ArrowRight'?-4:0; if(d){ e.preventDefault(); setPart(part+d); fit(); savePart(); } });
+});
 
 function words(){ const s=(i,k)=>{ $(i).textContent=tr(k); }, l=(i,k)=>{ $(i).title=tr(k); $(i).setAttribute('aria-label',tr(k)); }; s('pdf-ref-t','pdfRef'); s('pdf-ask-t','qOne'); l('pdf-ask','qOne'); s('pdf-aim','qAim'); s('pdf-x-t','pdfNote'); s('pdf-m1','pdfOff'); s('pdf-m2','pdfSwap'); s('pdf-m3','pdfRemove'); s('pdf-wait-t','pdfWait'); l('pdf-more','pdfMore'); l('pdf-in1','pdfIn'); l('pdf-out','pdfOut'); l('pdf-num','page'); l('pdf-grip','pdfGrip'); $('pdf-x').setAttribute('aria-label',tr('pdfClose')); button(); if(V) showNum(); }
-return {ask,pins,show,label:(p,m)=>label(m===undefined?of(now()):m,p),chipHTML:p=>chip(V?V.m:of(now()),p).outerHTML,of,has:id=>!!live(id),sync,leave,hide,close,isOpen,solo,words,only,bin,back,unask,asking:()=>pa.classList.contains('open'),pane,pa,ready,get V(){ return V; },attach,jump,zoomTo,tag:d=>of(d)?' · PDF':'',pack:d=>{ const m=of(d); return m?{...d,pdf:{id:m.id,name:m.name,...(m.off?{off:m.off}:{})}}:d; }};
+return {mate(x){ W=x; swipes(x.pane,2); },lay,put,rest,button,top:()=>!solo()?null:W.isOpen()?W.back:isOpen()?close:null,ask,pins,show,label:(p,m)=>label(m===undefined?of(now()):m,p),chipHTML:p=>chip(V?V.m:of(now()),p).outerHTML,of,has:id=>!!live(id),sync,leave,hide,close,isOpen,solo,words,only,bin,back,unask,asking:()=>pa.classList.contains('open'),pane,pa,ready,get V(){ return V; },attach,jump,zoomTo,tag:d=>(of(d)?' · PDF':'')+(d.video&&d.video.u?' · Video':''),pack:d=>{ const m=of(d); return m?{...d,pdf:{id:m.id,name:m.name,...(m.off?{off:m.off}:{})}}:d; }};
+})();
+/* ══════════════════════════════════
+   VIDEO — one link per note. The player is made once and from then on only hidden, never made anew:
+   it keeps its place, goes on while you read or write, and stands still when you stop it
+══════════════════════════════════ */
+const VIDX=(()=>{
+const $=id=>document.getElementById(id), pane=$('vid'), box=$('vid-box'), nm=$('vid-nm'), say=$('vid-say'), menu=$('vid-menu'), clk=$('vid-t'), ctl=[...document.querySelectorAll('.vc')], btn=$('btn-vid');
+const YT='https://www.youtube-nocookie.com', solo=PDFX.solo; let C=null, idle=0;      // C: what is loaded right now
+const isOpen=()=>pane.classList.contains('open'), now=()=>currentDocId?DB.get(currentDocId):null;
+const mk=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
+const clock=s=>{ s=Math.max(0,Math.floor(s||0)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), z=n=>String(n).padStart(2,'0'); return h?h+':'+z(m)+':'+z(s%60):m+':'+z(s%60); };
+
+/* ── what a link means ── */
+const secs=s=>{ const m=/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/.exec(s||''); return m?(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0):0; };
+function parse(raw){
+  const s=String(raw||'').trim(), m=s.match(/https?:\/\/[^\s<>"']+/i)||s.match(/^(?:[a-z\d-]+\.)+[a-z]{2,}\/[^\s<>"']+/i); if(!m) return null;
+  const w=m[0].replace(/[),.;:!?»”]+$/,''); let a; try{ a=new URL(/^https?:/i.test(w)?w.replace(/^http:/i,'https:'):'https://'+w); }catch(_){ return null; } if(!/\.[a-z]{2,}$/i.test(a.hostname)) return null;
+  const h=a.hostname.toLowerCase().replace(/^(?:www|m|music)\./,''), p=a.pathname.split('/').filter(Boolean), q=a.searchParams, id=x=>/^[\w-]{11}$/.test(x||'')?x:'', own=(k,o)=>({k,key:a.href,u:a.href,host:h,...o});
+  if(h==='youtube.com'||h==='youtu.be'||h==='youtube-nocookie.com'){
+    const v=h==='youtu.be'?id(p[0]):id(q.get('v'))||(/^(?:embed|shorts|live|v|e)$/.test(p[0]||'')?id(p[1]):''), l=q.get('list')||'', list=/^(?!RD|WL|LL)[\w-]{12,}$/.test(l)?l:'';
+    if(!v&&!list) return own('page',{host:'youtube.com'}); const u='https://www.youtube.com/'+(v?'watch?v='+v+(list?'&list='+list:''):'playlist?list='+list);
+    return {k:'yt',key:'yt:'+(list||v),u,id:v,list,t:secs(q.get('t')||q.get('start')||(a.hash.match(/\bt=(\w+)/)||[])[1]),host:'YouTube'};
+  }
+  if(/\.(?:mp4|m4v|webm|ogv|mov|mp3|m4a|aac|ogg|oga|opus|wav|flac)$/i.test(a.pathname)) return own('file',{sound:/\.(?:mp3|m4a|aac|ogg|oga|opus|wav|flac)$/i.test(a.pathname)});
+  const d=h==='drive.google.com'&&p[0]==='file'&&p[1]==='d'&&p[2]?'https://drive.google.com/file/d/'+p[2]+'/preview':(h==='vimeo.com'||h==='player.vimeo.com')&&p.find(x=>/^\d{5,}$/.test(x))?'https://player.vimeo.com/video/'+p.find(x=>/^\d{5,}$/.test(x)):h==='archive.org'&&/^(?:details|embed)$/.test(p[0]||'')&&p[1]?'https://archive.org/embed/'+p[1]:'';
+  return d?own('frame',{src:d}):own('page');
+}
+/* the link of this note, or else the one of another note on the same text */
+const alike=(a,b)=>a===b||(a.link&&b.link?a.link===b.link:!!bookKey(a.title||'')&&bookKey(a.title||'')===bookKey(b.title||''));
+function of(d){
+  if(!d) return null; if(d.video) return d.video.u?parse(d.video.u):null; if(!d.link&&!d.title) return null;
+  const o=DB.all().filter(x=>x!==d&&x.video&&x.video.u&&alike(x,d)).sort((a,b)=>b.updatedAt-a.updatedAt)[0]; return o?parse(o.video.u):null;
+}
+
+/* ── where each video was left ── */
+const store=(k,max)=>{ let o=null; const all=()=>o||(o=(()=>{ try{ const x=JSON.parse(localStorage.getItem(k)); return x&&typeof x==='object'&&!Array.isArray(x)?x:{}; }catch(_){ return {}; } })()); return {get:i=>all()[i], set(i,v){ all()[i]=v; const K=Object.keys(o); if(K.length>max) K.sort((a,b)=>(o[a].at||0)-(o[b].at||0)).slice(0,K.length-max).forEach(x=>delete o[x]); try{ localStorage.setItem(k,JSON.stringify(o)); }catch(_){} }}; };
+const PLACE=store('fawaaid-video-at',200), TIP=store('fawaaid-video-tip',300);
+/* (a place further back counts only after half a minute: until then it may be something YouTube shows before the video) */
+function keep(){ const c=C; if(!c||!c.api||!c.began||c.t<c.from-15&&Date.now()-c.began<30000) return; const o=PLACE.get(c.v.key)||{}, t=c.st===0||c.d&&c.t>c.d-5?0:Math.floor(c.t), n=c.title||o.n||'', v=c.v.list?c.vid||'':''; if(o.t===t&&(o.n||'')===n&&(o.v||'')===v) return; PLACE.set(c.v.key,{t,at:Date.now(),...(n?{n}:{}),...(v?{v}:{})}); }
+
+/* ── the player ── */
+const cmd=(func,...args)=>{ if(C&&C.el&&C.el.contentWindow) C.el.contentWindow.postMessage(JSON.stringify({event:'command',func,args,id:'fawaid',channel:'widget'}),C.org); };
+function load(v,t,play){
+  if(C&&C.v.key===v.key&&!C.bad&&!(t!=null&&v.list&&v.id&&C.vid&&C.vid!==v.id)){ if(t!=null) seek(t,play); return; }
+  unload(); const s=PLACE.get(v.key)||{}, from=t!=null?t:s.t||v.t||0, c=C={v,t:from,from,d:0,st:-1,title:s.n||'',vid:t!=null&&v.id||s.v||v.id||'',api:false,began:0,near:false,bad:false,el:null,hi:0,want:null,org:YT};
+  name(); tell(); box.className=v.sound?'sound':''; pane.classList.add('wait');
+  if(v.k==='page'){ pane.classList.remove('wait'); box.append(mk('b','',v.host)); tell('vidPage',true); paint(); return; }
+  if(navigator.onLine===false){ c.bad=c.off=true; pane.classList.remove('wait'); tell('vidOff'); paint(); return; }
+  if(v.k==='file'){
+    const m=c.el=document.createElement(v.sound?'audio':'video'); m.controls=true; m.preload='metadata'; m.playsInline=true; if(!v.sound) m.setAttribute('playsinline',''); const on=(n,f)=>m.addEventListener(n,()=>{ if(C===c) f(); });
+    on('loadedmetadata',()=>{ c.d=isFinite(m.duration)?m.duration:0; if(c.t&&(!c.d||c.t<c.d)) m.currentTime=c.t; if(!c.title) try{ c.title=decodeURIComponent(v.u.split(/[?#]/)[0].split('/').pop()).replace(/\.\w+$/,'').replace(/[_+]+/g,' ').trim(); }catch(_){} named(); ready(); });
+    on('timeupdate',()=>{ if(c.began) time(m.currentTime); }); on('seeked',()=>{ if(c.began) time(m.currentTime); }); on('play',()=>state(1)); on('pause',()=>state(m.ended?0:2)); on('ended',()=>state(0)); on('error',()=>fail('vidE3')); m.src=v.u; box.append(m);
+  } else {
+    const f=c.el=document.createElement('iframe'); f.title='Video'; f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin';
+    if(v.k==='yt'){ f.src=YT+'/embed/'+(c.vid||'videoseries')+'?'+new URLSearchParams({enablejsapi:1,origin:location.origin,playsinline:1,rel:0,hl:LANG,...(v.list?{list:v.list}:{}),...(c.t?{start:Math.floor(c.t)}:{}),...(play?{autoplay:1}:{})}); f.addEventListener('load',()=>{ if(C===c){ pane.classList.remove('wait'); hello(c); } }); }
+    else { f.src=v.src; f.addEventListener('load',()=>{ if(C===c){ pane.classList.remove('wait'); paint(); } }); }
+    box.append(f);
+  }
+  paint();
+}
+/* YouTube answers once it has been greeted; from then on it tells where it is and whether it plays */
+function hello(c){ clearInterval(c.hi); let n=0; const hi=()=>{ if(C!==c||c.api){ clearInterval(c.hi); return; } if(++n>40){ clearInterval(c.hi); tell('vidE3',true); return; } c.el.contentWindow.postMessage('{"event":"listening","id":"fawaid","channel":"widget"}',YT); }; hi(); c.hi=setInterval(hi,300); }
+addEventListener('message',e=>{
+  const c=C; if(!c||c.v.k!=='yt'||!c.el||e.source!==c.el.contentWindow||!/^https:\/\/www\.youtube(?:-nocookie)?\.com$/.test(e.origin)) return; let m=e.data; if(typeof m==='string') try{ m=JSON.parse(m); }catch(_){ return; } if(!m||typeof m!=='object') return;
+  if(!c.api){ c.org=e.origin; clearInterval(c.hi); cmd('addEventListener','onError'); cmd('addEventListener','onStateChange'); ready(); }
+  if(m.event==='onError'){ const n=+m.info; fail(n===101||n===150?'vidE1':n===2||n===100?'vidE2':'vidE3'); return; }
+  const i=m.event==='onStateChange'?{playerState:m.info}:m.info; if(!i||typeof i!=='object') return;
+  if(i.videoData&&i.videoData.title&&(i.videoData.title!==c.title||i.videoData.video_id!==c.vid)){ c.title=String(i.videoData.title).slice(0,160); c.vid=i.videoData.video_id||c.vid; named(); }
+  if(i.duration>0) c.d=i.duration; if(typeof i.playerState==='number') state(i.playerState); if(typeof i.currentTime==='number'&&c.began&&(c.st===1||c.st===2)) time(i.currentTime);
+});
+function ready(){ const c=C; c.api=true; pane.classList.remove('wait'); tell(); if(c.want){ const [t,p]=c.want; c.want=null; seek(t,p); } paint(); }
+function state(s){ const c=C; if(s===c.st) return; c.st=s; if(s===1){ c.began=c.began||Date.now(); c.near=true; if(say.textContent) tell(); } if(s===2||s===0) keep(); paint(); }
+function time(t){ const c=C, a=Math.floor(c.t), b=Math.floor(t); c.t=t; if(a===b) return; if(b%5===0) keep(); beat(); }
+const goes=()=>!!C&&(C.st===1||C.st===3);
+function play(on){ const c=C; if(!c||!c.api) return; if(c.v.k==='yt') cmd(on?'playVideo':'pauseVideo'); else if(on) c.el.play().catch(()=>{}); else c.el.pause(); state(on?1:2); }
+function seek(t,go){ const c=C; c.t=c.from=t; if(!c.api){ c.want=[t,go]; return; } if(c.v.k==='yt'){ cmd('seekTo',t,true); if(go) cmd('playVideo'); } else { c.el.currentTime=t; if(go) c.el.play().catch(()=>{}); } paint(); }
+function fail(k){ const c=C; c.bad=true; pane.classList.remove('wait'); tell(k,true); paint(); }
+function unload(){ clearTimeout(idle); const c=C; if(c){ keep(); clearInterval(c.hi); if(c.v.k==='file'&&c.el){ c.el.pause(); c.el.removeAttribute('src'); c.el.load(); } } C=null; [...box.children].forEach(e=>{ if(e.tagName!=='svg') e.remove(); }); pane.classList.remove('wait'); tell(); paint(); }
+
+/* ── what is shown around it ── */
+const out=v=>v.k==='yt'&&C&&C.t>4&&C.began?(C.vid?'https://www.youtube.com/watch?v='+C.vid+(v.list?'&list='+v.list:''):v.u)+'&t='+Math.floor(C.t)+'s':v.u;
+function tell(k,link){ say.replaceChildren(); if(!k) return; say.append(mk('p','',tr(k))); if(link&&C){ const a=mk('a','',tr(C.v.k==='yt'?'vidGo':'vidOut')); a.href=C.v.u; a.target='_blank'; a.rel='noopener'; say.append(a); } }
+function name(){ nm.textContent=C?C.title||C.v.host:''; if(C&&C.el) C.el.title=nm.textContent; }
+function named(){ name(); const c=C; if(c.fresh&&c.title){ if(currentDocId===c.fresh&&!gT(dTitle)){ sT(dTitle,c.title); iTitle.value=c.title; scheduleSave(); } c.fresh=null; } }
+const beat=()=>{ const t=C?clock(C.t):''; clk.textContent=t; ctl.forEach(e=>{ e.querySelector('.vc-t').textContent=t; }); };
+function paint(){
+  const c=C, on=!!(c&&c.api&&c.near&&c.st!==0&&!isOpen()), g=on&&goes(); beat(); pane.classList.toggle('ready',!!(c&&c.api&&!c.bad));
+  ctl.forEach(e=>{ e.classList.toggle('live',on); e.classList.toggle('goes',g); const p=e.firstElementChild, l=tr(g?'vidPause':'vidPlay'); p.title=l; p.setAttribute('aria-label',l); p.tabIndex=on?0:-1; }); button();
+}
+function button(){ const v=inEditor()||currentDocId?of(now()):null, o=isOpen(), w=btn.parentElement, l=v?tr('vidShow'):tr('vidAdd'); w.classList.toggle('has',!!v); w.classList.toggle('on',o); btn.setAttribute('aria-pressed',o); if(btn.title!==l){ btn.title=l; btn.setAttribute('aria-label',l); } document.body.classList.toggle('has-vid',!!v); }
+
+/* ── opening and closing ── */
+function show(v,t,go){
+  const d=now(); if(!d||!v) return; const k=d.video&&d.video.u&&parse(d.video.u); if(!k||k.key!==v.key){ d.video={u:v.u}; if(d!==draft) DB.save(d); }
+  if(solo()&&document.activeElement) document.activeElement.blur(); reveal(); load(v,t,go);
+}
+function reveal(){ if(isOpen()) return; closeMenu(); const old=!solo()&&PDFX.isOpen()?PDFX.pane:null; if(old) PDFX.rest(); $('vid-x-t').textContent=PDFX.isOpen()?'PDF':tr('pdfNote'); PDFX.lay(pane,true,old); PDFX.button(); paint(); }
+function back(){ if(!isOpen()) return; closeMenu(); PDFX.lay(pane,false); paint(); }                       // one sheet back; it goes on
+function close(){ if(!isOpen()) return; if(!solo()&&C){ if(goes()) play(false); C.near=false; } back(); }      // on the computer the cross also stops it
+function home(){ const p=PDFX.pane; if(solo()&&PDFX.isOpen()){ p.style.transition='none'; PDFX.rest(); p.classList.remove('open'); void p.offsetWidth; p.style.transition=''; PDFX.button(); } back(); }      // straight to the note
+function leave(){ if(isOpen()){ pane.style.transform=''; pane.classList.remove('open'); } if(C){ if(goes()) play(false); keep(); C.near=false; clearTimeout(idle); idle=setTimeout(unload,6e5); } paint(); }
+function sync(d,fresh){ if(!fresh){ button(); return; } const v=of(d); if(C&&(!v||v.key!==C.v.key)) unload(); else clearTimeout(idle); if(isOpen()) v?load(v):back(); paint(); }
+/* a moment noted down: from there the video goes on */
+function at(u,t){ const v=parse(u); if(!v||!now()) return; show(v,t,true); }
+
+/* ── the link ── */
+const seen=()=>{ try{ return !!localStorage.getItem('fawaaid-video-info'); }catch(_){ return false; } };
+function choose(){
+  const d=now(), v=of(d), first=!seen(), id=currentDocId; closeMenu();
+  PDFX.ask({h:tr('vidTtl'),html:`<p>${tr('vidQ')}</p><input id="pa-i" class="url" type="url" inputmode="url" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://youtu.be/…" aria-label="Link"><div id="pa-e" role="alert"></div>`+(first?`<ol><li>${tr(solo()?'vidI1s':'vidI1')}</li><li>${tr('vidI2')}</li></ol><p class="pa-n">${tr('vidI3')}</p>`:''),ok:tr('pdfOk'),value:v?v.u:d&&d.link&&(TIP.get(d.link)||{}).u||'',
+    check(){ if(parse($('pa-i').value)) return true; $('pa-e').textContent=tr('vidBad'); if(!calm.matches) $('pa-i').animate([{transform:'none'},{transform:'translateX(-7px)'},{transform:'translateX(6px)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:300}); $('pa-i').focus(); return false; },
+    done(){ const n=parse($('pa-i').value); try{ localStorage.setItem('fawaaid-video-info','1'); }catch(_){} if(n&&currentDocId===id) attach(n); }});
+}
+function attach(v){
+  const d=now(); if(!d) return; if(v.t||v.list&&v.id) PLACE.set(v.key,{...(PLACE.get(v.key)||{}),t:v.t||0,at:Date.now(),...(v.list&&v.id?{v:v.id}:{})});
+  if(C&&C.v.key===v.key) unload(); d.video={u:v.u}; dirty=true; saveCurrentDoc(); keepAlive(); show(v); if(C&&!gT(dTitle)){ C.fresh=currentDocId; if(C.title) named(); }
+}
+function remove(){
+  const d=now(), v=C?C.v:of(d); closeMenu(); if(!d||!v) return; const L=DB.all().filter(x=>x.video&&x.video.u&&alike(x,d)&&(parse(x.video.u)||{}).key===v.key), old=L.map(x=>[x.id,x.video]); if(isOpen()) home(); unload();
+  L.forEach(x=>{ x.video={u:''}; x.updatedAt+=1; }); if(L.length) DB.saveAll(L); button(); showToast(tr('vidGone'),()=>{ const B=old.map(([i,o])=>{ const x=DB.get(i); if(x){ x.video=o; x.updatedAt+=1; } return x; }).filter(Boolean); if(B.length) DB.saveAll(B); button(); });
+}
+
+/* ── moments of the video in the note ── */
+function chip(t,u){ const s=mk('span','pg-ref vt',clock(t)); s.contentEditable='false'; s.dataset.t=Math.floor(t); s.dataset.u=u; return s; }
+const spot=()=>C&&C.api?{t:Math.floor(C.t),u:C.v.list&&C.vid?'https://www.youtube.com/watch?v='+C.vid+'&list='+C.v.list:C.v.u}:null;
+
+/* ── hands ── */
+function closeMenu(){ menu.classList.remove('open'); $('vid-more').setAttribute('aria-expanded','false'); }
+$('vid-more').addEventListener('click',e=>{ e.stopPropagation(); const o=menu.classList.toggle('open'); $('vid-more').setAttribute('aria-expanded',o); if(o&&C){ const a=$('vid-m1'); a.href=out(C.v); a.textContent=tr(C.v.k==='yt'?'vidGo':'vidOut'); } });
+document.addEventListener('pointerdown',e=>{ if(menu.classList.contains('open')&&!e.target.closest('#vid-menu,#vid-more')) closeMenu(); });
+window.addEventListener('blur',()=>{ if(menu.classList.contains('open')) closeMenu(); });                     // a tap into the player
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&menu.classList.contains('open')){ e.stopPropagation(); closeMenu(); $('vid-more').focus(); } },true);
+$('vid-m1').addEventListener('click',()=>{ closeMenu(); if(goes()) play(false); }); $('vid-m2').addEventListener('click',choose); $('vid-m3').addEventListener('click',remove); $('vid-x').addEventListener('click',close);
+ctl.forEach(e=>{ const p=e.firstElementChild, b=e.lastElementChild; [p,b].forEach(x=>x.addEventListener('mousedown',k=>k.preventDefault())); p.addEventListener('click',()=>play(!goes())); b.addEventListener('click',()=>{ if(isOpen()){ close(); return; } const v=of(now()); if(v) show(v); else choose(); }); });
+$('vid-ref').addEventListener('mousedown',e=>e.preventDefault()); $('vid-ref').addEventListener('click',()=>{ const s=spot(); if(s) PDFX.put(chip(s.t,s.u)); });
+$('vid-ask').addEventListener('click',()=>{ const s=spot(); if(s) QA.edit({v:s}); });
+window.addEventListener('pagehide',keep); document.addEventListener('visibilitychange',()=>{ if(document.hidden) keep(); }); window.addEventListener('online',()=>{ if(C&&C.off){ const v=C.v; isOpen()?load(v):unload(); } });
+function words(){ const s=(i,k)=>{ $(i).textContent=tr(k); }; s('vid-ref-t','pdfRef'); s('vid-ask-t','qOne'); s('vid-m2','vidSwap'); s('vid-m3','vidRemove'); s('vid-x-t','pdfNote'); [['vid-more','pdfMore'],['vid-ask','qOne'],['vid-grip','pdfGrip']].forEach(([i,k])=>{ $(i).title=tr(k); $(i).setAttribute('aria-label',tr(k)); }); $('vid-x').setAttribute('aria-label',tr('vidClose')); btn.title=''; paint(); }
+const api={pane,isOpen,of,show,at,back,home,leave,sync,words,paint,chip,clock,parse,play,prepare:()=>load(of(now())),tip:(id,u)=>{ const v=parse(u); if(v&&v.k!=='page') TIP.set(id,{u:v.u,at:Date.now()}); },get C(){ return C; }};
+PDFX.mate(api); return api;
 })();
 /* ══════════════════════════════════
    BINDING: every note gets a cover when it is printed or saved as a PDF. In "all notes" the covers stand between them
@@ -3191,7 +3378,7 @@ let _lat=null; function lattice(){ if(_lat) return _lat; let d=''; for(let y=0;y
 const CARD=(()=>{
 const $=id=>document.getElementById(id), box=$('sh'), cv=$('sh-c'), list=$('sh-l'); let doc=null, pick=new Set(), dark=true, tooLong=false;
 const INK={ayah:'#D4A015',hadith:'#3A9858',athar:'#6b97e0',note:null,title:null,question:'#a778c0'};
-const text=h=>{ const d=document.createElement('div'); d.innerHTML=(h||'').replace(/<(?:br)[^>]*>/gi,'\n').replace(/<\/(?:div|p)>/gi,'\n$&'); const p=[...d.querySelectorAll('.pg-ref')].map(e=>{ const t=e.textContent; e.remove(); return t; }); return {t:d.textContent.replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').replace(/\n{2,}/g,'\n').trim(),p}; };
+const text=h=>{ const d=document.createElement('div'); d.innerHTML=(h||'').replace(/<(?:br)[^>]*>/gi,'\n').replace(/<\/(?:div|p)>/gi,'\n$&'); const p=[...d.querySelectorAll('.pg-ref')].map(e=>{ const t=e.dataset.t?'':e.textContent; e.remove(); return t; }).filter(Boolean); return {t:d.textContent.replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').replace(/\n{2,}/g,'\n').trim(),p}; };
 const parts=()=>doc.blocks.map((b,i)=>({i,type:b.type,...text(b.html),ans:b.type==='question'?(b.ans||'').trim():''})).filter(x=>x.t);
 const AR=/[\u0600-\u06ff]/, rtl=t=>{ const m=t.match(/[A-Za-z\u00c0-\u024f\u1e00-\u1eff\u0600-\u06ff]/); return !!m&&AR.test(m[0]); };
 const serif="Alegreya,Zeichen,Amiri,serif", sans="'Alegreya Sans',Zeichen,Amiri,sans-serif";
@@ -3244,6 +3431,7 @@ function fromRoadmap(h){
   let own=null; try{ own=localStorage.getItem('fawaaid-lang'); localStorage.setItem('talib-welcomed','1'); }catch(_){} if(!own&&T[q.get('lang')]) applyLang(q.get('lang'));
   obWrap.classList.add('off'); if(inEditor()){ clearTimeout(saveTimer); saveCurrentDoc(); draft=null; toLibrary(); }
   const tag=q.get('tag')||''; book={id,title:(q.get('title')||'').slice(0,200),author:(q.get('author')||'').slice(0,120),tag:SCIENCES.some(s=>s.id===tag)?tag:''};
+  if(q.get('rec')) VIDX.tip(id,q.get('rec'));
   const key=bookKey(book.title), adopt=key?DB.all().filter(d=>!d.link&&bookKey(d.title)===key):[]; if(adopt.length){ adopt.forEach(d=>{ d.link=id; d.updatedAt+=1; }); DB.saveAll(adopt); }   // older notes that carry this title belong here too
   const mine=DB.all().filter(d=>d.link===id); bookOnly=mine.length>1; searchQuery=libQ.value=''; toLibrary(); document.getElementById('lib').scrollTop=0;
   try{ history.replaceState(history.state,'',location.pathname+location.search); }catch(_){}
@@ -3276,10 +3464,10 @@ window.addEventListener('resize', ()=>{ setMode(); if(focused) requestAnimationF
 ══════════════════════════════════ */
 (function(){
   const on=(id,c)=>document.getElementById(id).classList.contains(c), welcomed=()=>{ try{ return !!localStorage.getItem('talib-welcomed'); }catch(_){ return true; } };
-  const top=()=>BACKUP.isOpen()?BACKUP.shut:PDFX.asking()?PDFX.unask:CARD.isOpen()?CARD.shut:QA.isOpen()?QA.shut:on('tag-modal','open')?()=>closeTagModal(false):on('rev-modal','open')?()=>document.getElementById('rev-cancel').click():_sb.classList.contains('open')?closeDrawer:!on('ob-wrap','off')&&welcomed()?()=>obWrap.classList.add('off'):PDFX.isOpen()&&PDFX.solo()?PDFX.close:inEditor()?()=>document.getElementById('edt-back').click():null;
+  const top=()=>BACKUP.isOpen()?BACKUP.shut:PDFX.asking()?PDFX.unask:CARD.isOpen()?CARD.shut:QA.isOpen()?QA.shut:on('tag-modal','open')?()=>closeTagModal(false):on('rev-modal','open')?()=>document.getElementById('rev-cancel').click():_sb.classList.contains('open')?closeDrawer:!on('ob-wrap','off')&&welcomed()?()=>obWrap.classList.add('off'):PDFX.top()||(inEditor()?()=>document.getElementById('edt-back').click():null);
   let layer=false, own=false;
   const check=()=>{ const o=!!top(); try{ if(o&&!layer){ history.replaceState({base:1},''); history.pushState(null,'',inEditor()?'#doc='+currentDocId:location.pathname+location.search); layer=true; } else if(!o&&layer){ layer=false; own=true; history.back(); } }catch(_){ layer=false; } };
-  const mo=new MutationObserver(check); ['tag-modal','rev-modal','ob-wrap','edt'].forEach(i=>mo.observe(document.getElementById(i),{attributes:true,attributeFilter:['class']})); [_sb,PDFX.pane,PDFX.pa,QA.ql,CARD.box].forEach(e=>mo.observe(e,{attributes:true,attributeFilter:['class']}));
+  const mo=new MutationObserver(check); ['tag-modal','rev-modal','ob-wrap','edt'].forEach(i=>mo.observe(document.getElementById(i),{attributes:true,attributeFilter:['class']})); [_sb,PDFX.pane,VIDX.pane,PDFX.pa,QA.ql,CARD.box].forEach(e=>mo.observe(e,{attributes:true,attributeFilter:['class']}));
   window.addEventListener('popstate',e=>{ if(!(e.state&&e.state.base)) return; const clean=()=>{ try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){} }; if(own){ own=false; clean(); check(); return; } layer=false; const f=top(); if(f) f(); clean(); check(); });
   window.backCheck=check;
 }());
@@ -3341,7 +3529,7 @@ function applyLang(lang){
   setHtml('.tag-box-ttl','tagTtl'); setHtml('.tag-box-sub','tagSub'); setTxt('tag-skip','tagSkip'); setTxt('tag-save','tagSave');
   { const rq=$('.rev-q'); if(rq)rq.textContent=tr('revQ'); }
   { const rl=$$('.rating-btn .r-label'),k=['rForgot','rHard','rGood','rEasy']; rl.forEach((e,i)=>{ if(k[i])e.textContent=tr(k[i]); }); }
-  setTxt('rev-cancel','cancel'); PDFX.words(); QA.words(); CARD.words(); setTxt('to-map','toMap');
+  setTxt('rev-cancel','cancel'); PDFX.words(); VIDX.words(); QA.words(); CARD.words(); setTxt('to-map','toMap');
   { const m={ayah:'lnAyah',hadith:'lnHadith',athar:'lnAthar',note:'lnNote',title:'lnTitle',question:'lnQuestion',up:'ttUp',down:'ttDown',del:'ttDelete',add:'addBlock'}; $$('#pad button').forEach(b=>{ const k=tr(m[b.dataset.t||b.dataset.a]); b.title=k; b.setAttribute('aria-label',k); }); byId('pad').setAttribute('aria-label',tr('tools')); }
   /* Existing blocks in the open editor: refresh ghost placeholders + tooltips */
   document.querySelectorAll('#edt .block').forEach(b=>{
